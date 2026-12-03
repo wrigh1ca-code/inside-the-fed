@@ -233,6 +233,23 @@ footer a{color:#9fe3c3}
  <div class="band sec" id="phillips"><div class="wrap">
   <div class="kicker">The trade-off</div>
   <h2>The Phillips curve: when the two goals collide</h2>
+  <div class="grid2" style="align-items:center">
+   <div>
+    <p style="font-size:19px"><b>The big idea:</b> in the short run, inflation and unemployment tend to move in <b>opposite directions</b>.</p>
+    <p><b>When the economy runs hot</b>, businesses are hiring, few people are out of work, and employers compete for workers by raising pay. Firms pass those higher costs on as higher prices. Unemployment is low, and inflation rises.</p>
+    <p><b>When the economy cools</b>, hiring slows and more people look for work. Wage pressure eases, and so does inflation. Unemployment is higher, and inflation falls.</p>
+    <p>That is why the Fed's two goals can collide. Pushing unemployment down can push inflation up, and fighting inflation can cost jobs. The Fed tries to find the point where both are acceptable.</p>
+   </div>
+   <div class="card">
+    <h3>The Phillips curve, in theory</h3>
+    <div class="fig" id="pcsFig" style="min-height:330px"><svg id="pcsSvg" role="img" aria-label="A downward-sloping Phillips curve: lower unemployment goes with higher inflation"></svg></div>
+    <div class="ctrl" style="margin-top:6px"><label for="pcsS">How hot is the economy? <output id="pcsO"></output></label><input type="range" id="pcsS" min="0" max="100" value="50"></div>
+    <div class="status" id="pcsT"></div>
+   </div>
+  </div>
+
+  <h3 style="font-size:24px;margin-top:40px">Going deeper: expectations and the long run</h3>
+  <p>The simple curve worked well in the 1960s, then broke down in the 1970s, when inflation and unemployment rose together. Economists explained why by adding one more ingredient: what people <b>expect</b> inflation to be.</p>
   <div class="grid2">
    <div>
     <p>In 1958 A. W. Phillips found that UK wages rose faster when unemployment was low. By 1960 Paul Samuelson and Robert Solow had turned it into a "menu" for U.S. policy: accept a bit more inflation and buy lower unemployment.</p>
@@ -746,7 +763,7 @@ function baseOpts(P,extra={}){return Object.assign({responsive:true,maintainAspe
 const builders={},rangeState={};
 function build(id){const f=builders[id];if(!f)return;if(charts[id])charts[id].destroy();const el=document.getElementById(id);if(!el||!el.offsetParent)return;const cfg=f(palette());cfg.data.bands=cfg.options._bands;cfg.data.hlines=cfg.options._hl;delete cfg.options._bands;delete cfg.options._hl;charts[id]=new Chart(el,cfg);const rs=rangeState[id];if(rs){charts[id].options.scales.x.min=rs[0];charts[id].options.scales.x.max=rs[1];charts[id].update('none')}}
 function buildVisible(){Object.keys(builders).forEach(id=>{const el=document.getElementById(id);if(el&&el.offsetParent&&!charts[id])build(id)})}
-function rebuildAll(){Object.keys(charts).forEach(id=>{charts[id].destroy();delete charts[id]});buildVisible();drawTB();drawRM();drawLadder();drawPC();drawLawTl();renderLaws();renderPeople();drawPeopleTl()}
+function rebuildAll(){Object.keys(charts).forEach(id=>{charts[id].destroy();delete charts[id]});buildVisible();drawTB();drawRM();drawLadder();drawPC();drawPCS();drawLawTl();renderLaws();renderPeople();drawPeopleTl()}
 function rangeBtns(host,chartId,ranges){const h=$(host);h.innerHTML=ranges.map((r,i)=>`<button data-i="${i}" class="${i?'':'on'}">${r[0]}</button>`).join('');
  h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;h.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const r=ranges[+b.dataset.i];rangeState[chartId]=[r[1],r[2]];const c=charts[chartId];if(!c)return;c.options.scales.x.min=r[1];c.options.scales.x.max=r[2];c.update()})}
 // tables on demand
@@ -802,6 +819,23 @@ $('#flow').innerHTML=FLOW.map(f=>`<div class="fl"><b>${f[0]}</b><span>${f[1]}</s
 builders.cOTH=P=>{const o=baseOpts(P);o.plugins.legend.display=false;o._bands=[{from:'Oct 2008',to:'Oct 2009',label:'2008'},{from:'Apr 2020',to:'Jul 2020',label:'2020'},{from:'Apr 2023',to:'Jul 2023',label:'2023'}];
  return{type:'line',data:{labels:QL,datasets:[{label:'Loans, facilities, other ($B)',data:OTH,borderColor:P.coral,backgroundColor:P.coral+'44',fill:'origin',pointRadius:0,borderWidth:2.5,dec:1}]},options:o}};
 
+// ---------- simple Phillips curve ----------
+function drawPCS(){const s=$('#pcsSvg');if(!s||!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,ml=40,mr=16,mt=16,mb=40,pw=W-ml-mr,ph=H-mt-mb;const F='font-family="Public Sans,sans-serif"';const P=palette();
+ const t=+$('#pcsS').value/100;const cx=x=>ml+x*pw,cy=y=>mt+(1-y)*ph;const curve=x=>.12+.8/(1+3.2*x)-.06*x;
+ let d='';for(let i=0;i<=60;i++){const x=.04+i/60*.92;d+=(i?'L':'M')+cx(x).toFixed(1)+' '+cy(curve(x)).toFixed(1)}
+ const x=.9-.8*t,y=curve(x);let g=`<defs><marker id="pcsA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${P.mut}"/></marker></defs>`;
+ g+=`<line x1="${ml}" y1="${mt+ph}" x2="${ml}" y2="${mt-4}" stroke="${P.mut}" stroke-width="1.5" marker-end="url(#pcsA)"/><line x1="${ml}" y1="${mt+ph}" x2="${W-mr+4}" y2="${mt+ph}" stroke="${P.mut}" stroke-width="1.5" marker-end="url(#pcsA)"/>`;
+ g+=`<text x="${ml+pw/2}" y="${H-10}" text-anchor="middle" fill="${P.mut}" font-size="13" ${F}>Unemployment rate</text><text x="14" y="${mt+ph/2}" transform="rotate(-90 14 ${mt+ph/2})" text-anchor="middle" fill="${P.mut}" font-size="13" ${F}>Inflation rate</text>`;
+ g+=`<text x="${cx(.06)}" y="${mt+12}" fill="${P.coral}" font-size="12" font-weight="700" ${F}>Hot economy</text><text x="${cx(.06)}" y="${mt+28}" fill="${P.mut}" font-size="12" ${F}>low unemployment, high inflation</text>`;
+ g+=`<text x="${W-mr-4}" y="${cy(curve(.95))+26}" text-anchor="end" fill="${P.blue}" font-size="12" font-weight="700" ${F}>Cool economy</text><text x="${W-mr-4}" y="${cy(curve(.95))+42}" text-anchor="end" fill="${P.mut}" font-size="12" ${F}>high unemployment, low inflation</text>`;
+ g+=`<path d="${d}" fill="none" stroke="${P.g}" stroke-width="4" stroke-linecap="round"/>`;
+ g+=`<line x1="${ml}" x2="${cx(x)}" y1="${cy(y)}" y2="${cy(y)}" stroke="${P.mut}" stroke-dasharray="3 4"/><line x1="${cx(x)}" x2="${cx(x)}" y1="${cy(y)}" y2="${mt+ph}" stroke="${P.mut}" stroke-dasharray="3 4"/>`;
+ const col=t>.66?P.coral:t<.34?P.blue:P.g;g+=`<circle cx="${cx(x)}" cy="${cy(y)}" r="10" fill="${col}" stroke="var(--bg)" stroke-width="3"/>`;
+ g+=`<text x="${ml-6}" y="${cy(y)+4}" text-anchor="end" fill="${P.ink}" font-size="12" font-weight="700" ${F}>π</text><text x="${cx(x)}" y="${mt+ph+16}" text-anchor="middle" fill="${P.ink}" font-size="12" font-weight="700" ${F}>u</text>`;
+ s.innerHTML=g;
+ $('#pcsO').textContent=t>.66?'Hot':t<.34?'Cool':'In between';
+ $('#pcsT').textContent=t>.66?'Hot: jobs are plentiful and unemployment is low, but wages and prices are rising fast. The Fed would worry about inflation and lean toward raising rates.':t<.34?'Cool: inflation is low, but many people are out of work. The Fed would worry about jobs and lean toward cutting rates.':'In between: moderate unemployment and moderate inflation. This is roughly where the Fed wants the economy to sit.'}
+$('#pcsS').addEventListener('input',drawPCS);const ro8=new ResizeObserver(drawPCS);ro8.observe($('#pcsFig'));
 // ---------- Phillips curve model ----------
 const pc={u:5,pe:2,un:4.3,k:.5,anch:false,trail:[]};
 const piOf=()=>pc.pe-pc.k*(pc.u-pc.un);
@@ -1217,7 +1251,7 @@ const GRP={'dual-mandate':'dm',conventional:'dm',modern:'dm','balance-sheet':'dm
 function route(){let h=location.hash.slice(1);if(!PAGES.includes(h))h='home';PAGES.forEach(p=>document.getElementById('p-'+p).classList.toggle('on',p===h));
  $$('nav .wrap > a').forEach(x=>{if(x.dataset.grp===GRP[h])x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
  $('#subnav').classList.toggle('on',GRP[h]==='dm');$$('#subnav a').forEach(x=>{if(x.getAttribute('href')==='#'+h)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
- window.scrollTo(0,0);requestAnimationFrame(()=>{buildVisible();drawTB();drawRM();drawLadder();drawPC();drawLawTl();drawHomeTl();drawPeopleTl();if(h==='balance-sheet')runRace()})}
+ window.scrollTo(0,0);requestAnimationFrame(()=>{buildVisible();drawPCS();drawTB();drawRM();drawLadder();drawPC();drawPCS();drawLawTl();drawHomeTl();drawPeopleTl();if(h==='balance-sheet')runRace()})}
 addEventListener('hashchange',route);
 Chart.register(bandPlugin,hlinePlugin);
 Chart.defaults.font.family='Public Sans, system-ui, sans-serif';
