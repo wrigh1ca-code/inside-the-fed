@@ -1,0 +1,50 @@
+name: Update Fed data
+
+on:
+  schedule:
+    # 16:40 UTC on weekdays = 9:40 AM Mountain Standard Time (10:40 in summer),
+    # after FRED posts the previous business day's SOFR and EFFR.
+    - cron: "40 16 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch FRED data and merge into data.json
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python3 updater/fetch_fred.py data.json
+
+      - name: Commit if anything changed
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess
+          # ignore the "updated" timestamp so unchanged data makes no commit
+          new = json.load(open("data.json")); new.pop("updated", None)
+          old = json.loads(subprocess.run(["git", "show", "HEAD:data.json"], capture_output=True, text=True).stdout or "{}"); old.pop("updated", None)
+          open(".changed", "w").write("yes" if new != old else "no")
+          EOF
+          if [ "$(cat .changed)" = "yes" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data.json
+            git commit -m "Update Fed data ($(python3 -c 'import json;print(json.load(open("data.json"))["asOf"])'))"
+            git push
+          else
+            echo "No new data."
+          fi
+          rm -f .changed

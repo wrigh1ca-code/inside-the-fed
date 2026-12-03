@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the Fed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient econ professor at the whiteboard — clear, concrete, never cute.
+   IDEA: the Fed's own paperwork — the H.4.1 ledger, the T-account, the rate ladder on the trading desk.
+   PICTURE: each page opens with a working diagram: a three-column facade, a growth bar race, a supply–demand chart, a rate ladder.
+   COLOUR and TYPE: banknote green fields, white paper, coral for stress/inflation, blue for rates; Public Sans (the U.S. federal typeface).
+   LAYOUT: green finding band with key figures, then numbered-free sections: concept → interactive → real data drill-in. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1813);--ink:light-dark(#10241c,#e4eee8);--mut:light-dark(#4b6156,#9db3a8);
+--band:light-dark(#0f3b2e,#0a291f);--bandink:#f2f8f4;--bandmut:#b9d3c5;
+--sage:light-dark(#e3eee7,#14291f);--card:light-dark(#f5f9f6,#11231b);--line:light-dark(#d3e0d8,#24402f);
+--g:light-dark(#1d6b4f,#5fc49a);--coral:light-dark(#d9482b,#ff7a5c);--blue:light-dark(#2363a8,#79b0ee);
+--gold:light-dark(#a87412,#e3b450);--violet:light-dark(#6a4bb0,#ae97ea);--grey:light-dark(#7d8f86,#7f948a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-top:.2em}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--g)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:var(--bandink)}
+.hero p{color:var(--bandmut);font-size:17px}
+.hero a{color:#9fe3c3}
+.hero .card{color:var(--ink)}.hero .status{color:var(--ink)}.hero .card p{color:var(--mut)}.hero .card a{color:var(--g)}
+nav{position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid #ffffff22}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:8px max(5vw,16px)}
+nav b{color:#fff;margin-right:14px;font-size:17px;white-space:nowrap}
+nav a{color:#cfe5d9;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:#ffffff1f;color:#fff}
+nav a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.page{display:none}.page.on{display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.heroGrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:center}
+@media(max-width:860px){.grid2,.heroGrid{grid-template-columns:minmax(0,1fr)}}
+.figs{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;border-top:1px solid #ffffff33;padding-top:14px}
+.figs div{min-width:120px}.figs b{display:block;font-size:26px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--bandmut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.2vw,26px)}
+.sec{border-top:1px solid var(--line)}
+.kicker{font-size:14px;color:var(--mut);font-weight:600;margin-bottom:6px}
+.chart{position:relative;height:340px}.chart.sm{height:280px}
+.fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrls{display:grid;gap:12px;margin:14px 0}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--g);white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--g)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--g)}button.pri{background:var(--g);color:var(--bg);border-color:var(--g)}
+button.on{background:var(--sage);border-color:var(--g)}
+.note{font-size:14px;color:var(--mut)}
+.status{padding:12px 14px;border-radius:10px;background:var(--sage);font-weight:600;margin-top:10px}
+.status.bad{background:light-dark(#fde5df,#3a1a12);color:var(--coral)}
+.status.ok{color:var(--g)}
+details{margin-top:12px;font-size:14px}summary{cursor:pointer;font-weight:600;color:var(--g);min-height:32px}
+.scroll{overflow-x:auto;max-height:300px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.src{font-size:13px;color:var(--mut);margin-top:8px}
+.tacct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:3px solid var(--ink)}
+.tacct>div{padding:10px 12px}.tacct>div:first-child{border-right:3px solid var(--ink)}
+.trow{margin:8px 0}.trow .nm{display:flex;justify-content:space-between;font-size:14px;gap:6px}
+.trow .nm b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:12px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;transition:width .5s}
+.delta{font-size:12px;font-weight:700;margin-left:4px}
+.log{font-size:14px;margin-top:8px;padding-left:18px;color:var(--mut)}
+.race{display:grid;gap:12px}
+.race .r{display:grid;grid-template-columns:9.5em minmax(0,1fr);align-items:center;gap:10px;font-size:15px}
+.race .t{height:30px;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-weight:800;color:#0c1813;white-space:nowrap;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.gloss .card h3 span{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-top:4px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.facade text{font-family:"Public Sans",sans-serif}
+.facade .col{cursor:pointer}.facade .col:hover rect,.facade .col:focus rect{fill:#ffffff}
+.bankviz{display:flex;gap:18px;align-items:flex-end;height:230px;margin-top:10px}
+.stk{flex:1;display:flex;flex-direction:column-reverse;height:100%;border-bottom:2px solid var(--ink)}
+.stk div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#0c1813;transition:height .4s;overflow:hidden;white-space:nowrap}
+.stkl{display:flex;gap:18px;font-size:13px;font-weight:600;color:var(--mut)}.stkl span{flex:1;text-align:center}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--sage);font-size:13px;font-weight:600}
+
+nav .subnav{display:none;background:#0a291f;border-top:1px solid #ffffff1a}nav .subnav.on{display:block}
+nav .subnav .wrap{padding-top:2px;padding-bottom:2px}nav .subnav span{color:#9db3a8;font-size:14px;font-weight:600;margin-right:4px}
+nav .subnav a{font-size:14px;min-height:40px}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.pillars.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.pillars,.pillars.three{grid-template-columns:minmax(0,1fr)}}
+.pillar{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px);transition:border-color .2s,transform .2s}
+a.pillar:hover{border-color:var(--g);transform:translateY(-2px)}
+.pillar.big{background:var(--band);color:var(--bandink);border-color:var(--band)}.pillar.big p{color:var(--bandmut)}.pillar.big .kicker{color:#9fe3c3}
+.pillar .go{display:inline-block;margin-top:6px;font-weight:700;color:var(--g)}.pillar.big .go{color:#9fe3c3}
+.pillar.sub{display:grid;gap:10px;align-content:start}.pillar.sub a{display:block;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-decoration:none;color:var(--ink)}
+.pillar.sub a:hover{border-color:var(--g)}.pillar.sub a b{display:block;color:var(--g)}.pillar.sub a span{font-size:14px;color:var(--mut)}
+.mini{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0 10px;font-size:13px}.mini b{display:block;font-size:22px;font-weight:800}
+.lawsStrip{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:center}@media(max-width:860px){.lawsStrip{grid-template-columns:minmax(0,1fr)}}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--g);color:var(--bg);font-weight:700;text-decoration:none}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px;counter-reset:f;margin-top:8px}
+.fl{position:relative;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--g);border-radius:12px;padding:14px 14px 16px;counter-increment:f}
+.fl::before{content:counter(f);display:block;font-size:13px;font-weight:800;color:var(--g)}.fl b{display:block;margin-bottom:4px}.fl span{font-size:14px;color:var(--mut)}
+.fl:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:42%;font-size:20px;font-weight:800;color:var(--g)}
+.tlx,.laws{display:grid;gap:0}.tli,.law{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:120px;transition:background .4s}
+.tli .yr,.law .yr{font-size:22px;font-weight:800;color:var(--g);font-variant-numeric:tabular-nums}.tli p,.law p{margin:0 0 .4em}
+.law.flash{background:var(--sage)}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.tags .pill{border-radius:4px}
+@media(max-width:600px){.fl:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-27px}.tli,.law{grid-template-columns:minmax(0,1fr);gap:2px}}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 18px;margin:0 0 12px;font-size:14px}.defs div{display:grid;grid-template-columns:3.8em minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}.defs b{font-size:17px;color:var(--g)}.defs span{color:var(--mut)}
+.ffbox{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--g);border-radius:14px;padding:clamp(18px,2.4vw,28px);margin:6px 0 22px}.ffnums{display:grid;gap:12px;align-content:center}.ffnums b{display:block;font-size:28px;font-weight:800;color:var(--g)}.ffnums span{font-size:14px;color:var(--mut)}@media(max-width:760px){.ffbox{grid-template-columns:minmax(0,1fr)}}
+.corGrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,44px);align-items:center}@media(max-width:980px){.corGrid{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.corCard{overflow-x:auto}.corCard svg{min-width:600px}nav{position:static}}.swipe{display:none}@media(max-width:620px){.swipe{display:block}}
+.people{display:grid;gap:0}.person{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line);scroll-margin-top:120px;transition:background .4s}.person.flash{background:var(--sage)}
+.person p{margin:0 0 .4em}.mono{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#0c1813}
+.pyr{font-size:13px;font-weight:700;color:var(--g)}.person h3{font-size:21px;margin:2px 0 2px}.plink{font-size:14px;font-weight:700}
+@media(max-width:600px){.person{grid-template-columns:44px minmax(0,1fr);gap:12px}.mono{width:42px;height:42px;font-size:15px}}
+footer{background:var(--band);color:var(--bandmut);font-size:14px}
+footer a{color:#9fe3c3}
+@media(max-width:600px){table{font-size:13px}.chart{height:300px}.fig{min-height:340px}.race .r{grid-template-columns:7em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Inside the Fed</b>
+<a href="#home" data-grp="home">Home</a><a href="#dual-mandate" data-grp="dm">1 · Dual mandate</a><a href="#lender" data-grp="lender">2 · Lender of last resort</a><a href="#regulator" data-grp="regulator">3 · Bank regulator</a><a href="#laws" data-grp="laws">Laws</a><a href="#people" data-grp="people">People</a></div>
+<div class="subnav" id="subnav"><div class="wrap"><span>Dual mandate:</span><a href="#dual-mandate">Goals and the Phillips curve</a><a href="#conventional">Conventional policy</a><a href="#modern">Modern policy</a><a href="#balance-sheet">Balance sheet and money</a></div></div></nav>
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page" id="p-home">
+ <div class="band hero"><div class="wrap heroGrid">
+  <div>
+   <h1>The Federal Reserve has three jobs</h1>
+   <p>Congress gave the Fed a mandate for the economy, a backstop role for the financial system, and a supervisory role over banks. Start with the dual mandate, then drill into the other two. Click a column to explore.</p>
+   <div class="figs" id="homeFigs"></div>
+  </div>
+  <svg class="facade" viewBox="0 0 520 330" role="img" aria-label="A classical building facade with three columns: Dual mandate, Lender of last resort, Bank regulator">
+   <defs><linearGradient id="colg" x1="0" x2="1"><stop offset="0" stop-color="#cfe5d9"/><stop offset=".5" stop-color="#f4faf6"/><stop offset="1" stop-color="#b5d2c2"/></linearGradient></defs>
+   <polygon points="40,96 260,18 480,96" fill="#e9f3ed"/><polygon points="40,96 260,18 480,96" fill="none" stroke="#0a291f" stroke-width="3"/>
+   <text x="260" y="78" text-anchor="middle" font-size="17" font-weight="800" fill="#0f3b2e">FEDERAL RESERVE</text>
+   <rect x="30" y="96" width="460" height="18" fill="#d5e8dd"/>
+   <g class="col" tabindex="0" role="link" data-go="dual-mandate"><rect x="70" y="114" width="70" height="150" fill="url(#colg)"/><rect x="62" y="114" width="86" height="10" fill="#d5e8dd"/><text x="105" y="290" text-anchor="middle" font-size="15" font-weight="700" fill="#f2f8f4">Dual</text><text x="105" y="308" text-anchor="middle" font-size="15" font-weight="700" fill="#f2f8f4">mandate</text></g>
+   <g class="col" tabindex="0" role="link" data-go="lender"><rect x="225" y="114" width="70" height="150" fill="url(#colg)"/><rect x="217" y="114" width="86" height="10" fill="#d5e8dd"/><text x="260" y="290" text-anchor="middle" font-size="15" font-weight="700" fill="#f2f8f4">Lender of</text><text x="260" y="308" text-anchor="middle" font-size="15" font-weight="700" fill="#f2f8f4">last resort</text></g>
+   <g class="col" tabindex="0" role="link" data-go="regulator"><rect x="380" y="114" width="70" height="150" fill="url(#colg)"/><rect x="372" y="114" width="86" height="10" fill="#d5e8dd"/><text x="415" y="290" text-anchor="middle" font-size="15" font-weight="700" fill="#f2f8f4">Bank</text><text x="415" y="308" text-anchor="middle" font-size="15" font-weight="700" fill="#f2f8f4">regulator</text></g>
+   <rect x="30" y="264" width="460" height="8" fill="#d5e8dd"/>
+   <g fill="#0f3b2e" font-size="22" font-weight="800" text-anchor="middle"><text x="105" y="200">1</text><text x="260" y="200">2</text><text x="415" y="200">3</text></g>
+  </svg>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <div class="pillars">
+   <a class="pillar big" href="#dual-mandate">
+    <div class="kicker">Job 1 · The main event</div>
+    <h2>The dual mandate</h2>
+    <p>Congress directs the Fed to pursue <b>maximum employment</b> and <b>stable prices</b>, which the Fed defines as 2% inflation. Its main lever is the <b>federal funds rate</b>, the overnight rate banks charge each other. When the two goals pull apart, the Fed faces the trade-off the Phillips curve describes.</p>
+    <div class="mini"><div><b><span data-b="un">4.1%</span></b>unemployment, <span data-b="unDate">Oct 2026</span></div><div><b id="hmPce"></b>core PCE inflation (goal 2%)</div><div><b><span data-b="range">3.75–4.00%</span></b>fed funds target range</div></div>
+    <span class="go">Explore the goals and the Phillips curve →</span>
+   </a>
+   <div class="pillar sub">
+    <h3>Dual mandate drill-downs</h3>
+    <a href="#conventional"><b>Conventional policy</b><span>The market for reserves: discount rate as ceiling, interest on reserves as floor. Interactive supply and demand.</span></a>
+    <a href="#modern"><b>Modern policy</b><span>How the Fed actually hits its target today: EFFR, IORB, ON RRP, SOFR and the standing repo facility.</span></a>
+    <a href="#balance-sheet"><b>Balance sheet and money</b><span>QE and QT, the monetary base, the money multiplier, velocity, and why trillions in reserves did not cause hyperinflation.</span></a>
+   </div>
+   <a class="pillar" href="#lender">
+    <div class="kicker">Job 2</div>
+    <h2>Lender of last resort</h2>
+    <p>When panic dries up funding, the Fed lends against good collateral so that sound institutions do not fail. Used heavily in 2008, 2020 and 2023.</p>
+    <div class="mini"><div><b>$153B</b>discount-window peak, March 2023</div></div>
+    <span class="go">Run a bank-run simulation →</span>
+   </a>
+   <a class="pillar" href="#regulator">
+    <div class="kicker">Job 3</div>
+    <h2>Bank regulator</h2>
+    <p>The Fed supervises bank holding companies and many large banks, sets capital rules, and stress-tests the biggest banks each year.</p>
+    <div class="mini"><div><b>3 agencies</b>Fed, OCC and FDIC share the job</div></div>
+    <span class="go">Test a bank's capital cushion →</span>
+   </a>
+  </div>
+ </div></div>
+ <div class="band sec"><div class="wrap">
+  <div class="lawsStrip">
+   <div><h2>The laws and people that shaped the Fed</h2><p>Every one of these jobs was handed to the Fed by Congress, one law at a time, usually after a crisis. From the Federal Reserve Act of 1913 to Dodd-Frank in 2010.</p><div class="btns"><a class="btnlink" href="#laws">See the laws →</a><a class="btnlink" href="#people" style="background:var(--band)">Meet the people →</a></div></div>
+   <div class="fig" style="min-height:150px" id="homeTlFig"><svg id="homeTl" role="img" aria-label="Timeline of major Fed laws"></svg></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ DUAL MANDATE OVERVIEW ============ -->
+<section class="page" id="p-dual-mandate">
+ <div class="band hero"><div class="wrap heroGrid">
+  <div>
+   <div class="kicker" style="color:#b9d3c5">Job 1 · Overview</div>
+   <h1>Two goals, one interest rate</h1>
+   <p>The Federal Reserve Reform Act of 1977 directs the Fed to promote <b>maximum employment, stable prices, and moderate long-term interest rates</b>. Since 2012 the Fed has defined price stability as <b>2% inflation</b> on the PCE price index. Maximum employment has no fixed number; the Fed reads it from many labor-market indicators.</p>
+   <div class="figs" id="dmFigs"></div>
+  </div>
+  <div class="card">
+   <h3>The scorecard, 2007 to today</h3>
+   <div class="btns" id="mRange"></div>
+   <div class="chart"><canvas id="cMand"></canvas></div>
+   <details data-tbl="cMand"><summary>Show the numbers</summary><div class="scroll"></div></details>
+   <div class="src">Quarterly readings. FRED <a href="https://fred.stlouisfed.org/series/UNRATE">UNRATE</a>, <a href="https://fred.stlouisfed.org/series/PCEPILFE">PCEPILFE</a> (year over year). Oct 2025 unemployment was not published (government shutdown).</div>
+  </div>
+ </div></div>
+
+ <div class="band"><div class="wrap">
+  <h2>How a rate decision reaches jobs and prices</h2>
+  <div class="ffbox">
+   <div><div class="kicker">The policy rate</div><h3 style="font-size:24px">The federal funds rate</h3>
+   <p>The interest rate banks charge one another to borrow <b>reserves</b> (their deposits at the Fed) overnight, without collateral. Banks that end the day short of reserves borrow from those with extra; the main lenders today are Federal Home Loan Banks.</p>
+   <p>The FOMC does not set this rate by decree. It votes on a <b>target range</b> 25 basis points wide, then uses the rates it pays and charges to keep the market rate inside it. The market rate, a volume-weighted median of each day's trades, is the <b>effective federal funds rate (EFFR)</b>, published by the New York Fed every morning.</p></div>
+   <div class="ffnums"><div><b><span data-b="range">3.75–4.00%</span></b><span>Target range (since <span data-b="since">Sep 17, 2026</span>)</span></div><div><b><span data-b="effr">3.88%</span></b><span>EFFR, <span data-b="effrDate">Dec 1, 2026</span></span></div><div><b>Overnight</b><span>Loan length: repaid the next business day</span></div></div>
+  </div>
+  <p>The Fed does not set mortgage rates, hire workers or price groceries. It sets a target for this one overnight rate and lets financial markets carry the signal. The effects arrive with long and variable lags: roughly a year or more for spending and hiring, longer for inflation.</p>
+  <div class="flow" id="flow"></div>
+  <p class="note" style="margin-top:12px">Raising the rate pushes every step the other way: borrowing costs rise, spending and hiring slow, and inflation pressure eases. The <a href="#conventional">conventional</a> and <a href="#modern">modern policy</a> pages show how the Fed moves that first box.</p>
+ </div></div>
+
+ <div class="band sec" id="phillips"><div class="wrap">
+  <div class="kicker">The trade-off</div>
+  <h2>The Phillips curve: when the two goals collide</h2>
+  <div class="grid2">
+   <div>
+    <p>In 1958 A. W. Phillips found that UK wages rose faster when unemployment was low. By 1960 Paul Samuelson and Robert Solow had turned it into a "menu" for U.S. policy: accept a bit more inflation and buy lower unemployment.</p>
+    <p>Milton Friedman (1968) and Edmund Phelps objected that the menu only works if people do not notice. Once workers and firms <b>expect</b> higher inflation, the curve shifts up and unemployment drifts back to its natural rate, now with higher inflation. In the long run the curve is vertical.</p>
+    <p style="font-size:19px;font-weight:700;max-width:none">π = πᵉ − κ (u − u*)</p>
+    <div class="defs">
+     <div><b>π</b><span>Inflation this year (%)</span></div>
+     <div><b>πᵉ</b><span>Expected inflation: what workers and firms expect prices to rise, built into wages and prices</span></div>
+     <div><b>κ</b><span>"Kappa", the slope: how much inflation responds to a tight or slack labor market</span></div>
+     <div><b>u</b><span>Unemployment rate (%)</span></div>
+     <div><b>u*</b><span>Natural rate of unemployment, where inflation neither speeds up nor slows down (also called NAIRU)</span></div>
+     <div><b style="white-space:nowrap">u − u*</b><span>The unemployment gap. Negative means a hot labor market, which pushes inflation above expectations</span></div>
+    </div>
+    <p class="note">In words: inflation equals what people expect, plus extra when unemployment is below its natural rate.</p>
+    <p>Try the <b>1970s spiral</b>: hold unemployment below u* and press "Next year" a few times. With adaptive expectations, inflation ratchets up every year. Then switch to <b>anchored</b> expectations, which is the main reason the Fed works so hard on its credibility.</p>
+   </div>
+   <div class="card" style="background:#0a291f;border-color:#ffffff22;color:#e4eee8">
+    <div class="fig" id="pcFig"><svg id="pcSvg" role="img" aria-label="Phillips curve model"></svg></div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+   <div class="grid2">
+    <div class="ctrls" style="margin:0">
+     <div class="ctrl"><label for="pu">Unemployment rate u (set by policy) <output id="puo"></output></label><input type="range" id="pu" min="2" max="11" step=".1" value="5"></div>
+     <div class="ctrl"><label for="pe">Expected inflation πᵉ <output id="peo"></output></label><input type="range" id="pe" min="0" max="12" step=".1" value="2"></div>
+     <div class="ctrl"><label for="pn">Natural rate u* <output id="pno"></output></label><input type="range" id="pn" min="3" max="7" step=".1" value="4.3"></div>
+     <div class="ctrl"><label for="pk">Slope κ (how much inflation reacts) <output id="pko"></output></label><input type="range" id="pk" min=".05" max="1.5" step=".05" value=".5"></div>
+    </div>
+    <div>
+     <div class="kicker">Expectations</div>
+     <div class="btns"><button id="peAd" class="on">Adaptive (last year's inflation)</button><button id="peAn">Anchored at 2%</button></div>
+     <div class="btns"><button id="pNext" class="pri">Next year →</button><button id="pReset">Clear trail</button></div>
+     <div class="kicker">Scenarios</div>
+     <div class="btns" id="pPre"></div>
+     <div class="status" id="pS"></div>
+    </div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap">
+  <h2>The Phillips curve in U.S. data, 1960–2026</h2>
+  <div class="grid2">
+   <div>
+    <p>Each dot is one year (January readings). Pick eras to compare. Connected dots show the path through time.</p>
+    <p><b>1960s:</b> a clean downward curve, the "menu". <b>1970s:</b> the curve shifts up as expectations rise, and stagflation breaks the menu. <b>1980s:</b> Volcker's disinflation pushes unemployment to 10% to bring inflation down. <b>1995–2019:</b> expectations anchored near 2% and the curve goes almost flat, so unemployment swings barely move inflation. <b>2020–26:</b> the curve wakes up again.</p>
+    <div class="btns" id="phEra"></div>
+    <div class="status" id="phSlope"></div>
+    <p class="note" style="margin-top:8px">Slope is an ordinary least squares fit of inflation on unemployment for the selected years: percentage points of inflation per 1-point rise in unemployment. A simple teaching statistic, not a structural estimate.</p>
+   </div>
+   <div class="card">
+    <div class="chart" style="height:400px"><canvas id="cPhil"></canvas></div>
+    <details data-tbl="cPhil"><summary>Show the numbers</summary><div class="scroll"></div></details>
+    <div class="src">FRED <a href="https://fred.stlouisfed.org/series/UNRATE">UNRATE</a> and <a href="https://fred.stlouisfed.org/series/PCEPILFE">PCEPILFE</a>, January of each year; inflation is core PCE, year over year.</div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap">
+  <h2>Go deeper into the dual mandate</h2>
+  <div class="pillars three">
+   <a class="pillar" href="#conventional"><div class="kicker">Drill-down</div><h3>Conventional policy</h3><p>The market for reserves, with the discount rate as ceiling and IORB as floor. Move the curves yourself.</p><span class="go">Open →</span></a>
+   <a class="pillar" href="#modern"><div class="kicker">Drill-down</div><h3>Modern policy</h3><p>The rate ladder the Fed uses today: target range, EFFR, IORB, ON RRP, SOFR, SRF. Play FOMC.</p><span class="go">Open →</span></a>
+   <a class="pillar" href="#balance-sheet"><div class="kicker">Drill-down</div><h3>Balance sheet and money</h3><p>QE, QT, the money multiplier and velocity, and why trillions in reserves did not bring runaway inflation.</p><span class="go">Open →</span></a>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ PAGE 2: BALANCE SHEET ============ -->
+<section class="page" id="p-balance-sheet">
+ <div class="band hero"><div class="wrap heroGrid">
+  <div>
+   <div class="kicker" style="color:#b9d3c5">Dual mandate · Balance sheet and money</div>
+   <h1>The Fed's balance sheet grew almost eightfold. Prices did not.</h1>
+   <p>From early 2007 to late 2026 the Fed's assets rose from $0.87 trillion to <span data-b="assets">$6.7 trillion</span>. The money it directly creates (the monetary base) grew 6.6×. Yet the broad money supply grew far less, and the price level rose about two-thirds. This page explains the gap.</p>
+   <p style="font-size:14px">Growth multiple, Jan 2007 to Oct 2026 (1× = no change).</p>
+  </div>
+  <div class="race" id="race"></div>
+ </div></div>
+
+ <div class="band"><div class="wrap">
+  <h2>What is on the balance sheet today</h2>
+  <div class="grid2">
+   <div>
+    <p>Like any balance sheet, it is a T-account: what the Fed owns on the left, what it owes on the right. The Fed pays for assets by creating <b>reserves</b>, which are deposits that banks hold at the Fed. Reserves plus <b>currency</b> form the <b>monetary base</b>.</p>
+    <p>Press the buttons to run operations. Notice what moves the base and what only shuffles liabilities: when the Treasury's account (the TGA) fills up with tax receipts, reserves drain out of the banking system even though the Fed did nothing.</p>
+    <div class="btns" id="ops"></div>
+    <ol class="log" id="opLog"></ol>
+   </div>
+   <div class="card">
+    <h3>Federal Reserve, consolidated ($ billions)</h3>
+    <div class="tacct"><div><div class="kicker">Assets</div><div id="tA"></div></div><div><div class="kicker">Liabilities and capital</div><div id="tL"></div></div></div>
+    <div class="status" id="tBase"></div>
+    <div class="src">Starting values: H.4.1 for the week of <span data-b="h41Date">Nov 25, 2026</span> via FRED (<a href="https://fred.stlouisfed.org/series/WALCL">WALCL</a>, <a href="https://fred.stlouisfed.org/series/TREAST">TREAST</a>, <a href="https://fred.stlouisfed.org/series/WSHOMCB">WSHOMCB</a>, <a href="https://fred.stlouisfed.org/series/WRESBAL">WRESBAL</a>, <a href="https://fred.stlouisfed.org/series/WCURCIR">WCURCIR</a>, <a href="https://fred.stlouisfed.org/series/WTREGEN">WTREGEN</a>, <a href="https://fred.stlouisfed.org/series/RRPONTSYD">RRPONTSYD</a>). "Other" is the residual and rounded.</div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap">
+  <h2>How the Fed expands and shrinks the balance sheet</h2>
+  <div class="why">
+   <div class="card"><h3>Quantitative easing (QE)</h3><p>The Fed buys Treasuries or mortgage-backed securities from dealers. It pays by crediting the dealer's bank with new reserves. Assets up, reserves up, base up, all one-for-one.</p></div>
+   <div class="card"><h3>Quantitative tightening (QT)</h3><p>The Fed stops reinvesting maturing bonds. The Treasury repays the Fed out of its TGA, then refills the TGA by selling new debt to the public, whose banks pay with reserves. Assets and reserves both fall.</p></div>
+   <div class="card"><h3>Emergency lending</h3><p>Discount-window loans and crisis facilities also create reserves. That is why "other" assets ballooned in late 2008 and spiked again in March 2020 and 2023.</p></div>
+   <div class="card"><h3>Reserve management purchases</h3><p>After QT ended on Dec 1, 2025, the Fed began buying Treasury bills to keep reserves "ample" as currency and the economy grow. Not stimulus; maintenance.</p></div>
+  </div>
+  <div class="card" style="margin-top:22px">
+   <h3>Fed assets by type, 2007 to 2026 ($ billions)</h3>
+   <div class="btns" id="bsRange"></div>
+   <div class="btns"><button id="bsRes">Overlay bank reserves</button></div>
+   <div class="chart" style="height:400px"><canvas id="cBS"></canvas></div>
+   <details data-tbl="cBS"><summary>Show the numbers</summary><div class="scroll"></div></details>
+   <div class="src">First Wednesday of each quarter. FRED: <a href="https://fred.stlouisfed.org/series/TREAST">TREAST</a>, <a href="https://fred.stlouisfed.org/series/WSHOMCB">WSHOMCB</a>, <a href="https://fred.stlouisfed.org/series/WALCL">WALCL</a> (other = total minus the two), <a href="https://fred.stlouisfed.org/series/WRESBAL">WRESBAL</a>. Shaded bands mark QE and QT programs.</div>
+  </div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap">
+  <h2>The money multiplier: why new reserves did not become new money</h2>
+  <div class="grid2">
+   <div>
+    <p>The textbook story: banks keep a fraction of deposits as reserves and lend the rest, so each $1 of base money supports several dollars of deposits. With currency ratio <i>c</i>, required reserve ratio <i>rr</i>, and excess reserve ratio <i>e</i>:</p>
+    <p style="font-size:20px;font-weight:700;text-align:center;max-width:none">m = (1 + c) / (rr + e + c)</p>
+    <p>After 2008 the Fed began paying interest on reserves, and banks faced weak loan demand and new liquidity rules. They simply held the reserves, so <i>e</i> exploded and the multiplier collapsed. Reserve requirements have been <b>zero</b> since March 2020.</p>
+    <div class="card">
+     <div class="ctrls">
+      <div class="ctrl"><label for="mc">Currency ratio c <output id="mco"></output></label><input type="range" id="mc" min="0" max="0.5" step=".01" value="0.11"></div>
+      <div class="ctrl"><label for="mr">Required reserve ratio rr <output id="mro"></output></label><input type="range" id="mr" min="0" max="0.2" step=".005" value="0.01"></div>
+      <div class="ctrl"><label for="me">Excess reserve ratio e <output id="meo"></output></label><input type="range" id="me" min="0" max="0.5" step=".002" value="0.002"></div>
+     </div>
+     <div class="btns"><button data-mm="0.11,0.01,0.002">2007</button><button data-mm="0.11,0.01,0.24">2014</button><button data-mm="0.12,0,0.14">Today</button></div>
+     <div class="status" id="mmS"></div>
+    </div>
+   </div>
+   <div class="card">
+    <h3>The real multiplier: M2 ÷ monetary base</h3>
+    <div class="chart"><canvas id="cMM"></canvas></div>
+    <details data-tbl="cMM"><summary>Show the numbers</summary><div class="scroll"></div></details>
+    <div class="src">Computed from FRED <a href="https://fred.stlouisfed.org/series/M2SL">M2SL</a> and <a href="https://fred.stlouisfed.org/series/BOGMBASE">BOGMBASE</a>, monthly values for Jan, Apr, Jul, Oct.</div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap">
+  <h2>Velocity: how fast money changes hands</h2>
+  <div class="grid2">
+   <div>
+    <p>The equation of exchange says <b>M × V = P × Y</b>: money times velocity equals nominal GDP. In growth rates, <b>inflation ≈ money growth + velocity growth − real growth</b>.</p>
+    <p>If velocity is stable, faster money growth means inflation. But velocity fell steadily from 2008 to 2020, then collapsed in 2020 as households hoarded cash. Falling velocity absorbed much of the new money.</p>
+    <div class="card">
+     <div class="ctrls">
+      <div class="ctrl"><label for="qm">Money growth (M2, % per year) <output id="qmo"></output></label><input type="range" id="qm" min="-5" max="25" step=".1" value="6"></div>
+      <div class="ctrl"><label for="qv">Velocity growth (% per year) <output id="qvo"></output></label><input type="range" id="qv" min="-15" max="10" step=".1" value="0"></div>
+      <div class="ctrl"><label for="qy">Real GDP growth (% per year) <output id="qyo"></output></label><input type="range" id="qy" min="-5" max="8" step=".1" value="2"></div>
+     </div>
+     <div class="btns" id="qPre"></div>
+     <div class="status" id="qS"></div>
+     <p class="note" style="margin-top:8px">Presets use actual M2 and velocity growth from FRED; real GDP growth is an approximate average for the period.</p>
+    </div>
+   </div>
+   <div class="card">
+    <h3>Velocity of M2</h3>
+    <div class="chart"><canvas id="cV"></canvas></div>
+    <details data-tbl="cV"><summary>Show the numbers</summary><div class="scroll"></div></details>
+    <div class="src">FRED <a href="https://fred.stlouisfed.org/series/M2V">M2V</a> (nominal GDP ÷ M2), quarterly.</div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap">
+  <h2>Putting it together: trillions in reserves, no inflation wave (until 2021)</h2>
+  <div class="card">
+   <div class="btns" id="ixRange"></div>
+   <div class="chart" style="height:400px"><canvas id="cIX"></canvas></div>
+   <details data-tbl="cIX"><summary>Show the numbers</summary><div class="scroll"></div></details>
+   <div class="src">Index, Jan 2007 = 100. FRED: <a href="https://fred.stlouisfed.org/series/WALCL">WALCL</a>, <a href="https://fred.stlouisfed.org/series/BOGMBASE">BOGMBASE</a>, <a href="https://fred.stlouisfed.org/series/M2SL">M2SL</a>, <a href="https://fred.stlouisfed.org/series/CPIAUCSL">CPIAUCSL</a>. CPI for Oct 2025 was not published.</div>
+  </div>
+  <div class="why" style="margin-top:22px">
+   <div class="card"><h3>1. Reserves stayed at the Fed</h3><p>QE money landed as bank reserves earning interest (IOER, now IORB). Banks do not "lend out" reserves to the public, so the base grew but deposits did not grow in step.</p></div>
+   <div class="card"><h3>2. The multiplier collapsed</h3><p>M2 per dollar of base fell from about 8.6 to under 3 by 2014. The chain from base money to broad money broke.</p></div>
+   <div class="card"><h3>3. Velocity kept falling</h3><p>The money that did reach the public was spent more slowly. Low interest rates made holding money cheap.</p></div>
+   <div class="card"><h3>4. Weak demand, anchored expectations</h3><p>After 2008, households and banks were repairing balance sheets, and people expected about 2% inflation, so firms did not raise prices fast.</p></div>
+   <div class="card"><h3>The 2021–22 exception</h3><p>In 2020–21, large fiscal transfers landed directly in household bank accounts. M2 rose about 26% in one year, spending rebounded with supply chains snarled, and inflation followed. The difference: broad money, not just reserves.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ PAGE 3: RESERVES MARKET ============ -->
+<section class="page" id="p-conventional">
+ <div class="band hero"><div class="wrap heroGrid">
+  <div>
+   <div class="kicker" style="color:#b9d3c5">Dual mandate · Conventional policy</div>
+   <h1>The market for reserves: a ceiling, a floor, and a price in between</h1>
+   <p>The federal funds rate is the price banks pay to borrow reserves overnight. The Fed sets two walls: it pays <b>IORB</b> on reserves (no bank lends for less, so that is the floor) and lends at the <b>discount rate</b> (no bank borrows for more, so that is the ceiling). This is the textbook picture, with no real numbers. Press a button to see what each policy shifts; the faded lines show where you started.</p>
+   <div class="btns" id="tbExp"></div>
+   <div class="status" id="tbS">Start: supply crosses demand on its downward-sloping part, so the funds rate sits between the floor and the ceiling.</div>
+  </div>
+  <div class="card" style="background:#0a291f;border-color:#ffffff22;color:#e4eee8">
+   <div class="fig" id="tbFig"><svg id="tbSvg" role="img" aria-label="Textbook supply and demand for reserves"></svg></div>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap grid2">
+  <div>
+   <h2>Reading the graph</h2>
+   <p><b>Demand</b> slopes down: when reserves are scarce, banks need them for payments and will pay a lot to borrow them. Once they have plenty, an extra dollar is worth only what the Fed pays on it, IORB, so demand goes flat at the floor.</p>
+   <p><b>Supply</b> is vertical at the quantity the Fed provides through open market operations, until it reaches the discount rate. There it turns flat: any bank can borrow more from the Fed at that rate, so the funds rate cannot rise above it.</p>
+   <p><b>The equilibrium</b> is where supply meets demand. Where they meet decides which tool works. On the steep part, small open market operations move the rate. On the flat part (try "Flood with reserves"), they do nothing, and only moving the floor moves the rate. That is the shift from the pre-2008 system to today's floor system.</p>
+  </div>
+  <div>
+   <h2>The traditional toolkit</h2>
+   <div class="why" style="grid-template-columns:minmax(0,1fr)">
+    <div class="card"><h3>Open market operations</h3><p style="margin:0">Buying Treasuries adds reserves: supply shifts right and the rate falls. Selling drains them. Before 2008 the New York Fed's desk did this almost daily to keep the rate near target.</p></div>
+    <div class="card"><h3>The discount rate</h3><p style="margin:0">The rate on Fed loans to banks. It caps the funds rate: no bank borrows from another for more than it pays the Fed. Since 2003 primary credit has been priced above the target.</p></div>
+    <div class="card"><h3>Reserve requirements</h3><p style="margin:0">Banks had to hold a share of deposits as reserves, creating steady demand. Raising the ratio shifts demand right. Requirements were cut to zero in March 2020.</p></div>
+   </div>
+  </div>
+ </div></div>
+ <div class="band sec"><div class="wrap">
+  <h2>The same market with real numbers</h2>
+  <p>Now the axes carry actual interest rates, and the presets use the Fed's actual settings. Notice how narrow today's corridor is: the floor (IORB <span data-b="iorb">3.90%</span>) and ceiling (<span data-b="pc">4.00%</span>) are only <span data-b="gap">10</span> basis points apart, so the graph looks squeezed. That is real: the modern Fed keeps the walls close together and supplies so many reserves that the curves meet on the flat part.</p>
+  <div class="grid2">
+   <div class="card" style="background:#0a291f;border-color:#ffffff22;color:#e4eee8">
+    <div class="fig" id="rmFig"><svg id="rmSvg" role="img" aria-label="Supply and demand for reserves with real rates"></svg></div>
+    <div class="figs" id="rmFigs"></div>
+   </div>
+   <div class="card">
+    <div class="kicker">Presets</div>
+    <div class="btns" id="rmPre"></div>
+    <div class="ctrls">
+     <div class="ctrl"><label for="rS">Reserve supply (open market operations) <output id="rSo"></output></label><input type="range" id="rS" min="4" max="96" step=".5" value="68"></div>
+     <div class="ctrl"><label for="rD">Bank demand for reserves (shift) <output id="rDo"></output></label><input type="range" id="rD" min="-10" max="45" step=".5" value="12"></div>
+     <div class="ctrl"><label for="rI">IORB: interest on reserve balances (floor) <output id="rIo"></output></label><input type="range" id="rI" min="0" max="6" step=".05" value="3.9"></div>
+     <div class="ctrl"><label for="rDR">Discount rate (ceiling) <output id="rDRo"></output></label><input type="range" id="rDR" min="0" max="7" step=".05" value="4"></div>
+    </div>
+    <div class="kicker">Policy experiments</div>
+    <div class="btns" id="rmExp"></div>
+    <div class="status" id="rmS"></div>
+    <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:12px"><h3>Challenge</h3><p class="note">Load the pre-2008 preset, then press Start. Hit the FOMC's target using only open market operations (the supply slider).</p><div class="btns"><button id="chal" class="pri">Start a challenge</button></div><div class="status" id="chalS">No challenge running.</div></div>
+   </div>
+  </div>
+ </div></div>
+ <div class="band sec"><div class="wrap">
+  <h2>The demand curve in the data</h2>
+  <div class="grid2">
+   <div><p>Each dot is a quarter: the reserves banks held, against how far the fed funds rate sat from IORB. With $2–4 trillion of reserves, the rate sits just below the floor (the curve is flat). In 2019, when reserves fell to about $1.5 trillion, the rate pushed above IORB: the curve started to slope, and in September 2019 repo rates spiked. That episode taught the Fed where "ample" ends.</p>
+   <p>Why is the funds rate usually a few basis points <i>below</i> IORB? Some lenders, mainly Federal Home Loan Banks, cannot earn IORB, so they lend to banks for a bit less. Banks pocket the difference. The textbook model ignores this.</p></div>
+   <div class="card"><div class="chart"><canvas id="cSc"></canvas></div>
+   <details data-tbl="cSc"><summary>Show the numbers</summary><div class="scroll"></div></details>
+   <div class="src">Reserves: FRED <a href="https://fred.stlouisfed.org/series/WRESBAL">WRESBAL</a> (first week of quarter). Rate: monthly <a href="https://fred.stlouisfed.org/series/FEDFUNDS">FEDFUNDS</a> minus IORB (IOER before July 2021) mid-month. Months with a rate change are dropped.</div></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ PAGE 4: MODERN ============ -->
+<section class="page" id="p-modern">
+ <div class="band hero"><div class="wrap heroGrid">
+  <div>
+   <div class="kicker" style="color:#b9d3c5">Dual mandate · Modern policy</div>
+   <h1>How the Fed hits its target today: a ladder of administered rates</h1>
+   <p>The FOMC announces a <b>target range</b>, now <span data-b="rangeTo">3.75% to 4.00%</span>, set on <span data-b="since">Sep 17, 2026</span>. It then sets the rates it pays and charges so that market rates land inside. The <b>effective fed funds rate</b> (EFFR) and <b>SOFR</b> are what markets actually pay.</p>
+   <div class="figs" id="mdFigs"></div>
+  </div>
+  <div class="card" style="background:#0a291f;border-color:#ffffff22;color:#e4eee8">
+   <div class="fig" id="ldFig"><svg id="ldSvg" role="img" aria-label="Rate ladder"></svg></div>
+  </div>
+ </div></div>
+<div class="band"><div class="wrap corGrid">
+  <div class="card corCard" style="background:#0f3b2e;border-color:#0f3b2e;padding:clamp(12px,2vw,22px)"><div id="corBox"></div></div>
+  <div>
+   <p class="note swipe">Swipe the picture sideways to see the borrowers.</p>
+   <div class="kicker">The key picture</div>
+   <h2>Who lends to whom, and at what rate</h2>
+   <p>Every arrow is an overnight loan of cash, drawn at the height of its interest rate. Read it top to bottom.</p>
+   <p><b>Top: the Fed lends.</b> Banks can borrow at the discount window, and banks and dealers at the standing repo facility, both at <span data-b="pc">4.00%</span>. Nobody pays a private lender more than the Fed charges, so this is the <b>ceiling</b>.</p>
+   <p><b>Bottom: the Fed borrows.</b> Banks lend to the Fed by holding reserves, earning IORB (<span data-b="iorb">3.90%</span>). Money funds, which cannot hold reserves, lend through ON RRP at <span data-b="rrp">3.75%</span>. Nobody lends to a private borrower for less than the Fed would pay, so these rates are the <b>floor</b>.</p>
+   <p><b>Middle: private markets.</b> Home Loan Banks lend fed funds to banks (EFFR <span data-b="effr">3.88%</span>); money funds lend to dealers in repo (SOFR). Both settle between the walls, which is how the Fed hits its target without setting these rates directly.</p>
+  </div>
+ </div></div>
+  <div class="band"><div class="wrap grid2">
+  <div class="card">
+   <h3>Play FOMC</h3>
+   <div class="kicker">Policy decision (from today's settings)</div>
+   <div class="btns" id="fomc"></div>
+   <div class="ctrls"><div class="ctrl"><label for="rc">Reserve conditions <output id="rco"></output></label><input type="range" id="rc" min="0" max="100" value="64"></div></div>
+   <div class="btns"><button data-rc="5">2021–22 abundant</button><button data-rc="40">Ample</button><button data-rc="64">Today</button><button data-rc="95">Too scarce</button></div>
+   <div class="status" id="ldS"></div>
+   <p class="note" style="margin-top:8px">The decision moves every administered rate together. Reserve conditions move the market rates within the walls. The market-rate model is a teaching approximation.</p>
+  </div>
+  <div>
+   <h3>Why IORB sits above EFFR</h3>
+   <p>Look closely at the picture: banks earn <span data-b="iorb">3.90%</span> from the Fed but borrow fed funds at <span data-b="effr">3.88%</span>. Home Loan Banks cannot hold interest-bearing reserves, so they lend to banks for slightly less than IORB, and banks pocket the spread. That arbitrage keeps EFFR just under IORB.</p>
+   <h3>Why SOFR can poke above IORB</h3>
+   <p>Repo depends on how much cash money funds have to lend. When reserves get tight, as at month-ends in late 2026, SOFR rises toward the <span data-b="pc">4.00%</span> ceiling, and the standing repo facility is what stops it there. Slide reserve conditions in Play FOMC to see this happen.</p>
+  </div>
+ </div></div>
+ <div class="band sec"><div class="wrap">
+  <h2>The rates, one by one</h2>
+  <div class="gloss" id="gloss"></div>
+ </div></div>
+ <div class="band sec"><div class="wrap">
+  <h2>In the data</h2>
+  <div class="card">
+   <h3>Policy rates and the effective fed funds rate, Dec 2015 to <span id="phEnd">Nov 2026</span></h3>
+   <div class="btns" id="phRange"></div>
+   <div class="chart" style="height:380px"><canvas id="cPH"></canvas></div>
+   <details data-tbl="cPH"><summary>Show the numbers</summary><div class="scroll"></div></details>
+   <div class="src">Administered rates as of mid-month, from FOMC implementation notes. EFFR: FRED <a href="https://fred.stlouisfed.org/series/FEDFUNDS">FEDFUNDS</a> (monthly average). Also see <a href="https://fred.stlouisfed.org/series/IORB">IORB</a>, <a href="https://fred.stlouisfed.org/series/RRPONTSYAWARD">RRPONTSYAWARD</a>, <a href="https://fred.stlouisfed.org/series/DFEDTARU">DFEDTARU</a>.</div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+   <div class="card">
+    <h3>Day by day: SOFR and EFFR against the Fed's walls</h3>
+    <div class="chart"><canvas id="cDay"></canvas></div>
+    <details data-tbl="cDay"><summary>Show the numbers</summary><div class="scroll"></div></details>
+    <div class="src">FRED <a href="https://fred.stlouisfed.org/series/SOFR">SOFR</a>, <a href="https://fred.stlouisfed.org/series/EFFR">EFFR</a>. <span id="sofrNote"></span></div>
+   </div>
+   <div class="card">
+    <h3>ON RRP usage: from $2.2 trillion to almost zero ($ billions)</h3>
+    <div class="chart"><canvas id="cRRP"></canvas></div>
+    <details data-tbl="cRRP"><summary>Show the numbers</summary><div class="scroll"></div></details>
+    <div class="src">FRED <a href="https://fred.stlouisfed.org/series/RRPONTSYD">RRPONTSYD</a>, first business day of each month. A full ON RRP means excess liquidity; an empty one means QT has drained the slack, one reason QT ended in Dec 2025.</div>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ LENDER ============ -->
+<section class="page" id="p-lender">
+ <div class="band hero"><div class="wrap heroGrid">
+  <div>
+   <div class="kicker" style="color:#b9d3c5">Job 2</div>
+   <h1>Lender of last resort: stop the run before it kills a sound bank</h1>
+   <p>Banks fund long-term, hard-to-sell loans with deposits that can leave any day. In a panic, even a healthy bank can be forced to dump assets at fire-sale prices, and those losses can make it truly insolvent. The Fed breaks that loop by lending against good collateral.</p>
+   <p>Walter Bagehot's 1873 rule still guides it: <b>lend freely, at a penalty rate, against good collateral</b>, to solvent institutions.</p>
+  </div>
+  <div class="card">
+   <h3>Bank-run simulator</h3>
+   <div class="ctrls">
+    <div class="ctrl"><label for="wd">Depositors who withdraw <output id="wdo"></output></label><input type="range" id="wd" min="0" max="80" value="25"></div>
+   </div>
+   <div class="btns"><button id="fedOff" class="on">No Fed backstop</button><button id="fedOn">Discount window open</button></div>
+   <div class="bankviz"><div class="stk" id="bkA"></div><div class="stk" id="bkL"></div></div>
+   <div class="stkl"><span>Assets</span><span>Liabilities + equity</span></div>
+   <div class="status" id="bkS"></div>
+   <p class="note" style="margin-top:8px">Bank starts with $10 reserves, $20 securities, $70 loans; $90 deposits, $10 equity. Fire sales: securities at −10%, loans at −35%. Fed lends 98% of securities' value and 70% of loans'.</p>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h2>Two ways the Fed lends</h2>
+  <div class="why">
+   <div class="card"><h3>The discount window</h3><p>Standing loans to banks against collateral. <b>Primary credit</b> for sound banks is priced at the top of the fed funds target range (now <span data-b="pc">4.00%</span>), a mild penalty so banks use markets first. Its weakness is <b>stigma</b>: banks fear borrowing signals trouble.</p></div>
+   <div class="card"><h3>Section 13(3) emergency facilities</h3><p>In "unusual and exigent circumstances" the Fed can lend to non-banks too. Since Dodd-Frank (2010) these programs must be broad-based, need the Treasury Secretary's approval, and cannot rescue a single failing firm.</p></div>
+   <div class="card"><h3>Swap lines and the SRF</h3><p>Dollar swap lines lend dollars to foreign central banks so global dollar shortages do not spill back home. The standing repo facility (2021) lends cash daily against Treasuries to keep repo markets orderly.</p></div>
+  </div>
+ </div></div>
+ <div class="band sec"><div class="wrap">
+  <h2>In the data</h2>
+  <div class="grid2">
+   <div class="card">
+    <h3>Discount-window lending spikes only in crises</h3>
+    <p class="note">Peak weekly primary credit outstanding each year, $ billions.</p>
+    <div class="chart sm"><canvas id="cPC"></canvas></div>
+    <details data-tbl="cPC"><summary>Show the numbers</summary><div class="scroll"></div></details>
+    <div class="src">H.4.1 via FRED <a href="https://fred.stlouisfed.org/series/WLCFLPCL">WLCFLPCL</a>. 2023 also saw the Bank Term Funding Program, not counted here.</div>
+   </div>
+   <div class="card">
+    <h3>Loans, facilities and other assets on the Fed's books ($ billions)</h3>
+    <p class="note">Total assets minus Treasuries and MBS. Crisis lending shows up as the 2008 spike (over $1 trillion).</p>
+    <div class="chart sm"><canvas id="cOTH"></canvas></div>
+    <details data-tbl="cOTH"><summary>Show the numbers</summary><div class="scroll"></div></details>
+    <div class="src">FRED <a href="https://fred.stlouisfed.org/series/WALCL">WALCL</a> − <a href="https://fred.stlouisfed.org/series/TREAST">TREAST</a> − <a href="https://fred.stlouisfed.org/series/WSHOMCB">WSHOMCB</a>, first week of each quarter. Includes swap lines, repo and other items.</div>
+   </div>
+  </div>
+ </div></div>
+ <div class="band sec"><div class="wrap">
+  <h2>The lender of last resort in action</h2>
+  <div class="tlx" id="lolrHist"></div>
+ </div></div>
+</section>
+
+<!-- ============ REGULATOR ============ -->
+<section class="page" id="p-regulator">
+ <div class="band hero"><div class="wrap heroGrid">
+  <div>
+   <div class="kicker" style="color:#b9d3c5">Job 3</div>
+   <h1>Bank regulator: making sure banks can absorb losses</h1>
+   <p>The Fed supervises bank holding companies, state banks that join the Federal Reserve System, and the U.S. operations of foreign banks. The core idea is <b>capital</b>: the owners' money that absorbs losses before depositors and taxpayers do.</p>
+   <p>Set a bank's capital, then hit it with a recession. Would it pass a stress test?</p>
+  </div>
+  <div class="card">
+   <h3>Capital cushion simulator</h3>
+   <div class="ctrls">
+    <div class="ctrl"><label for="kr">Capital as % of assets <output id="kro"></output></label><input type="range" id="kr" min="2" max="20" step=".5" value="10"></div>
+    <div class="ctrl"><label for="ls">Loan losses in a bad year (% of assets) <output id="lso"></output></label><input type="range" id="ls" min="0" max="20" step=".5" value="4"></div>
+   </div>
+   <div class="btns"><button data-ls="1.5">Mild downturn</button><button data-ls="5">Severe recession</button><button data-ls="9">2008-style crisis</button></div>
+   <div class="trow"><div class="nm"><span>Capital before losses</span><b id="k0"></b></div><div class="bar"><i id="k0b" style="background:var(--g)"></i></div></div>
+   <div class="trow"><div class="nm"><span>Capital after losses</span><b id="k1"></b></div><div class="bar"><i id="k1b" style="background:var(--blue)"></i></div></div>
+   <div class="trow"><div class="nm"><span>Minimum + buffer (7%, simplified)</span><b>7.0%</b></div><div class="bar"><i style="width:35%;background:var(--gold)"></i></div></div>
+   <div class="status" id="kS"></div>
+   <p class="note" style="margin-top:8px">Illustrative loss sizes. Real rules use risk-weighted assets (CET1 minimum 4.5% plus buffers).</p>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h2>The supervisor's toolkit</h2>
+  <div class="why">
+   <div class="card"><h3>Capital requirements</h3><p>Minimum ratios of equity to risk-weighted assets, built on the international Basel standards. The largest banks carry extra "surcharges" because their failure would hurt everyone.</p></div>
+   <div class="card"><h3>Stress tests</h3><p>Each year the Fed designs a severe hypothetical recession and projects each large bank's losses. The results set each bank's <b>stress capital buffer</b>, so capital rules move with measured risk.</p></div>
+   <div class="card"><h3>Liquidity rules</h3><p>Large banks must hold enough cash and Treasuries to survive 30 days of outflows (the liquidity coverage ratio). Liquidity is what kills banks fastest, as the bank-run simulator shows.</p></div>
+   <div class="card"><h3>Examinations</h3><p>Examiners visit banks, review loans, risk management and governance, and assign confidential ratings. Weak ratings bring orders to fix problems.</p></div>
+   <div class="card"><h3>Living wills</h3><p>The biggest banks must file resolution plans showing how they could fail in bankruptcy without a bailout.</p></div>
+  </div>
+ </div></div>
+ <div class="band sec"><div class="wrap grid2">
+  <div>
+   <h2>Who regulates whom</h2>
+   <p>The U.S. splits bank oversight across agencies by charter. A single banking group can answer to several at once: the Fed for the holding company, the OCC or a state for the bank itself, and the FDIC as insurer.</p>
+   <p>The Fed's role grew after each crisis: holding companies in 1956, financial holding companies in 1999, and systemically important firms after 2010. See the <a href="#laws">laws timeline</a>.</p>
+  </div>
+  <div class="card">
+   <table class="stack"><thead><tr><th>Regulator</th><th style="text-align:left">Main charge</th></tr></thead><tbody>
+    <tr><td>Federal Reserve</td><td style="text-align:left;white-space:normal">Bank and financial holding companies, state member banks, foreign banks' U.S. operations, large-bank stress tests</td></tr>
+    <tr><td>OCC</td><td style="text-align:left;white-space:normal">National banks and federal savings associations</td></tr>
+    <tr><td>FDIC</td><td style="text-align:left;white-space:normal">State non-member banks; insures deposits; resolves failed banks</td></tr>
+    <tr><td>State regulators</td><td style="text-align:left;white-space:normal">Charter and examine state banks, alongside the Fed or FDIC</td></tr>
+    <tr><td>CFPB</td><td style="text-align:left;white-space:normal">Consumer protection at banks over $10 billion (since 2011)</td></tr></tbody></table>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ PEOPLE ============ -->
+<section class="page" id="p-people">
+ <div class="band hero"><div class="wrap">
+  <h1>The people who shaped the Fed</h1>
+  <p>Laws set what the Fed may do; people decided what it actually did. Here are the builders who created it, the chairs who ran it, and the economists whose ideas changed how it thinks. Click a bar or a dot to jump to that person, or filter by group.</p>
+  <div class="fig" style="min-height:190px;margin-top:10px" id="pTlFig"><svg id="pTl" role="img" aria-label="Timeline of Fed chairs' terms and other key figures"></svg></div>
+  <p style="font-size:14px;margin-top:6px">The middle row shows every chair's term. Unlabelled bars are early chairs (Hamlin, Harding, Crissinger, Young, Meyer, Black), McCabe and Miller; hover to see names.</p>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <div class="btns" id="pFilt"></div>
+  <div class="people" id="pList"></div>
+  <div class="card" style="margin-top:24px">
+   <h3>Discussion questions</h3>
+   <p>1. Compare Burns and Volcker. Both faced high inflation; what did each do, and what does the comparison say about why central bank independence matters?</p>
+   <p>2. Bernanke studied the Fed's failures in the 1930s. Which of his 2008 actions look like direct answers to Friedman and Schwartz's critique?</p>
+   <p style="margin:0">3. Eccles and Martin both expanded the Fed's power, through a law and through an agreement. Which lasting features of today's Fed trace back to each?</p>
+  </div>
+  <p class="note" style="margin-top:14px">Biographical summaries are short teaching notes. Their assessments of each person's record reflect common views among historians and economists, and several remain debated.</p>
+ </div></div>
+</section>
+
+<!-- ============ LAWS ============ -->
+<section class="page" id="p-laws">
+ <div class="band hero"><div class="wrap">
+  <h1>The laws that shaped the Fed</h1>
+  <p>The Fed can do only what Congress allows. Most of its powers arrived after a crisis showed something was missing. Click a dot to jump to the law, or filter by job.</p>
+  <div class="fig" style="min-height:190px;margin-top:10px" id="lawTlFig"><svg id="lawTl" role="img" aria-label="Timeline of Fed laws by job"></svg></div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <div class="btns" id="lawFilt"></div>
+  <div class="laws" id="lawList"></div>
+  <div class="card" style="margin-top:24px">
+   <h3>Live debates, 2025–2026</h3>
+   <p>Several bills now before Congress would change the Fed again, but none has become law. In September 2025, House Financial Services Chair French Hill introduced a bill to replace the dual mandate with a single price-stability goal. Other bills would bar Fed governors from holding a second presidential appointment or otherwise protect the Fed's independence. Leadership also changed: Kevin Warsh succeeded Jerome Powell as Chair in May 2026.</p>
+   <p class="note" style="margin:0 0 10px">Classroom question: what would a single mandate change about how the Fed responds to a recession like 2008 or 2020?</p>
+   <a class="btnlink" href="#people">Meet the people who shaped the Fed →</a>
+  </div>
+ </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap"><p>Built for teaching. Data from FRED (Federal Reserve Bank of St. Louis), the Federal Reserve's H.4.1 release and FOMC statements, current through <span data-b="asOf">Dec 2, 2026</span>. The data refresh automatically each weekday. Simulators are simplified models, not forecasts. Each chart links to its FRED series so students can pull the full history.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+(async()=>{
+let D;try{const r=await fetch('data.json',{cache:'no-store'});D=await r.json()}catch(e){document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="band"><div class="wrap"><div class="status bad">The data file did not load. Refresh the page to try again.</div></div></div>');return}
+// ---------- DATA ----------
+const MON=['Jan','Apr','Jul','Oct'];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mlab=(y0,m0,n)=>Array.from({length:n},(_,i)=>{const k=m0+i;return MN[k%12]+' '+(y0+Math.floor(k/12))});
+const {WALCL,TRE,MBS,RES,BASE,M2,CPI,UN,M2V}=D.Q;
+const QL=[];for(let i=0;i<WALCL.length;i++)QL.push(MON[i%4]+' '+(2007+Math.floor(i/4)));
+const PCE=D.PCE.v,FF=D.FF.v,POL=D.POL,RRP=D.RRP.v,P0=D.policy;
+const polAt=d=>{let p=null;for(const r of POL)if(r[0]<=d)p=r;return p};
+const PCY=Object.keys(D.PC).map(Number).sort((x,y)=>x-y),PCV=PCY.map(y=>D.PC[y]);
+const FFL=mlab(2007,0,FF.length);
+const lastIdx=a=>{for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return i;return -1};
+const dFmt=d=>{const[y,m,dd]=d.split('-');return dd?`${MN[+m-1]} ${+dd}, ${y}`:`${MN[+m-1]} ${y}`};
+const pct=(v,n=2)=>v==null?'–':v.toFixed(n)+'%';
+const DS=D.daily.SOFR,DE=D.daily.EFFR;const lastE=DE[DE.length-1],lastS=DS[DS.length-1];
+const sofrAvg=(()=>{let r=DS.filter(x=>x[0]>=P0.since).slice(-20).map(x=>x[1]);if(!r.length)r=[DS[DS.length-1][1]];return r.reduce((a,b)=>a+b,0)/r.length})();
+const BIND={range:`${P0.lo.toFixed(2)}–${P0.hi.toFixed(2)}%`,rangeTo:`${pct(P0.lo)} to ${pct(P0.hi)}`,since:dFmt(P0.since),iorb:pct(P0.iorb),pc:pct(P0.pc),rrp:pct(P0.rrp),gap:String(Math.round((P0.pc-P0.iorb)*100)),
+ effr:pct(lastE[1]),effrDate:dFmt(lastE[0]),sofr:pct(lastS[1]),sofrDate:dFmt(lastS[0]),un:pct(D.M.UNRATE[1],1),unDate:dFmt(D.M.UNRATE[0]),pce:pct(D.M.PCE_YOY[1],1),pceDate:dFmt(D.M.PCE_YOY[0]),
+ assets:'$'+(D.H41.total/1000).toFixed(1)+' trillion',assetsT:'$'+(D.H41.total/1000).toFixed(1)+'T',h41Date:dFmt(D.H41.date),asOf:dFmt(D.asOf)};
+document.querySelectorAll('[data-b]').forEach(el=>{const v=BIND[el.dataset.b];if(v!=null)el.textContent=v});
+// ---------- helpers ----------
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt=(v,d=1)=>v==null||isNaN(v)?'–':v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const yoy=(a,i,lag=4)=>a[i]!=null&&a[i-lag]!=null?(a[i]/a[i-lag]-1)*100:null;
+const charts={};
+function resolveCol(c){if(c&&c.startsWith('--')){const v=css(c);if(v.startsWith('light-dark'))return v;return v}return c}
+function palette(){const dark=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ return dark?{ink:'#e4eee8',mut:'#9db3a8',line:'#24402f',g:'#5fc49a',coral:'#ff7a5c',blue:'#79b0ee',gold:'#e3b450',violet:'#ae97ea',grey:'#8aa096',band:'#ffffff10',bandTxt:'#9db3a8'}
+ :{ink:'#10241c',mut:'#4b6156',line:'#d3e0d8',g:'#1d6b4f',coral:'#d9482b',blue:'#2363a8',gold:'#a87412',violet:'#6a4bb0',grey:'#7d8f86',band:'#0f3b2e0d',bandTxt:'#4b6156'}}
+const bandPlugin={id:'bands',beforeDatasetsDraw(ch,a,o){const B=ch.config.data.bands;if(!B)return;const{ctx,chartArea:ca,scales:{x}}=ch;const P=palette();ctx.save();ctx.beginPath();ctx.rect(ca.left,ca.top,ca.width,ca.height);ctx.clip();
+ B.forEach((b,i)=>{const L=ch.data.labels;const i0=L.indexOf(b.from),i1=L.indexOf(b.to);if(i0<0||i1<0)return;const x0=x.getPixelForValue(i0),x1=x.getPixelForValue(i1);ctx.fillStyle=i%2?P.band:P.band.replace(/..$/,'18');ctx.fillStyle=b.c||P.band;ctx.fillRect(x0,ca.top,x1-x0,ca.height);
+ if(ch.width>520&&x1-x0>18){ctx.fillStyle=P.bandTxt;ctx.font='600 12px Public Sans, sans-serif';ctx.textAlign='center';ctx.fillText(b.label,(x0+x1)/2,ca.top+14)}});ctx.restore()}};
+const hlinePlugin={id:'hlines',afterDatasetsDraw(ch){const H=ch.config.data.hlines;if(!H)return;const{ctx,chartArea:ca,scales}=ch;ctx.save();H.forEach(h=>{const y=scales[h.axis||'y'].getPixelForValue(h.v);if(y<ca.top||y>ca.bottom)return;ctx.strokeStyle=h.c;ctx.setLineDash([6,5]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ca.left,y);ctx.lineTo(ca.right,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=h.c;ctx.font='600 12px Public Sans, sans-serif';ctx.textAlign='right';ctx.fillText(h.t,ca.right-4,y-5)});ctx.restore()}};
+function baseOpts(P,extra={}){return Object.assign({responsive:true,maintainAspectRatio:false,animation:{duration:500},interaction:{mode:'index',intersect:false},
+ plugins:{legend:{labels:{color:P.ink,font:{family:'Public Sans',size:13},boxWidth:14,usePointStyle:true}},tooltip:{titleFont:{family:'Public Sans'},bodyFont:{family:'Public Sans'}}},
+ scales:{x:{ticks:{color:P.mut,maxRotation:0,autoSkip:true,maxTicksLimit:innerWidth<520?5:9,font:{family:'Public Sans'}},grid:{display:false}},y:{ticks:{color:P.mut,font:{family:'Public Sans'}},grid:{color:P.line}}}},extra)}
+const builders={},rangeState={};
+function build(id){const f=builders[id];if(!f)return;if(charts[id])charts[id].destroy();const el=document.getElementById(id);if(!el||!el.offsetParent)return;const cfg=f(palette());cfg.data.bands=cfg.options._bands;cfg.data.hlines=cfg.options._hl;delete cfg.options._bands;delete cfg.options._hl;charts[id]=new Chart(el,cfg);const rs=rangeState[id];if(rs){charts[id].options.scales.x.min=rs[0];charts[id].options.scales.x.max=rs[1];charts[id].update('none')}}
+function buildVisible(){Object.keys(builders).forEach(id=>{const el=document.getElementById(id);if(el&&el.offsetParent&&!charts[id])build(id)})}
+function rebuildAll(){Object.keys(charts).forEach(id=>{charts[id].destroy();delete charts[id]});buildVisible();drawTB();drawRM();drawLadder();drawPC();drawLawTl();renderLaws();renderPeople();drawPeopleTl()}
+function rangeBtns(host,chartId,ranges){const h=$(host);h.innerHTML=ranges.map((r,i)=>`<button data-i="${i}" class="${i?'':'on'}">${r[0]}</button>`).join('');
+ h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;h.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const r=ranges[+b.dataset.i];rangeState[chartId]=[r[1],r[2]];const c=charts[chartId];if(!c)return;c.options.scales.x.min=r[1];c.options.scales.x.max=r[2];c.update()})}
+// tables on demand
+document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.open||!d.dataset.tbl)return;const c=charts[d.dataset.tbl];if(!c)return;
+ const ds=c.data.datasets.filter(x=>!x.hideInTable);const lbl=c.data.labels||ds[0].data.map(p=>p.d);
+ const rows=lbl.map((l,i)=>`<tr><td>${l}</td>${ds.map(s=>{const v=s.data[i];const n=typeof v==='object'&&v?v.y:v;return`<td>${n==null?'–':(+n).toFixed(s.dec??2)}</td>`}).join('')}</tr>`).join('');
+ d.querySelector('.scroll').innerHTML=`<table><thead><tr><th>Date</th>${ds.map(s=>`<th>${s.label}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`},true);
+
+// ---------- PAGE 1 ----------
+const lastPce=D.M.PCE_YOY[1];
+// bank run
+let fedOn=false;
+function bank(){const w=+$('#wd').value;$('#wdo').textContent=w+'%';const W=90*w/100;let R=10,S=20,L=70,FL=0,loss=0,need=W,fail=false;
+ const fromR=Math.min(R,need);R-=fromR;need-=fromR;
+ if(fedOn){const cap=S*.98+L*.7;FL=Math.min(need,cap);need-=FL;if(need>0.001)fail=true}
+ else{const sNeed=Math.min(S*.9,need);const sSold=sNeed/.9;S-=sSold;loss+=sSold*.1;need-=sNeed;if(need>0){const lNeed=Math.min(L*.65,need);const lSold=lNeed/.65;L-=lSold;loss+=lSold*.35;need-=lNeed;if(need>0.001)fail=true}}
+ const D=90-W+ (fail?need:0), E=10-loss;const tot=Math.max(100,R+S+L,D+FL+Math.max(E,0));
+ const h=v=>Math.max(v,0)/tot*100+'%';
+ $('#bkA').innerHTML=`<div style="height:${h(R)};background:#9fd8bd">${R>4?'Reserves':''}</div><div style="height:${h(S)};background:#a9c8ee">${S>4?'Securities':''}</div><div style="height:${h(L)};background:#e3c27e">${L>6?'Loans':''}</div>`;
+ $('#bkL').innerHTML=`<div style="height:${h(D)};background:#cfe0d6">${D>6?'Deposits':''}</div>${FL>0?`<div style="height:${h(FL)};background:#ff9e86">${FL>4?'Fed loan':''}</div>`:''}<div style="height:${h(E)};background:#5fc49a">${E>3?'Equity':''}</div>`;
+ const s=$('#bkS');let msg,bad=false;
+ if(fail){msg=fedOn?'Even the Fed cannot fully cover this run: collateral runs out. In practice the bank would be resolved by the FDIC.':'Bank fails: it ran out of assets to sell before paying all depositors.';bad=true}
+ else if(E<=0){msg=`Insolvent. Fire-sale losses of $${fmt(loss)} wiped out its $10 of equity. A sound bank was killed by the run.`;bad=true}
+ else if(fedOn&&FL>0){msg=`Survives. It borrowed $${fmt(FL)} from the discount window against its loans, with no fire-sale losses. Equity intact at $10.`}
+ else if(loss>0){msg=`Survives, barely: fire-sale losses of $${fmt(loss)} cut equity to $${fmt(E)}.`}
+ else msg='Survives using its own reserves. No help needed.';
+ s.textContent=msg;s.className='status '+(bad?'bad':'ok')}
+$('#wd').addEventListener('input',bank);
+$('#fedOff').onclick=()=>{fedOn=false;$('#fedOff').classList.add('on');$('#fedOn').classList.remove('on');bank()};
+$('#fedOn').onclick=()=>{fedOn=true;$('#fedOn').classList.add('on');$('#fedOff').classList.remove('on');bank()};
+bank();
+function cap(){const k=+$('#kr').value,l=+$('#ls').value;$('#kro').textContent=k+'%';$('#lso').textContent=l+'%';const k1=(k-l)/(100-l)*100;
+ $('#k0').textContent=k.toFixed(1)+'%';$('#k0b').style.width=k*5+'%';$('#k1').textContent=k1.toFixed(1)+'%';$('#k1b').style.width=Math.max(0,k1)*5+'%';
+ const s=$('#kS');if(k1<0){s.textContent='Insolvent: losses exceed capital. Depositors and the FDIC take losses.';s.className='status bad'}
+ else if(k1<4.5){s.textContent='Critically low capital. Regulators would force the bank to raise capital, restrict it, or close it.';s.className='status bad'}
+ else if(k1<7){s.textContent='Solvent but below the buffer: no dividends or buybacks until capital is rebuilt.';s.className='status'}
+ else{s.textContent='Passes: still above the minimum plus buffer after the shock. This is what a stress test checks.';s.className='status ok'}}
+['#kr','#ls'].forEach(i=>$(i).addEventListener('input',cap));cap();
+builders.cPC=P=>({type:'bar',data:{labels:PCY,datasets:[{label:'Peak primary credit ($B)',data:PCV,backgroundColor:PCV.map(v=>v>40?P.coral:P.grey),borderRadius:4,dec:1}]},options:baseOpts(P,{plugins:{legend:{display:false}}})});
+const pceY=QL.map((_,i)=>PCE[i+4]!=null&&PCE[i]!=null?(PCE[i+4]/PCE[i]-1)*100:null);
+builders.cMand=P=>({type:'line',data:{labels:QL,datasets:[{label:'Unemployment rate (%)',data:UN,borderColor:P.blue,backgroundColor:P.blue,pointRadius:0,borderWidth:2.5,spanGaps:true,dec:1},{label:'Core PCE inflation (% y/y)',data:pceY,borderColor:P.coral,backgroundColor:P.coral,pointRadius:0,borderWidth:2.5,dec:2}]},options:baseOpts(P,{_hl:[{v:2,c:P.coral,t:'2% inflation goal'}]})});
+rangeBtns('#mRange','cMand',[['All years',undefined,undefined],['2007–2014','Jan 2007','Oct 2014'],['2015–2019','Jan 2015','Oct 2019'],['2020–today','Jan 2020',QL[QL.length-1]]]);
+
+// ---------- HOME / DUAL MANDATE ----------
+const figHTML=a=>a.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+$('#homeFigs').innerHTML=figHTML([[BIND.range,'Fed funds target range'],[BIND.pce,'Core PCE inflation, '+BIND.pceDate],[BIND.un,'Unemployment, '+BIND.unDate],[BIND.assetsT,'Fed total assets']]);
+$('#hmPce').textContent=fmt(lastPce,1)+'%';
+$('#dmFigs').innerHTML=figHTML([[BIND.un,'Unemployment, '+BIND.unDate],[BIND.pce,'Core PCE inflation, '+BIND.pceDate],['2%','Inflation goal'],[BIND.range,'Target range since '+BIND.since]]);
+$$('.facade .col').forEach(c=>{const go=()=>{location.hash=c.dataset.go};c.addEventListener('click',go);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+$$('[data-ls]').forEach(b=>b.onclick=()=>{$('#ls').value=b.dataset.ls;cap()});
+const FLOW=[['FOMC sets the fed funds target range','then adjusts the rates the Fed pays and charges (IORB, ON RRP, discount rate) to match'],['Overnight rates follow','The effective fed funds rate (EFFR) and SOFR move into the new range within a day'],['Market rates move','Treasury yields, mortgage and loan rates, the dollar, stock prices'],['Spending and hiring respond','Housing, business investment, big-ticket purchases, exports'],['Jobs and prices adjust','Unemployment and inflation, over one to two years']];
+$('#flow').innerHTML=FLOW.map(f=>`<div class="fl"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+builders.cOTH=P=>{const o=baseOpts(P);o.plugins.legend.display=false;o._bands=[{from:'Oct 2008',to:'Oct 2009',label:'2008'},{from:'Apr 2020',to:'Jul 2020',label:'2020'},{from:'Apr 2023',to:'Jul 2023',label:'2023'}];
+ return{type:'line',data:{labels:QL,datasets:[{label:'Loans, facilities, other ($B)',data:OTH,borderColor:P.coral,backgroundColor:P.coral+'44',fill:'origin',pointRadius:0,borderWidth:2.5,dec:1}]},options:o}};
+
+// ---------- Phillips curve model ----------
+const pc={u:5,pe:2,un:4.3,k:.5,anch:false,trail:[]};
+const piOf=()=>pc.pe-pc.k*(pc.u-pc.un);
+function pcSync(){$('#pu').value=pc.u;$('#pe').value=pc.pe;$('#pn').value=pc.un;$('#pk').value=pc.k;$('#pe').disabled=pc.anch;
+ $('#puo').textContent=pc.u.toFixed(1)+'%';$('#peo').textContent=pc.pe.toFixed(1)+'%'+(pc.anch?' (anchored)':'');$('#pno').textContent=pc.un.toFixed(1)+'%';$('#pko').textContent=pc.k.toFixed(2);
+ $('#peAd').classList.toggle('on',!pc.anch);$('#peAn').classList.toggle('on',pc.anch);drawPC()}
+function drawPC(){const s=$('#pcSvg');if(!s||!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,ml=58,mr=14,mt=14,mb=42,pw=W-ml-mr,ph=H-mt-mb;
+ const x0=2,x1=11,y0=-2,y1=14;const X=u=>ml+(u-x0)/(x1-x0)*pw,Y=p=>mt+ph-(Math.max(y0,Math.min(y1,p))-y0)/(y1-y0)*ph;const F='font-family="Public Sans,sans-serif"';const sm=W<440;
+ let g=`<g ${F} font-size="12" fill="#9db3a8">`;for(let p=-2;p<=14;p+=2)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(p)}" y2="${Y(p)}" stroke="#ffffff${p?'14':'40'}"/><text x="${ml-6}" y="${Y(p)+4}" text-anchor="end">${p}%</text>`;
+ for(let u=2;u<=11;u++)if(!sm||u%2===0)g+=`<text x="${X(u)}" y="${mt+ph+16}" text-anchor="middle">${u}%</text>`;
+ g+=`<text x="${ml+pw/2}" y="${H-6}" text-anchor="middle" font-size="13">Unemployment rate, u (%) →</text><text x="14" y="${mt+ph/2}" transform="rotate(-90 14 ${mt+ph/2})" text-anchor="middle" font-size="13">Inflation rate, π (%) →</text></g>`;
+ g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(2)}" y2="${Y(2)}" stroke="#e3b450" stroke-width="1.5" stroke-dasharray="3 4"/><text x="${W-mr-4}" y="${Y(2)+16}" text-anchor="end" fill="#e3b450" font-size="12" font-weight="700" ${F}>2% goal</text>`;
+ g+=`<line x1="${X(pc.un)}" x2="${X(pc.un)}" y1="${mt}" y2="${mt+ph}" stroke="#79b0ee" stroke-width="2.5" stroke-dasharray="7 5"/><text x="${X(pc.un)+6}" y="${mt+14}" fill="#79b0ee" font-size="13" font-weight="700" ${F}>Long run: u* = ${pc.un.toFixed(1)}%</text>`;
+ const p=u=>pc.pe-pc.k*(u-pc.un);g+=`<line x1="${X(x0)}" y1="${Y(p(x0))}" x2="${X(x1)}" y2="${Y(p(x1))}" stroke="#5fc49a" stroke-width="3.5"/>`;
+ const lu=x0+.15;g+=`<text x="${X(lu)}" y="${Y(p(lu))-12}" text-anchor="start" fill="#5fc49a" font-size="13" font-weight="700" ${F}>Short run (π<tspan baseline-shift="super" font-size="9">e</tspan> = ${pc.pe.toFixed(1)}%)</text>`;
+ if(pc.trail.length){g+=`<path d="${pc.trail.map((t,i)=>(i?'L':'M')+X(t.u)+' '+Y(t.p)).join('')}L${X(pc.u)} ${Y(piOf())}" fill="none" stroke="#ff7a5c" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  pc.trail.forEach((t,i)=>{g+=`<circle cx="${X(t.u)}" cy="${Y(t.p)}" r="5" fill="#ff7a5c"/><text x="${X(t.u)-8}" y="${Y(t.p)+4}" text-anchor="end" fill="#ff9e86" font-size="11" ${F}>yr ${i+1}</text>`})}
+ const cx=X(pc.u),cy=Y(piOf());g+=`<circle cx="${cx}" cy="${cy}" r="8" fill="#fff" stroke="#0a291f" stroke-width="2"/>`;
+ const lab=`π = ${piOf().toFixed(1)}%`,lw=86,right=cx+lw+16<W-mr;g+=`<rect x="${right?cx+12:cx-lw-12}" y="${cy-30}" width="${lw}" height="24" rx="6" fill="#fff"/><text x="${(right?cx+12:cx-lw-12)+lw/2}" y="${cy-13}" text-anchor="middle" fill="#0a291f" font-size="14" font-weight="800" ${F}>${lab}</text>`;
+ s.innerHTML=g;
+ const pi=piOf(),gap=pc.u-pc.un;let m=`This year: inflation ${pi.toFixed(1)}%, unemployment ${pc.u.toFixed(1)}%. `;
+ if(Math.abs(gap)<.05)m+='Unemployment is at its natural rate, so inflation equals expectations. This is the only stable point.';
+ else if(gap<0)m+=pc.anch?'Below the natural rate with anchored expectations: inflation runs above 2% but does not spiral, because the curve does not shift.':'Below the natural rate: inflation exceeds expectations. Press "Next year" and expectations catch up, shifting the curve up.';
+ else m+=pc.anch?'Above the natural rate with anchored expectations: inflation falls a little below 2% and stays there; the curve does not shift down.':'Above the natural rate: inflation undershoots expectations. Press "Next year" and expectations fall, shifting the curve down: this is how disinflation works.';
+ $('#pS').textContent=m}
+[['pu','u'],['pe','pe'],['pn','un'],['pk','k']].forEach(([id,k])=>$('#'+id).addEventListener('input',()=>{pc[k]=+$('#'+id).value;pcSync()}));
+$('#peAd').onclick=()=>{pc.anch=false;pcSync()};$('#peAn').onclick=()=>{pc.anch=true;pc.pe=2;pcSync()};
+$('#pNext').onclick=()=>{const p=piOf();pc.trail.push({u:pc.u,p});if(pc.trail.length>12)pc.trail.shift();pc.pe=pc.anch?2:Math.max(0,Math.min(12,Math.round(p*10)/10));pcSync()};
+$('#pReset').onclick=()=>{pc.trail=[];pcSync()};
+const PCP=[['1960s menu',{u:3.5,pe:1.5,un:5,k:.5,anch:false}],['1970s spiral',{u:4,pe:3,un:5.5,k:.5,anch:false}],['Volcker disinflation',{u:9.5,pe:10,un:6,k:.5,anch:false}],['Anchored 2010s',{u:3.6,pe:2,un:4.3,k:.1,anch:true}]];
+$('#pPre').innerHTML=PCP.map((p,i)=>`<button data-p="${i}">${p[0]}</button>`).join('');
+$('#pPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;Object.assign(pc,PCP[+b.dataset.p][1]);pc.trail=[];pcSync()};
+const ro3=new ResizeObserver(drawPC);ro3.observe($('#pcFig'));pcSync();
+
+// ---------- Phillips curve data ----------
+const UNJ=[5.2,6.6,5.8,5.7,5.6,4.9,4.0,3.9,3.7,3.4,3.9,5.9,5.8,4.9,5.1,8.1,7.9,7.5,6.4,5.9,6.3,7.5,8.6,10.4,8.0,7.3,6.7,6.6,5.7,5.4,5.4,6.4,7.3,7.3,6.6,5.6,5.6,5.3,4.6,4.3,4.0,4.2,5.7,5.8,5.7,5.3,4.7]; // Jan 1960..2006
+const PCJ=[15.501,15.822,16.032,16.235,16.451,16.717,16.930,17.159,17.695,18.318,19.170,20.071,21.080,21.877,22.463,23.714,26.119,27.844,29.505,31.414,33.549,36.315,39.861,42.829,45.357,47.121,49.165,51.101,52.578,54.606,57.152,59.181,61.637,63.641,65.432,66.902,68.475,69.849,71.144,72.210,73.180,74.306,75.796,76.871,78.240,79.671,81.401]; // Jan 1959..2005
+const coreJ=y=>y<=2005?PCJ[y-1959]:PCE[(y-2006)*4];const unJ=y=>y<=2006?UNJ[y-1960]:UN[(y-2007)*4];
+const YMAX=2006+Math.floor((PCE.length-1)/4);const PHD=[];for(let y=1960;y<=YMAX;y++){const u=unJ(y),c1=coreJ(y),c0=coreJ(y-1);if(u!=null&&c1!=null&&c0!=null)PHD.push({x:u,y:(c1/c0-1)*100,d:String(y),yr:y})}
+const ERAS=[['1960s',1960,1969],['1970s',1970,1979],['1980–1994',1980,1994],['1995–2007',1995,2007],['2008–2019',2008,2019],['2020–'+YMAX,2020,YMAX]];
+const eraOn=ERAS.map(()=>true);
+builders.cPhil=P=>{const cols=[P.grey,P.coral,P.gold,P.blue,P.violet,P.g];const o=baseOpts(P,{interaction:{mode:'nearest',intersect:true}});
+ o.scales.x={type:'linear',min:2,max:11,title:{display:true,text:'Unemployment rate (%, January)',color:P.mut},ticks:{color:P.mut},grid:{color:P.line}};o.scales.y.title={display:true,text:'Core PCE inflation (%, y/y)',color:P.mut};
+ o.plugins.tooltip.callbacks={label:c=>`${c.raw.d}: unemployment ${c.raw.x.toFixed(1)}%, inflation ${c.raw.y.toFixed(1)}%`};o.plugins.legend.onClick=null;o._hl=[{v:2,c:P.gold,t:'2% goal'}];
+ return{type:'scatter',data:{datasets:ERAS.map((e,i)=>({label:e[0],data:PHD.filter(p=>p.yr>=e[1]&&p.yr<=e[2]),backgroundColor:cols[i],borderColor:cols[i]+'99',showLine:true,borderWidth:1.5,pointRadius:5,pointHoverRadius:7,hidden:!eraOn[i]}))},options:o}};
+function slopeTxt(){const pts=PHD.filter(p=>ERAS.some((e,i)=>eraOn[i]&&p.yr>=e[1]&&p.yr<=e[2]));if(pts.length<3){$('#phSlope').textContent='Select at least one era.';return}
+ const n=pts.length,mx=pts.reduce((a,p)=>a+p.x,0)/n,my=pts.reduce((a,p)=>a+p.y,0)/n;let sxy=0,sxx=0;pts.forEach(p=>{sxy+=(p.x-mx)*(p.y-my);sxx+=(p.x-mx)**2});const b=sxy/sxx;
+ $('#phSlope').innerHTML=`Fitted slope for selected years: <b>${b>=0?'+':''}${b.toFixed(2)}</b> points of inflation per 1-point rise in unemployment (${n} years). ${b>-.05?'Essentially flat or upward: the simple trade-off is missing, because expectations shifted.':b>-.3?'A gentle downward slope.':'A clear downward trade-off.'}`}
+$('#phEra').innerHTML=ERAS.map((e,i)=>`<button data-e="${i}" class="on">${e[0]}</button>`).join('')+'<button data-e="all">All</button><button data-e="none">None</button>';
+$('#phEra').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.e;if(v==='all')eraOn.fill(true);else if(v==='none')eraOn.fill(false);else eraOn[+v]=!eraOn[+v];
+ $$('#phEra [data-e]').forEach(x=>{const k=x.dataset.e;if(k!=='all'&&k!=='none')x.classList.toggle('on',eraOn[+k])});const c=charts.cPhil;if(c){eraOn.forEach((on,i)=>c.setDatasetVisibility(i,on));c.update()}slopeTxt()};
+slopeTxt();
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.tbl==='cPhil'&&d.open){d.querySelector('.scroll').innerHTML=`<table><thead><tr><th>Year</th><th>Unemployment (%)</th><th>Core PCE inflation (%)</th></tr></thead><tbody>${PHD.map(p=>`<tr><td>${p.d}</td><td>${p.x.toFixed(1)}</td><td>${p.y.toFixed(2)}</td></tr>`).join('')}</tbody></table>`}},true);
+
+// ---------- LOLR history ----------
+const LH=[['1913','The discount window opens','The Federal Reserve Act lets regional Reserve Banks lend to member banks against sound collateral, ending reliance on private bailouts like J. P. Morgan\'s in 1907.'],
+ ['1930–33','The failure that taught the lesson','The Fed did not lend aggressively as thousands of banks failed and the money supply collapsed. Friedman and Schwartz later blamed this failure for deepening the Great Depression.'],
+ ['1987','Black Monday','The day after the stock market fell 23%, the Fed announced it stood ready to provide liquidity. Markets steadied without a wave of failures.'],
+ ['2007–09','The global financial crisis','Discount-window lending, plus new facilities for dealers (PDCF), commercial paper (CPFF), money funds, and foreign central banks (swap lines). Loans for Bear Stearns and AIG. Lending and other assets passed $1 trillion.'],
+ ['2020','COVID-19','Within weeks the Fed reopened crisis facilities and added new ones for corporate bonds, municipalities, mid-sized businesses (Main Street) and PPP loans, with Treasury backing from the CARES Act.'],
+ ['2023','Silicon Valley Bank','After a record digital-age bank run, the Fed created the Bank Term Funding Program, lending against Treasuries at face value, and primary credit hit $153 billion.']];
+$('#lolrHist').innerHTML=LH.map(l=>`<div class="tli"><div class="yr">${l[0]}</div><div><h3>${l[1]}</h3><p>${l[2]}</p></div></div>`).join('');
+
+// ---------- LAWS ----------
+const PIL={dm:['Dual mandate','Mandate','--g'],lolr:['Lender of last resort','Lender','--coral'],reg:['Bank regulator','Regulator','--blue'],str:['Structure and independence','Structure','--gold'],fw:["Fed's own framework (not law)",'Framework','--violet']};
+const LAWS=[
+ [1913,'Federal Reserve Act',['str','lolr'],'Created 12 regional Reserve Banks and a Board in Washington to furnish an "elastic currency" and lend to banks through the discount window.','The Fed\'s founding charter. Every later power is an amendment to it.'],
+ [1932,'Emergency Relief and Construction Act',['lolr'],'Added Section 13(3), letting the Fed lend to individuals, partnerships and corporations in "unusual and exigent circumstances."','The legal basis for nearly every crisis facility in 2008 and 2020.'],
+ [1933,'Banking Act of 1933 (Glass–Steagall)',['reg'],'Separated commercial from investment banking, created the FDIC and deposit insurance, and capped interest paid on deposits (Regulation Q).','Ended routine bank runs for decades and shaped what banks could do until 1999.'],
+ [1935,'Banking Act of 1935',['str'],'Reorganized the Board of Governors, removed the Treasury Secretary from it, and gave the FOMC its modern form: seven governors plus five Reserve Bank presidents.','Centralized monetary policy in Washington and created today\'s FOMC.'],
+ [1946,'Employment Act',['dm'],'Declared it federal policy to promote "maximum employment, production, and purchasing power."','The first statement of an employment goal, the seed of the dual mandate.'],
+ [1951,'Treasury–Fed Accord',['str'],'An agreement, not a statute: the Fed stopped pegging Treasury yields at wartime levels.','The birth of modern Fed independence in setting interest rates.'],
+ [1956,'Bank Holding Company Act',['reg'],'Made the Fed the supervisor of companies that own banks.','The origin of the Fed\'s role as umbrella supervisor of banking groups.'],
+ [1977,'Federal Reserve Reform Act',['dm','str'],'Wrote the goals of "maximum employment, stable prices, and moderate long-term interest rates" into the Federal Reserve Act and required Senate confirmation of the Chair.','The statutory dual mandate.'],
+ [1978,'Full Employment and Balanced Growth Act (Humphrey–Hawkins)',['dm'],'Required the Fed to report to Congress twice a year on monetary policy.','The semiannual Monetary Policy Report and Chair testimony that continue today.'],
+ [1980,'Monetary Control Act',['dm','reg'],'Applied reserve requirements to all depository institutions, opened the discount window to them, and phased out Regulation Q.','Gave the Fed uniform control over reserves, the base of the conventional model.'],
+ [1991,'FDIC Improvement Act',['reg','lolr'],'Required "prompt corrective action" against undercapitalized banks, limited discount lending to weak banks, and loosened 13(3) collateral rules.','Forced regulators to act early; made 13(3) usable for non-banks.'],
+ [1999,'Gramm–Leach–Bliley Act',['reg'],'Repealed Glass–Steagall\'s affiliation limits and made the Fed the umbrella supervisor of financial holding companies.','Allowed banking, securities and insurance under one roof, with the Fed on top.'],
+ [2006,'Financial Services Regulatory Relief Act',['dm'],'Authorized the Fed to pay interest on reserves, starting in 2011.','Made the floor system possible.'],
+ [2008,'Emergency Economic Stabilization Act',['dm','lolr'],'Created TARP and moved the interest-on-reserves start date up to October 2008.','Let the Fed flood the system with reserves while keeping control of rates.'],
+ [2010,'Dodd–Frank Act',['reg','lolr','str'],'Limited 13(3) to broad-based programs with Treasury approval, created stress tests, a Vice Chair for Supervision and the FSOC, and opened emergency lending to audit.','The largest rewrite of Fed powers since the 1930s.'],
+ [2012,'Statement on Longer-Run Goals',['fw'],'The FOMC adopted an explicit 2% inflation target.','Turned "stable prices" into a number.'],
+ [2018,'Economic Growth, Regulatory Relief, and Consumer Protection Act',['reg'],'Raised the threshold for the strictest supervision from $50 billion to $250 billion in assets.','Lighter rules for mid-sized banks; debated again after Silicon Valley Bank failed in 2023.'],
+ [2020,'CARES Act',['lolr'],'Gave Treasury $454 billion to absorb losses on Fed emergency facilities.','Let the Fed lend far beyond banks during COVID.'],
+ [2020.6,'Revised framework: flexible average inflation targeting',['fw'],'The FOMC said it would aim for inflation moderately above 2% after periods below, and respond to employment "shortfalls."','Shaped the slow response to inflation in 2021.'],
+ [2025,'Revised framework',['fw'],'The FOMC dropped the average-inflation and "shortfalls" language and returned to a flexible inflation target.','The current framework.']];
+const pcol=k=>palette()[{dm:'g',lolr:'coral',reg:'blue',str:'gold',fw:'violet'}[k]];
+let lawF='all';
+function renderLaws(){$('#lawFilt').innerHTML=[['all','All']].concat(Object.keys(PIL).map(k=>[k,PIL[k][0]])).map(f=>`<button data-f="${f[0]}" class="${lawF===f[0]?'on':''}">${f[0]!=='all'?`<span class="sw" style="background:${pcol(f[0])}"></span>`:''}${f[1]}</button>`).join('');
+ $('#lawList').innerHTML=LAWS.map((l,i)=>(lawF==='all'||l[2].includes(lawF))?`<article class="law" id="law-${i}"><div class="yr">${Math.floor(l[0])}</div><div><h3>${l[1]}</h3><div class="tags">${l[2].map(k=>`<span class="pill" style="border-left:4px solid ${pcol(k)}">${PIL[k][1]}</span>`).join('')}</div><p><b>What it did:</b> ${l[3]}</p><p class="note"><b>Why it matters:</b> ${l[4]}</p></div></article>`:'').join('')}
+$('#lawFilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lawF=b.dataset.f;renderLaws();drawLawTl()});
+function drawLawTl(){const s=$('#lawTl');if(!s||!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,sm=W<560,ml=sm?78:200,mr=16,mt=8,mb=26;const keys=Object.keys(PIL);const lh=(H-mt-mb)/keys.length;
+ const X=y=>ml+(y-1905)/(2030-1905)*(W-ml-mr);const F='font-family="Public Sans,sans-serif"';let g='';
+ keys.forEach((k,i)=>{const y=mt+lh*(i+.5);g+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="#ffffff22"/><text x="${ml-10}" y="${y+4}" text-anchor="end" fill="${lawF==='all'||lawF===k?'#e4eee8':'#6f877b'}" font-size="12" font-weight="600" ${F}>${sm?PIL[k][1]:PIL[k][0].replace(" (not law)","")}</text>`});
+ for(let y=1910;y<=2030;y+=sm?40:20)g+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle" fill="#9db3a8" font-size="12" ${F}>${y}</text>`;
+ const dk={g:'#5fc49a',coral:'#ff7a5c',blue:'#79b0ee',gold:'#e3b450',violet:'#ae97ea'};
+ LAWS.forEach((l,i)=>l[2].forEach(k=>{const y=mt+lh*(keys.indexOf(k)+.5);const dim=lawF!=='all'&&!l[2].includes(lawF);g+=`<circle class="ld" data-i="${i}" cx="${X(l[0])}" cy="${y}" r="${sm?5:7}" fill="${dk[{dm:'g',lolr:'coral',reg:'blue',str:'gold',fw:'violet'}[k]]}" opacity="${dim?.25:1}" tabindex="0" style="cursor:pointer"><title>${Math.floor(l[0])}: ${l[1]}</title></circle>`}));
+ s.innerHTML=g}
+$('#lawTl').addEventListener('click',e=>{const c=e.target.closest('.ld');if(!c)return;const go=()=>{const el=document.getElementById('law-'+c.dataset.i);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}};if(!document.getElementById('law-'+c.dataset.i)){lawF='all';renderLaws();drawLawTl()}go()});
+$('#lawTl').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('ld'))e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
+const ro4=new ResizeObserver(drawLawTl);ro4.observe($('#lawTlFig'));renderLaws();
+const HK=[[1913,'Federal Reserve Act'],[1935,'Banking Act'],[1977,'Dual mandate'],[1999,'Gramm–Leach–Bliley'],[2010,'Dodd–Frank']];
+function drawHomeTl(){const s=$('#homeTl');if(!s||!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,sm=W<480;const X=y=>20+(y-1905)/(2030-1905)*(W-40);const cy=H/2;const F='font-family="Public Sans,sans-serif"';
+ let g=`<line x1="10" x2="${W-10}" y1="${cy}" y2="${cy}" stroke="var(--line)" stroke-width="3"/>`;
+ LAWS.forEach(l=>g+=`<circle cx="${X(l[0])}" cy="${cy}" r="4" fill="var(--mut)"/>`);
+ HK.forEach((h,i)=>{const up=i%2===0;const x=X(h[0]);g+=`<circle cx="${x}" cy="${cy}" r="8" fill="var(--g)"/><line x1="${x}" x2="${x}" y1="${cy+(up?-10:10)}" y2="${cy+(up?-28:28)}" stroke="var(--g)"/><text x="${x}" y="${up?cy-48:cy+44}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)" ${F}>${h[0]}</text>${sm?'':`<text x="${x}" y="${up?cy-33:cy+60}" text-anchor="middle" font-size="12" fill="var(--mut)" ${F}>${h[1]}</text>`}`});
+ s.innerHTML=g}
+const ro5=new ResizeObserver(drawHomeTl);ro5.observe($('#homeTlFig'));
+
+// ---------- PAGE 2 ----------
+const rl=a=>a[lastIdx(a)]/a[0];const raceD=[['Fed assets',rl(WALCL),'#5fc49a'],['Monetary base',rl(BASE),'#e3b450'],['M2 money',rl(M2),'#79b0ee'],['Price level (CPI)',rl(CPI),'#ff7a5c']];
+$('#race').innerHTML=raceD.map(r=>`<div class="r"><span style="color:#e4eee8;font-weight:600">${r[0]}</span><div><div class="t" data-w="${r[1]/8*100}" style="background:${r[2]}">${r[1].toFixed(1)}×</div></div></div>`).join('')+'<div class="note" style="color:#b9d3c5">Bars scaled to 8×. Each bar is value in Oct 2026 ÷ value in Jan 2007.</div>';
+function runRace(){$$('#race .t').forEach(t=>{t.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>t.style.width=t.dataset.w+'%'))})}
+// T-account
+const H=D.H41;const T0={tre:H.tre,mbs:H.mbs,oth:Math.max(0,H.total-H.tre-H.mbs),cur:H.cur,res:H.res,tga:H.tga,rrp:H.rrp,olc:Math.max(0,H.total-H.cur-H.res-H.tga-H.rrp)};
+let T={...T0},prev={...T0};
+const AL=[['tre','Treasury securities','#79b0ee'],['mbs','Mortgage-backed securities','#e3b450'],['oth','Loans, repo, other','#ff9e86']];
+const LL=[['cur','Currency in circulation','#9fd8bd'],['res','Bank reserves','#5fc49a'],['tga','Treasury General Account','#ae97ea'],['rrp','Overnight reverse repos','#c7b3f5'],['olc','Other liabilities and capital','#b8c7bf']];
+function tacct(){const tot=T.tre+T.mbs+T.oth;const row=(k,n,c)=>{const d=T[k]-prev[k];return`<div class="trow"><div class="nm"><span>${n}</span><b>${fmt(T[k],0)}${Math.abs(d)>.05?`<span class="delta" style="color:${d>0?'var(--g)':'var(--coral)'}">${d>0?'+':''}${fmt(d,0)}</span>`:''}</b></div><div class="bar"><i style="width:${T[k]/tot*100}%;background:${c}"></i></div></div>`};
+ $('#tA').innerHTML=AL.map(a=>row(...a)).join('')+`<div class="trow"><div class="nm"><span><b>Total</b></span><b>${fmt(tot,0)}</b></div></div>`;
+ const tl=T.cur+T.res+T.tga+T.rrp+T.olc;$('#tL').innerHTML=LL.map(a=>row(...a)).join('')+`<div class="trow"><div class="nm"><span><b>Total</b></span><b>${fmt(tl,0)}</b></div></div>`;
+ const b=T.cur+T.res,b0=prev.cur+prev.res;$('#tBase').innerHTML=`Monetary base = currency + reserves = <b>$${fmt(b,0)}B</b>${Math.abs(b-b0)>.05?` (${b>b0?'+':''}${fmt(b-b0,0)})`:''}`}
+const OPS=[['QE: buy $500B Treasuries',{tre:500,res:500},'Fed bought $500B of Treasuries from dealers and paid with new reserves.'],
+ ['QT: $95B runs off',{tre:-60,mbs:-35,res:-95},'$60B Treasuries and $35B MBS matured without reinvestment; reserves drained.'],
+ ['Discount-window loans $150B',{oth:150,res:150},'Banks borrowed $150B against collateral (like March 2023); reserves rose.'],
+ ['Tax day: TGA +$200B',{tga:200,res:-200},'Taxes paid from bank deposits moved $200B from reserves to the Treasury account. No change in total size.'],
+ ['Public withdraws $50B cash',{cur:50,res:-50},'Banks ordered $50B of cash to meet withdrawals. Base unchanged, but its mix shifted.'],
+ ['Money funds into ON RRP $300B',{rrp:300,res:-300},'Money funds moved $300B out of banks into the Fed\'s ON RRP, draining reserves.']];
+$('#ops').innerHTML=OPS.map((o,i)=>`<button data-o="${i}">${o[0]}</button>`).join('')+'<button id="tReset" class="pri">Reset to latest week</button>';
+$('#ops').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tReset'){T={...T0};prev={...T0};$('#opLog').innerHTML='';tacct();return}
+ const o=OPS[+b.dataset.o];prev={...T};for(const k in o[1])T[k]=Math.max(0,T[k]+o[1][k]);const li=document.createElement('li');li.textContent=o[2];$('#opLog').prepend(li);while($('#opLog').children.length>4)$('#opLog').lastChild.remove();tacct()});
+tacct();
+const OTH=WALCL.map((v,i)=>v==null||TRE[i]==null||MBS[i]==null?null:v-TRE[i]-MBS[i]);
+const BSB=[{from:'Oct 2008',to:'Apr 2010',label:'QE1'},{from:'Oct 2010',to:'Jul 2011',label:'QE2'},{from:'Oct 2012',to:'Oct 2014',label:'QE3'},{from:'Oct 2017',to:'Jul 2019',label:'QT1'},{from:'Apr 2020',to:'Apr 2022',label:'COVID QE'},{from:'Jul 2022',to:'Oct 2025',label:'QT2'},{from:'Jan 2026',to:QL[QL.length-1],label:'RMP'}];
+let showRes=false;
+builders.cBS=P=>{const ds=[{label:'Treasuries',data:TRE,backgroundColor:P.blue+'cc',borderColor:P.blue,fill:'origin',pointRadius:0,stack:'a',dec:1},{label:'Mortgage-backed securities',data:MBS,backgroundColor:P.gold+'cc',borderColor:P.gold,fill:'-1',pointRadius:0,stack:'a',dec:1},{label:'Loans, facilities, other',data:OTH,backgroundColor:P.coral+'bb',borderColor:P.coral,fill:'-1',pointRadius:0,stack:'a',dec:1}];
+ if(showRes)ds.push({label:'Bank reserves (liability)',data:RES,borderColor:P.ink,borderWidth:2.5,borderDash:[6,4],fill:false,pointRadius:0,stack:'r',yAxisID:'y',dec:1});
+ const o=baseOpts(P);o.scales.y.stacked=true;o.scales.y.ticks.callback=v=>'$'+(v/1000).toFixed(0)+'T';o.scales.y.ticks.stepSize=1000;o._bands=BSB;return{type:'line',data:{labels:QL,datasets:ds},options:o}};
+// reserves overlay: separate stack so it is not added
+rangeBtns('#bsRange','cBS',[['2007–2026',undefined,undefined],['Financial crisis','Jan 2007','Oct 2014'],['Normalization','Jan 2015','Oct 2019'],['COVID and after','Jan 2020',QL[QL.length-1]]]);
+$('#bsRes').onclick=e=>{showRes=!showRes;e.target.classList.toggle('on',showRes);build('cBS')};
+const MMv=M2.map((v,i)=>v==null||BASE[i]==null?null:v/BASE[i]);
+builders.cMM=P=>({type:'line',data:{labels:QL,datasets:[{label:'M2 ÷ monetary base',data:MMv,borderColor:P.g,backgroundColor:P.g,pointRadius:0,borderWidth:3,dec:2}]},options:(()=>{const o=baseOpts(P);o.plugins.legend.display=false;o._bands=[{from:'Oct 2008',to:'Oct 2014',label:'QE era'}];return o})()});
+function mm(){const c=+$('#mc').value,r=+$('#mr').value,e=+$('#me').value;$('#mco').textContent=c.toFixed(2);$('#mro').textContent=(r*100).toFixed(1)+'%';$('#meo').textContent=e.toFixed(3);
+ const m=(1+c)/(r+e+c||1e-9);$('#mmS').innerHTML=`Multiplier m = <b>${m.toFixed(2)}</b>. A $100B rise in the base supports about <b>$${fmt(100*m,0)}B</b> of M2.`}
+['#mc','#mr','#me'].forEach(i=>$(i).addEventListener('input',mm));
+$$('[data-mm]').forEach(b=>b.onclick=()=>{const[c,r,e]=b.dataset.mm.split(',');$('#mc').value=c;$('#mr').value=r;$('#me').value=e;mm()});mm();
+builders.cV=P=>({type:'line',data:{labels:QL,datasets:[{label:'M2 velocity',data:M2V,borderColor:P.violet,backgroundColor:P.violet,pointRadius:0,borderWidth:3,dec:3}]},options:(()=>{const o=baseOpts(P);o.plugins.legend.display=false;return o})()});
+const ann=(a,i0,i1)=>(Math.pow(a[i1]/a[i0],4/(i1-i0))-1)*100;const qi=l=>QL.indexOf(l);
+const QPRE=[['2008–2014 (QE era)','Jan 2008','Oct 2014',1.3],['2015–2019','Jan 2015','Oct 2019',2.3],['2020–2022 (pandemic)','Jan 2020','Oct 2022',2.0]].map(p=>{const a=qi(p[1]),b=qi(p[2]);return{n:p[0],m:ann(M2,a,b),v:ann(M2V,a,b),y:p[3],pi:ann(CPI,a,b)}});
+$('#qPre').innerHTML=QPRE.map((p,i)=>`<button data-q="${i}">${p.n}</button>`).join('');
+let qAct=null;
+function qtm(){const m=+$('#qm').value,v=+$('#qv').value,y=+$('#qy').value;$('#qmo').textContent=m.toFixed(1)+'%';$('#qvo').textContent=v.toFixed(1)+'%';$('#qyo').textContent=y.toFixed(1)+'%';
+ const pi=m+v-y;$('#qS').innerHTML=`Implied inflation ≈ ${m.toFixed(1)} + (${v.toFixed(1)}) − ${y.toFixed(1)} = <b>${pi.toFixed(1)}% per year</b>`+(qAct!=null?`<br>Actual CPI inflation in that period: <b>${qAct.toFixed(1)}%</b>`:'')}
+['#qm','#qv','#qy'].forEach(i=>$(i).addEventListener('input',()=>{qAct=null;qtm()}));
+$('#qPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=QPRE[+b.dataset.q];$('#qm').value=p.m.toFixed(1);$('#qv').value=p.v.toFixed(1);$('#qy').value=p.y;qAct=p.pi;qtm()};qtm();
+const ix=a=>a.map(v=>v==null?null:v/a[0]*100);
+builders.cIX=P=>{const o=baseOpts(P);o.scales.y.ticks.callback=v=>v;o._hl=[{v:100,c:P.mut,t:'Jan 2007 = 100'}];o._bands=[{from:'Oct 2008',to:'Oct 2014',label:'QE1–QE3'},{from:'Apr 2020',to:'Apr 2022',label:'COVID QE'}];
+ return{type:'line',data:{labels:QL,datasets:[{label:'Fed assets',data:ix(WALCL),borderColor:P.g,pointRadius:0,borderWidth:3,dec:0},{label:'Monetary base',data:ix(BASE),borderColor:P.gold,pointRadius:0,borderWidth:2.5,dec:0},{label:'M2',data:ix(M2),borderColor:P.blue,pointRadius:0,borderWidth:2.5,dec:0},{label:'CPI',data:ix(CPI),borderColor:P.coral,pointRadius:0,borderWidth:3.5,spanGaps:true,dec:0}]},options:o}};
+rangeBtns('#ixRange','cIX',[['2007–2026',undefined,undefined],['2007–2014 only','Jan 2007','Oct 2014'],['2019–2023','Jan 2019','Oct 2023']]);
+
+// ---------- PAGE 3: reserves market ----------
+const rm={S:68,D:12,I:P0.iorb,DR:P0.pc};let target=null;
+const rD=(Q)=>rm.I+6*Math.exp(-(Q-rm.D)/12);
+function rmEq(){const r=rD(rm.S);if(r>=rm.DR){const qd=rm.D-12*Math.log(Math.max(rm.DR-rm.I,1e-6)/6);return{r:rm.DR,bor:Math.max(0,qd-rm.S),reg:'ceil'}}
+ const slope=(r-rm.I);return{r,bor:0,reg:slope<.08?'floor':'scarce'}}
+function drawRM(){const s=$('#rmSvg');if(!s||!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,ml=60,mr=14,mt=16,mb=40,pw=W-ml-mr,ph=H-mt-mb;
+ const ymin=Math.max(0,Math.floor((Math.min(rm.I,target??rm.I)-1)*2)/2),ymax=Math.max(rm.DR,rm.I,target||0)+(rm.DR-rm.I<.6?.8:1.6);const X=q=>ml+q/100*pw,Y=r=>mt+ph-((Math.max(ymin,Math.min(r,ymax))-ymin)/(ymax-ymin))*ph;
+ const e=rmEq();let d='';for(let q=0;q<=100;q+=0.5)d+=(q?'L':'M')+X(q).toFixed(1)+' '+Y(rD(q)).toFixed(1);
+ const ticks=[];const step=ymax-ymin>4?1:ymax-ymin>1.6?.5:.25;for(let v=ymin;v<=ymax+1e-9;v+=step)ticks.push(v);
+ const sm=W<420;
+ let g=`<g font-family="Public Sans,sans-serif" font-size="12" fill="#9db3a8">${ticks.map(v=>`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ffffff14"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(step<.5?2:step<1?1:0)}%</text>`).join('')}
+ <text x="${ml+pw/2}" y="${H-10}" text-anchor="middle" font-size="13">Quantity of reserves →</text><text x="14" y="${mt+ph/2}" transform="rotate(-90 14 ${mt+ph/2})" text-anchor="middle" font-size="13">Interest rate (%)</text></g>`;
+ g+=`<line x1="${ml}" x2="${ml}" y1="${mt}" y2="${mt+ph}" stroke="#9db3a8"/><line x1="${ml}" x2="${W-mr}" y1="${mt+ph}" y2="${mt+ph}" stroke="#9db3a8"/>`;
+ // floor & ceiling
+ g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(rm.I)}" y2="${Y(rm.I)}" stroke="#79b0ee" stroke-width="2" stroke-dasharray="7 5"/><text x="${W-mr-4}" y="${Y(rm.I)+16}" text-anchor="end" fill="#79b0ee" font-size="13" font-weight="700" font-family="Public Sans,sans-serif">${sm?'IORB':'Floor: IORB'} ${rm.I.toFixed(2)}%</text>`;
+ if(target!=null)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(target)}" y2="${Y(target)}" stroke="#e3b450" stroke-width="2" stroke-dasharray="2 4"/><text x="${ml+pw/2}" y="${Y(target)-6}" text-anchor="middle" fill="#e3b450" font-size="13" font-weight="700" font-family="Public Sans,sans-serif">Target ${target.toFixed(2)}%</text>`;
+ // demand
+ g+=`<path d="${d}" fill="none" stroke="#5fc49a" stroke-width="3.5"/>`;
+ const lq=Math.min(96,rm.D+4);g+=`<text x="${X(Math.max(lq,3))+8}" y="${Math.max(mt+14,Y(rD(lq))-6)}" fill="#5fc49a" font-size="13" font-weight="700" font-family="Public Sans,sans-serif">Demand</text>`;
+ // supply
+ if(e.bor>0)g+=`<rect x="${X(rm.S)}" y="${Y(rm.DR)-6}" width="${X(rm.S+e.bor)-X(rm.S)}" height="12" fill="#ff7a5c55"/>`;
+ g+=`<path d="M${X(rm.S)} ${Y(ymin)} L${X(rm.S)} ${Y(rm.DR)} L${W-mr} ${Y(rm.DR)}" fill="none" stroke="#ff7a5c" stroke-width="3.5"/>`;
+ g+=`<text x="${W-mr-4}" y="${Y(rm.DR)-8}" text-anchor="end" fill="#ff7a5c" font-size="13" font-weight="700" font-family="Public Sans,sans-serif">${sm?'Disc. rate':'Ceiling: discount rate'} ${rm.DR.toFixed(2)}%</text>`;
+ g+=`<text x="${X(rm.S)+(rm.S>70?-6:6)}" y="${Y(ymin)-10}" text-anchor="${rm.S>70?'end':'start'}" fill="#ff7a5c" font-size="13" font-weight="700" font-family="Public Sans,sans-serif">Supply</text>`;
+ // eq
+ const ex=X(rm.S),ey=Y(e.r);g+=`<circle cx="${ex}" cy="${ey}" r="7" fill="#fff" stroke="#0a291f" stroke-width="2"/>`;
+ const left=rm.S>45;const lw=134;const tx=left?ex-lw-12:ex+12;const ty=Math.max(mt,Math.min(ey-58,mt+ph-30));
+ g+=`<rect x="${tx}" y="${ty}" width="${lw}" height="26" rx="6" fill="#fff"/><text x="${tx+lw/2}" y="${ty+18}" text-anchor="middle" fill="#0a291f" font-size="14" font-weight="800" font-family="Public Sans,sans-serif">Fed funds ${e.r.toFixed(2)}%</text>`;
+ s.innerHTML=g;
+ $('#rmFigs').innerHTML=[[e.r.toFixed(2)+'%','Equilibrium fed funds rate'],[{floor:'On the floor',scarce:'Scarce',ceil:'At the ceiling'}[e.reg],'Regime'],[e.bor>0?fmt(e.bor,1):'0','Discount-window borrowing (units)']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+ const st=$('#rmS');st.className='status'+(e.reg==='ceil'?' bad':'');
+ st.textContent=e.reg==='floor'?'Supply crosses demand on its flat part. Adding or removing reserves barely moves the rate; IORB sets it. To move the rate, move IORB and the discount rate.':e.reg==='scarce'?'Supply crosses demand on its steep part. Small open market operations move the rate: this is the pre-2008 world.':'Demand at the current supply exceeds what banks will pay: they borrow at the discount window (shaded), and the ceiling caps the rate.';
+ if(target!=null){const ok=Math.abs(e.r-target)<=.05;$('#chalS').textContent=ok?`Hit! Fed funds ${e.r.toFixed(2)}% is within 5 bp of the ${target.toFixed(2)}% target.`:`Fed funds is ${e.r.toFixed(2)}%. ${e.r>target?'Too high: add reserves (buy securities).':'Too low: drain reserves (sell securities).'}`;$('#chalS').className='status'+(ok?' ok':'')}}
+const TB0={S:30,D:12,I:1,DR:5};let tb={...TB0},tbG=null;
+const tbR=(st,Q)=>st.I+6*Math.exp(-(Q-st.D)/12);
+function tbEq(st){const r=tbR(st,st.S);if(r>=st.DR){const qd=st.D-12*Math.log(Math.max(st.DR-st.I,1e-6)/6);return{r:st.DR,bor:Math.max(0,qd-st.S)}}return{r,bor:0}}
+function drawTB(){const s=$('#tbSvg');if(!s||!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,ml=46,mr=14,mt=16,mb=44,pw=W-ml-mr,ph=H-mt-mb;const F='font-family="Public Sans,sans-serif"';const sm=W<420;
+ const ymax=6.6;const X=q=>ml+q/100*pw,Y=r=>mt+ph-(Math.min(r,ymax)/ymax)*ph;
+ const dPath=st=>{let d='';for(let q=0;q<=100;q+=.5)d+=(q?'L':'M')+X(q).toFixed(1)+' '+Y(tbR(st,q)).toFixed(1);return d};
+ const sPath=st=>`M${X(st.S)} ${Y(0)} L${X(st.S)} ${Y(st.DR)} L${W-mr} ${Y(st.DR)}`;
+ let g=`<defs><marker id="tbArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>`;
+ g+=`<text x="16" y="${mt+ph/2}" transform="rotate(-90 16 ${mt+ph/2})" text-anchor="middle" fill="#9db3a8" font-size="13" ${F}>Interest rate →</text><text x="${ml+pw/2}" y="${H-8}" text-anchor="middle" fill="#9db3a8" font-size="13" ${F}>Quantity of reserves →</text>`;
+ g+=`<line x1="${ml}" x2="${ml}" y1="${mt}" y2="${mt+ph}" stroke="#9db3a8"/><line x1="${ml}" x2="${W-mr}" y1="${mt+ph}" y2="${mt+ph}" stroke="#9db3a8"/>`;
+ const e=tbEq(tb);
+ if(tbG){const ge=tbEq(tbG);
+  if(tbG.I!==tb.I)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(tbG.I)}" y2="${Y(tbG.I)}" stroke="#79b0ee" stroke-opacity=".35" stroke-width="2" stroke-dasharray="7 5"/>`;
+  if(tbG.D!==tb.D||tbG.I!==tb.I)g+=`<path d="${dPath(tbG)}" fill="none" stroke="#5fc49a" stroke-opacity=".35" stroke-width="3" stroke-dasharray="6 5"/>`;
+  if(tbG.S!==tb.S||tbG.DR!==tb.DR)g+=`<path d="${sPath(tbG)}" fill="none" stroke="#ff7a5c" stroke-opacity=".35" stroke-width="3" stroke-dasharray="6 5"/>`;
+  const gx=X(tbG.S),gy=Y(ge.r),nx=X(tb.S),ny=Y(e.r);g+=`<circle cx="${gx}" cy="${gy}" r="6" fill="none" stroke="#ffffff88" stroke-width="2"/>`;
+  const dd=Math.hypot(nx-gx,ny-gy);if(dd>22){const ux=(nx-gx)/dd,uy=(ny-gy)/dd;g+=`<line x1="${gx+ux*9}" y1="${gy+uy*9}" x2="${nx-ux*12}" y2="${ny-uy*12}" stroke="#fff" stroke-width="2" marker-end="url(#tbArr)"/>`}}
+ g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(tb.I)}" y2="${Y(tb.I)}" stroke="#79b0ee" stroke-width="2" stroke-dasharray="7 5"/><text x="${W-mr-4}" y="${Y(tb.I)+17}" text-anchor="end" fill="#79b0ee" font-size="13" font-weight="700" ${F}>IORB (floor)</text>`;
+ g+=`<path d="${dPath(tb)}" fill="none" stroke="#5fc49a" stroke-width="3.5"/>`;
+ g+=`<text x="${W-mr-4}" y="${Y(tbR(tb,100))-10}" text-anchor="end" fill="#5fc49a" font-size="14" font-weight="700" ${F}>Demand</text>`;
+ if(e.bor>0)g+=`<rect x="${X(tb.S)}" y="${Y(tb.DR)-6}" width="${X(tb.S+e.bor)-X(tb.S)}" height="12" fill="#ff7a5c66"/><text x="${X(tb.S+e.bor/2)}" y="${Y(tb.DR)+22}" text-anchor="middle" fill="#ff9e86" font-size="12" font-weight="600" ${F}>borrowed from the Fed</text>`;
+ g+=`<path d="${sPath(tb)}" fill="none" stroke="#ff7a5c" stroke-width="3.5"/><text x="${W-mr-4}" y="${Y(tb.DR)-8}" text-anchor="end" fill="#ff7a5c" font-size="13" font-weight="700" ${F}>Discount rate (ceiling)</text>`;
+ g+=`<text x="${X(tb.S)+(tb.S>70?-6:6)}" y="${mt+ph-8}" text-anchor="${tb.S>70?'end':'start'}" fill="#ff7a5c" font-size="14" font-weight="700" ${F}>Supply</text>`;
+ const ex=X(tb.S),ey=Y(e.r);
+ g+=`<line x1="${ml}" x2="${ex}" y1="${ey}" y2="${ey}" stroke="#ffffff66" stroke-dasharray="3 4"/><line x1="${ex}" x2="${ex}" y1="${ey}" y2="${mt+ph}" stroke="#ffffff66" stroke-dasharray="3 4"/>`;
+ g+=`<text x="${ml-6}" y="${ey+5}" text-anchor="end" fill="#fff" font-size="15" font-weight="800" ${F}>i<tspan dy="4" font-size="10">ff</tspan></text><text x="${ex}" y="${mt+ph+17}" text-anchor="middle" fill="#fff" font-size="14" font-weight="800" ${F}>R*</text>`;
+ g+=`<circle cx="${ex}" cy="${ey}" r="8" fill="#fff" stroke="#0a291f" stroke-width="2"/>`;
+ if(!sm)g+=`<text x="${ex+(tb.S>60?-14:14)}" y="${ey-14}" text-anchor="${tb.S>60?'end':'start'}" fill="#fff" font-size="13" font-weight="700" ${F}>Fed funds rate</text>`;
+ s.innerHTML=g}
+const ro6=new ResizeObserver(drawTB);ro6.observe($('#tbFig'));
+const TBX=[['Open market purchase',st=>{st.S=Math.min(92,st.S+12)},'The Fed bought securities, paying with new reserves: supply shifts right.'],
+ ['Open market sale',st=>{st.S=Math.max(6,st.S-12)},'The Fed sold securities, draining reserves: supply shifts left.'],
+ ['Raise IORB and discount rate',st=>{st.I=Math.min(2.2,st.I+.6);st.DR=Math.min(6.2,st.DR+.6)},'The Fed raised both walls: the floor and the ceiling move up together, and demand rises with the floor.'],
+ ['Lower the discount rate',st=>{st.DR=Math.max(st.I+.4,st.DR-1.2)},'The Fed cut the discount rate: the ceiling drops and the corridor narrows.'],
+ ['Banks need more reserves',st=>{st.D=Math.min(40,st.D+12)},'Banks want more reserves (a payments surge, a panic, or higher reserve requirements): demand shifts right.'],
+ ['Flood with reserves (QE)',st=>{st.S=88},'The Fed bought so many securities that supply now meets demand on its flat part.']];
+$('#tbExp').innerHTML=TBX.map((t,i)=>`<button data-t="${i}">${t[0]}</button>`).join('')+'<button data-t="r">Reset</button>';
+$('#tbExp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const st=$('#tbS');
+ if(b.dataset.t==='r'){tb={...TB0};tbG=null;st.textContent='Start: supply crosses demand on its downward-sloping part, so the funds rate sits between the floor and the ceiling.';drawTB();return}
+ const t=TBX[+b.dataset.t];const before=tbEq(tb).r;tbG={...tb};t[1](tb);const ne=tbEq(tb);const d=ne.r-before;
+ let m=t[2]+' ';if(ne.bor>0)m+='At the ceiling, banks want more reserves than the Fed supplies, so they borrow the rest at the discount window and the funds rate stops at the ceiling.';
+ else if(Math.abs(d)<.03)m+='The funds rate barely moved. On the flat part of demand, quantity no longer matters; only the floor sets the rate.';
+ else m+=`The funds rate ${d>0?'rose':'fell'}.`+(Math.abs(tbR(tb,tb.S)-tb.I)<.08?' Supply is now on the flat part: the rate sits on the floor.':'');
+ st.textContent=m;drawTB()};
+const ro1=new ResizeObserver(drawRM);ro1.observe($('#rmFig'));
+function syncRM(){[['rS','S'],['rD','D'],['rI','I'],['rDR','DR']].forEach(([id,k])=>{$('#'+id).value=rm[k]});outRM();drawRM()}
+function outRM(){$('#rSo').textContent=(+rm.S).toFixed(1);$('#rDo').textContent=(rm.D>=0?'+':'')+(+rm.D).toFixed(1);$('#rIo').textContent=rm.I.toFixed(2)+'%';$('#rDRo').textContent=rm.DR.toFixed(2)+'%'}
+[['rS','S'],['rD','D'],['rI','I'],['rDR','DR']].forEach(([id,k])=>$('#'+id).addEventListener('input',()=>{rm[k]=+$('#'+id).value;if(k==='I'&&rm.DR<rm.I){rm.DR=rm.I;$('#rDR').value=rm.DR}if(k==='DR'&&rm.DR<rm.I){rm.I=rm.DR;$('#rI').value=rm.I}outRM();drawRM()}));
+const RMP=[['Pre-2008 (scarce)',{S:14,D:12,I:0,DR:6.25}],['2009–2015 (zero lower bound)',{S:85,D:12,I:.25,DR:.75}],['2019 (getting tight)',{S:38,D:12,I:2.35,DR:3}],['Today (ample)',{S:68,D:12,I:P0.iorb,DR:P0.pc}]];
+$('#rmPre').innerHTML=RMP.map((p,i)=>`<button data-p="${i}">${p[0]}</button>`).join('');
+$('#rmPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;Object.assign(rm,RMP[+b.dataset.p][1]);syncRM()};
+const RME=[['Buy securities (+8)',()=>rm.S=Math.min(96,rm.S+8)],['Sell securities (−8)',()=>rm.S=Math.max(4,rm.S-8)],['Raise IORB & discount +0.25',()=>{rm.I=Math.min(6,rm.I+.25);rm.DR=Math.min(7,rm.DR+.25)}],['Liquidity shock (demand +15)',()=>rm.D=Math.min(45,rm.D+15)],['Narrow the corridor',()=>{rm.DR=Math.max(rm.I,rm.DR-.5)}]];
+$('#rmExp').innerHTML=RME.map((p,i)=>`<button data-x="${i}">${p[0]}</button>`).join('');
+$('#rmExp').onclick=e=>{const b=e.target.closest('button');if(!b)return;RME[+b.dataset.x][1]();syncRM()};
+$('#chal').onclick=()=>{const lo=rm.I+.4,hi=rm.DR-.3;if(hi<=lo){$('#chalS').textContent='Widen the gap between floor and ceiling first (try the pre-2008 preset).';return}target=Math.round((lo+Math.random()*(hi-lo))*4)/4;$('#chal').textContent='New target';drawRM()};
+syncRM();
+// scatter
+const SC=[];QL.forEach((l,i)=>{if(i<8)return;const[mo,yr]=l.split(' ');const mi=MN.indexOf(mo);const d=`${yr}-${String(mi+1).padStart(2,'0')}`;const changed=POL.some(p=>p[0].startsWith(d));if(changed)return;const p=polAt(d+'-15');const fi=FFL.indexOf(l);if(!p||fi<0)return;SC.push({x:RES[i]/1000,y:Math.round((FF[fi]-p[3])*100),d:l,yr:+yr})});
+builders.cSc=P=>{const grp=[['2009–2015',2009,2015,P.blue],['2016–2019',2016,2019,P.coral],['2020–2026',2020,2026,P.g]];return{type:'scatter',data:{datasets:grp.map(g=>({label:g[0],data:SC.filter(p=>p.yr>=g[1]&&p.yr<=g[2]),backgroundColor:g[3],pointRadius:5,pointHoverRadius:7,dec:0}))},
+ options:(()=>{const o=baseOpts(P,{interaction:{mode:'nearest',intersect:true}});o.scales.x={type:'linear',title:{display:true,text:'Bank reserves ($ trillions)',color:P.mut},ticks:{color:P.mut},grid:{color:P.line}};o.scales.y.title={display:true,text:'Fed funds minus IORB (bp)',color:P.mut};o.plugins.tooltip.callbacks={label:c=>`${c.raw.d}: $${c.raw.x.toFixed(2)}T reserves, ${c.raw.y>0?'+':''}${c.raw.y} bp`};o._hl=[{v:0,c:P.mut,t:'IORB'}];return o})()}};
+// custom table for scatter
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.tbl==='cSc'&&d.open){d.querySelector('.scroll').innerHTML=`<table><thead><tr><th>Quarter</th><th>Reserves ($T)</th><th>FF − IORB (bp)</th></tr></thead><tbody>${SC.map(p=>`<tr><td>${p.d}</td><td>${p.x.toFixed(2)}</td><td>${p.y}</td></tr>`).join('')}</tbody></table>`}},true);
+
+// ---------- PAGE 4: modern ----------
+const NOW={lo:P0.lo,hi:P0.hi,iorb:P0.iorb,rrp:P0.rrp,srf:P0.srf,pc:P0.pc};let move=0;
+function mkt(rc){const t=rc/100;const ad={lo:NOW.lo+move,hi:NOW.hi+move,iorb:NOW.iorb+move,rrp:NOW.rrp+move,srf:NOW.srf+move};
+ let effr=ad.iorb-.09+.16*t*t;let sofr=ad.rrp+.01+.34*Math.pow(t,1.6);sofr=Math.min(sofr,ad.srf+.06);effr=Math.min(effr,ad.hi+.02);return{...ad,effr,sofr}}
+function drawLadder(){const s=$('#ldSvg');if(!s||!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight;const rc=+$('#rc').value;const m=mkt(rc);
+ const lo=m.rrp-.2,hi=m.srf+.2;const mt=20,mb=20;const Y=r=>mt+(hi-r)/(hi-lo)*(H-mt-mb);const cx=W*.46;const sm=W<430;
+ let g=`<g font-family="Public Sans,sans-serif">`;
+ for(let v=Math.ceil(lo*20)/20;v<=hi+1e-9;v+=.05){const major=Math.abs(v*10-Math.round(v*10))<1e-6;g+=`<line x1="${cx-36}" x2="${cx+36}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ffffff${major?'30':'12'}"/>`;if(major)g+=`<text x="${cx}" y="${Y(v)-3}" text-anchor="middle" font-size="11" fill="#7f948a">${v.toFixed(2)}</text>`}
+ g+=`<rect x="${cx-34}" y="${Y(m.hi)}" width="68" height="${Y(m.lo)-Y(m.hi)}" fill="#5fc49a33" stroke="#5fc49a" stroke-width="2" rx="4"/>`;
+ // right labels (administered)
+ const R=[[m.srf,`Discount rate & SRF ${m.srf.toFixed(2)}%`,'#ff7a5c'],[m.iorb,`IORB ${m.iorb.toFixed(2)}%`,'#79b0ee'],[m.rrp,`ON RRP ${m.rrp.toFixed(2)}%`,'#ae97ea']];
+ const L=[[m.sofr,`SOFR ${m.sofr.toFixed(2)}%`,'#e3b450'],[m.effr,`EFFR ${m.effr.toFixed(2)}%`,'#9fe3c3']];
+ const place=(arr)=>{const a=arr.map(x=>({v:x[0],t:x[1],c:x[2],y:Y(x[0])})).sort((p,q)=>p.y-q.y);for(let i=1;i<a.length;i++)if(a[i].y-a[i-1].y<20)a[i].y=a[i-1].y+20;return a};
+ place(R).forEach(p=>{g+=`<line x1="${cx-34}" x2="${cx+46}" y1="${Y(p.v)}" y2="${Y(p.v)}" stroke="${p.c}" stroke-width="3"/><path d="M${cx+46} ${Y(p.v)} L${cx+56} ${p.y}" stroke="${p.c}" fill="none"/><text x="${cx+60}" y="${p.y+5}" fill="${p.c}" font-size="${sm?12:14}" font-weight="700">${sm?p.t.replace('Discount rate & ',''):p.t}</text>`});
+ place(L).forEach(p=>{g+=`<circle cx="${cx-48}" cy="${Y(p.v)}" r="7" fill="${p.c}"/><path d="M${cx-56} ${Y(p.v)} L${cx-64} ${p.y}" stroke="${p.c}" fill="none"/><text x="${cx-68}" y="${p.y+5}" text-anchor="end" fill="${p.c}" font-size="${sm?12:14}" font-weight="700">${p.t}</text>`});
+ g+=`<text x="${cx}" y="${H-4}" text-anchor="middle" font-size="12" fill="#b9d3c5">Target range ${m.lo.toFixed(2)}–${m.hi.toFixed(2)}%</text></g>`;s.innerHTML=g;
+ $('#rco').textContent=rc<20?'Abundant':rc<55?'Ample':rc<80?'Ample, getting tight':'Scarce';
+ const st=$('#ldS');st.className='status'+(m.sofr>m.srf-.01?' bad':'');
+ st.textContent=rc<20?'Cash is everywhere. Money funds pile into ON RRP, so SOFR sits on the ON RRP floor and EFFR sits well below IORB (like 2021–2022, when ON RRP held over $2 trillion).':rc<55?'Comfortable: SOFR and EFFR sit inside the range, a few bp below IORB. The floor system works with no daily Fed fine-tuning.':rc<80?'Repo rates trade above IORB and spike at month-ends; the SRF starts getting used. This is about where markets are in late 2026, and why the Fed is buying bills to add reserves.':'Reserves are scarce: SOFR hits the SRF ceiling and EFFR pushes above IORB. Without the SRF, rates could break out of the range, as in September 2019.';
+ $('#mdFigs').innerHTML=[[BIND.range,'Target range'],[BIND.effr,'EFFR, '+BIND.effrDate],[BIND.sofr,'SOFR, '+BIND.sofrDate],[BIND.iorb,'IORB']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}
+const ro2=new ResizeObserver(drawLadder);ro2.observe($('#ldFig'));
+$('#rc').addEventListener('input',drawLadder);
+$$('[data-rc]').forEach(b=>b.onclick=()=>{$('#rc').value=b.dataset.rc;drawLadder()});
+const FM=[['Cut 50 bp',-.5],['Cut 25 bp',-.25],['Hold',0],['Hike 25 bp',.25],['Hike 50 bp',.5]];
+$('#fomc').innerHTML=FM.map((f,i)=>`<button data-f="${i}" class="${f[1]===0?'on':''}">${f[0]}</button>`).join('');
+$('#fomc').onclick=e=>{const b=e.target.closest('button');if(!b)return;move=FM[+b.dataset.f][1];$$('#fomc button').forEach(x=>x.classList.toggle('on',x===b));drawLadder()};
+const GL=[['Target range','set by the FOMC · '+BIND.range,'The 25-bp band the FOMC votes on eight times a year. It is a goal for the market rate, not a rate anyone pays the Fed.','--g'],
+ ['Effective fed funds rate (EFFR)','market · '+BIND.effr+' ('+BIND.effrDate+')','The volume-weighted median rate on overnight unsecured loans between banks and other institutions (mostly FHLBs lending to banks). The New York Fed publishes it each morning. This is the rate the Fed targets.','--g'],
+ ['Interest on reserve balances (IORB)','administered · '+BIND.iorb,'What the Fed pays banks on their reserves. A bank will not lend reserves for less, so IORB is the main tool that pulls market rates up or down. Set by the Board, usually 10 bp below the top of the range.','--blue'],
+ ['Overnight reverse repo (ON RRP)','administered · '+BIND.rrp,'Money market funds and others can lend cash to the Fed overnight against Treasury collateral. Since they will not lend for less elsewhere, it sets a floor under repo rates, at the bottom of the range.','--violet'],
+ ['SOFR','market · '+BIND.sofr+' ('+BIND.sofrDate+')','Secured Overnight Financing Rate: the broad cost of borrowing cash overnight against Treasuries in the repo market, about $3 trillion a day. Replaced LIBOR as the benchmark for loans and derivatives.','--gold'],
+ ['Discount rate (primary credit)','administered · '+BIND.pc,'What the Fed charges sound banks to borrow at the discount window. Set at the top of the range. The lender-of-last-resort tool from page 1.','--coral'],
+ ['Standing repo facility (SRF)','administered · '+pct(P0.srf),'Daily repo operations where eligible banks and dealers can borrow cash from the Fed against Treasuries and agency securities. Created in 2021 to cap repo rates and prevent a repeat of the September 2019 spike.','--coral']];
+$('#gloss').innerHTML=GL.map(g=>`<div class="card" style="border-top:4px solid var(${g[3]})"><h3>${g[0]}<span>${g[1]}</span></h3><p class="note" style="margin:0">${g[2]}</p></div>`).join('');
+// ---------- corridor key picture ----------
+(function(){const hi=P0.hi,lo=P0.lo,top=110,ht=275;const Y=r=>Math.max(84,top+(hi-r)/(hi-lo)*ht);const f2=v=>v.toFixed(2);
+ const rows=[[P0.pc,'Discount, SRF '+f2(P0.pc),'#ff7a5c','#3a1208','Federal Reserve','Banks, dealers',true],[sofrAvg,'SOFR '+f2(sofrAvg),'#e3b450','#3a2a06','Money funds','Dealers, hedge funds',false],[P0.iorb,'IORB '+f2(P0.iorb),'#79b0ee','#0c2a4c','Banks','Federal Reserve',false],[lastE[1],'EFFR '+f2(lastE[1]),'#9fe3c3','#0a291f','Home Loan Banks','Banks',false],[P0.rrp,'ON RRP '+f2(P0.rrp),'#ae97ea','#251a4a','Money funds','Federal Reserve',false]]
+  .sort((a,b)=>b[0]-a[0]).map(r=>({r:r[0],tag:r[1],tf:r[2],tt:r[3],L:r[4],B:r[5],d:r[6],y:Y(r[0])}));
+ for(let i=1;i<rows.length;i++)if(rows[i].y-rows[i-1].y<22)rows[i].y=rows[i-1].y+22;
+ const b0=Y(hi),b1=Y(lo);let g=`<svg viewBox="0 0 680 488" style="width:100%;height:auto;display:block;font-family:'Public Sans',system-ui,sans-serif" role="img" aria-labelledby="corT corD"><title id="corT">Who lends to whom, and at what rate</title><desc id="corD">Overnight loans drawn from lender to borrower at the height of their rates: ${rows.map(r=>`${r.L} lends to ${r.B} at ${f2(r.r)}%`).join('; ')}.</desc><defs>`;
+ rows.forEach((r,i)=>g+=`<marker id="corA${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="${r.tf}"/></marker>`);
+ g+=`</defs><text x="116" y="64" font-size="13" font-weight="600" fill="#9db3a8">Market rate</text><text x="372" y="64" text-anchor="end" font-size="13" font-weight="600" fill="#9db3a8">Lender</text><text x="482" y="64" font-size="13" font-weight="600" fill="#9db3a8">Borrower</text><text x="426" y="80" text-anchor="middle" font-size="11" fill="#7f948a">cash →</text>`;
+ g+=`<rect x="104" y="${b0}" width="560" height="${b1-b0}" rx="6" fill="#5fc49a" fill-opacity="0.13" stroke="#5fc49a" stroke-width="1"/>`;
+ g+=`<text x="652" y="${b0+24}" text-anchor="end" font-size="12" font-weight="700" fill="#ff9e86">Ceiling: Fed lends</text><text x="652" y="${Y(lo+(hi-lo)*.26)}" text-anchor="end" font-size="12" font-weight="600" fill="#9fe3c3">Target range ${f2(lo)}–${f2(hi)}%</text><text x="652" y="${b1+20}" text-anchor="end" font-size="12" font-weight="700" fill="#c7b3f5">Floor: Fed borrows</text>`;
+ for(let v=lo;v<=hi+1e-9;v+=.05){const y=Y(v);g+=`<line x1="92" x2="104" y1="${y}" y2="${y}" stroke="#7f948a"/><text x="86" y="${y+4}" text-anchor="end" font-size="12" fill="#9db3a8">${f2(v)}%</text>`}
+ g+=`<line x1="98" x2="98" y1="${b0-14}" y2="${b1+14}" stroke="#7f948a"/><text x="22" y="${(b0+b1)/2}" transform="rotate(-90 22 ${(b0+b1)/2})" text-anchor="middle" font-size="12" fill="#9db3a8">Overnight interest rate</text>`;
+ rows.forEach((r,i)=>{const w=r.tag.length>12?128:98;g+=`<rect x="114" y="${r.y-10}" width="${w}" height="20" rx="10" fill="${r.tf}"/><text x="${114+w/2}" y="${r.y+4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${r.tt}">${r.tag}</text><text x="372" y="${r.y+5}" text-anchor="end" font-size="14" font-weight="700" fill="#f2f8f4">${r.L}</text><line x1="380" y1="${r.y}" x2="470" y2="${r.y}" stroke="${r.tf}" stroke-width="3"${r.d?' stroke-dasharray="7 5"':''} marker-end="url(#corA${i})"/><text x="480" y="${r.y+5}" font-size="14" font-weight="700" fill="#f2f8f4">${r.B}</text>`});
+ const ly=b1+62;g+=`<line x1="24" x2="656" y1="${b1+38}" y2="${b1+38}" stroke="#ffffff22"/><line x1="28" x2="56" y1="${ly-4}" y2="${ly-4}" stroke="#ff7a5c" stroke-width="3" stroke-dasharray="7 5"/><text x="62" y="${ly}" font-size="12" fill="#b9d3c5">Fed lends: the ceiling</text><line x1="228" x2="256" y1="${ly-4}" y2="${ly-4}" stroke="#ae97ea" stroke-width="3"/><text x="262" y="${ly}" font-size="12" fill="#b9d3c5">Fed borrows: the floor</text><line x1="426" x2="454" y1="${ly-4}" y2="${ly-4}" stroke="#e3b450" stroke-width="3"/><text x="460" y="${ly}" font-size="12" fill="#b9d3c5">Private markets</text>`;
+ g+=`<text x="28" y="${ly+24}" font-size="12" fill="#9db3a8">Arrows run lender to borrower. EFFR as of ${BIND.effrDate}; SOFR is a 20-day average.</text></svg>`;
+ $('#corBox').innerHTML=g})();
+// policy history monthly Dec 2015..Nov 2026
+const PHL=mlab(2015,11,FF.length-107);const PH=PHL.map(l=>{const[mo,yr]=l.split(' ');const d=`${yr}-${String(MN.indexOf(mo)+1).padStart(2,'0')}-15`;return polAt(d)});
+const PHE=PHL.map(l=>FF[FFL.indexOf(l)]);$('#phEnd').textContent=PHL[PHL.length-1];
+builders.cPH=P=>{const o=baseOpts(P);o.scales.y.ticks.callback=v=>v+'%';o.plugins.tooltip.callbacks={label:c=>`${c.dataset.label}: ${c.raw==null?'–':(+c.raw).toFixed(2)}%`};
+ return{type:'line',data:{labels:PHL,datasets:[{label:'Top of target range',data:PH.map(p=>p[2]),borderColor:P.g,backgroundColor:P.g+'22',stepped:true,pointRadius:0,borderWidth:1.5,fill:'+1',dec:2},{label:'Bottom of target range',data:PH.map(p=>p[1]),borderColor:P.g,stepped:true,pointRadius:0,borderWidth:1.5,dec:2},{label:'Primary credit (discount)',data:PH.map(p=>p[5]),borderColor:P.coral,stepped:true,pointRadius:0,borderWidth:2,borderDash:[5,4],dec:2},{label:'IORB / IOER',data:PH.map(p=>p[3]),borderColor:P.blue,stepped:true,pointRadius:0,borderWidth:2,dec:2},{label:'ON RRP',data:PH.map(p=>p[4]),borderColor:P.violet,stepped:true,pointRadius:0,borderWidth:2,dec:2},{label:'EFFR (monthly avg)',data:PHE,borderColor:P.ink,pointRadius:0,borderWidth:2.5,dec:2}]},options:o}};
+rangeBtns('#phRange','cPH',[['2015–2026',undefined,undefined],['2015–2020','Dec 2015','Dec 2020'],['2022 hikes to today','Jan 2022',PHL[PHL.length-1]]]);
+const DL=DS.map(d=>{const[y,m,dd]=d[0].split('-');return MN[+m-1]+' '+(+dd)});const EM=Object.fromEntries(DE);
+{const win=DS.filter(x=>x[0]>=P0.since);const mx=(win.length?win:DS).reduce((a,b)=>b[1]>a[1]?b:a);$('#sofrNote').textContent=`Highest SOFR since the last rate decision: ${mx[1].toFixed(2)}% on ${dFmt(mx[0])}`+(mx[1]>P0.srf?`, above the ${pct(P0.srf)} standing repo rate: a sign reserves are getting less than ample.`:mx[1]>P0.iorb?`, above IORB (${pct(P0.iorb)}): repo is tighter than the fed funds market.`:'.')}
+builders.cDay=P=>{const o=baseOpts(P);{const vs=DS.map(x=>x[1]).concat(DE.map(x=>x[1]));o.scales.y.min=Math.floor((Math.min(P0.lo,...vs)-.06)*20)/20;o.scales.y.max=Math.ceil((Math.max(P0.hi,...vs)+.08)*20)/20}o.scales.y.ticks.callback=v=>v.toFixed(2)+'%';
+ o._hl=[{v:P0.srf,c:P.coral,t:'SRF & discount '+pct(P0.srf)},{v:P0.iorb,c:P.blue,t:'IORB '+pct(P0.iorb)},{v:P0.rrp,c:P.violet,t:'ON RRP '+pct(P0.rrp)}];
+ return{type:'line',data:{labels:DL,datasets:[{label:'SOFR',data:DS.map(d=>d[1]),borderColor:P.gold,backgroundColor:P.gold,pointRadius:2,borderWidth:2.5,dec:2},{label:'EFFR',data:DS.map(d=>EM[d[0]]??null),borderColor:P.g,backgroundColor:P.g,pointRadius:2,borderWidth:2.5,dec:2}]},options:o}};
+const RRL=mlab(2020,0,RRP.length);
+builders.cRRP=P=>{const o=baseOpts(P);o.plugins.legend.display=false;o.scales.y.ticks.callback=v=>'$'+v.toLocaleString();return{type:'bar',data:{labels:RRL,datasets:[{label:'ON RRP ($B)',data:RRP,backgroundColor:P.violet,borderRadius:2,dec:1}]},options:o}};
+
+// ---------- PEOPLE ----------
+const PG={found:['Builders and lawmakers','--gold'],chair:['Fed chairs','--g'],think:['Economists','--violet']};
+const CHAIRS=[['Hamlin',1914.6,1916.6],['Harding',1916.6,1922.6],['Crissinger',1923.4,1927.7],['Young',1927.8,1930.7],['Meyer',1930.7,1933.4],['Black',1933.4,1934.6],['Eccles',1934.9,1948.3],['McCabe',1948.3,1951.2],['Martin',1951.25,1970.08],['Burns',1970.08,1978.08],['Miller',1978.2,1979.6],['Volcker',1979.6,1987.6],['Greenspan',1987.6,2006.08],['Bernanke',2006.08,2014.08],['Yellen',2014.1,2018.1],['Powell',2018.1,2026.39],['Warsh',2026.39,null]];
+const PEOPLE=[
+ {n:'Walter Bagehot',yr:1873,life:'1826–1877',g:'think',role:'British editor of The Economist',tags:['lolr'],
+  did:'In his 1873 book Lombard Street he argued that in a panic a central bank should lend freely, at a high rate, against good collateral.',
+  why:'Bagehot\'s rule is still the playbook for the Fed\'s lender-of-last-resort job, from the discount window to the 2008 and 2020 facilities.',link:'lender'},
+ {n:'J. P. Morgan',yr:1907,life:'1837–1913',g:'found',role:'Banker',tags:['lolr','str'],
+  did:'During the Panic of 1907 he personally organized bankers to pool money and rescue failing trust companies, because the U.S. had no central bank to do it.',
+  why:'The country had relied on one private banker to stop a panic. That alarm led directly to the National Monetary Commission and, six years later, the Fed.',link:'laws'},
+ {n:'Nelson Aldrich',yr:1910,life:'1841–1915',g:'found',role:'U.S. senator from Rhode Island',tags:['str'],
+  did:'Chaired the National Monetary Commission after 1907 and hosted the secret 1910 Jekyll Island meeting that drafted a plan for a central bank.',
+  why:'His Aldrich Plan was never passed, but its structure of regional reserve banks run partly by bankers became the skeleton of the Federal Reserve Act.',link:'laws'},
+ {n:'Paul Warburg',yr:1910,life:'1868–1932',g:'found',role:'Banker; member of the first Federal Reserve Board (1914–1918)',tags:['str'],
+  did:'A German-born banker who knew Europe\'s central banks, he was a lead drafter at Jekyll Island and campaigned for years for a U.S. central bank.',
+  why:'Often called the intellectual architect of the Fed; many of its working tools, such as discounting bank loans, came from his European models.',link:'laws'},
+ {n:'Carter Glass',yr:1913,life:'1858–1946',g:'found',role:'Congressman, Treasury Secretary, senator from Virginia',tags:['str','reg'],
+  did:'As chair of the House Banking Committee he wrote much of the Federal Reserve Act. Twenty years later he co-wrote the Banking Act of 1933.',
+  why:'His name is on both the Fed\'s founding law and Glass–Steagall, which separated commercial and investment banking and created deposit insurance.',link:'laws'},
+ {n:'Woodrow Wilson',yr:1913.9,life:'1856–1924',g:'found',role:'President of the United States',tags:['str'],
+  did:'Signed the Federal Reserve Act on December 23, 1913, after insisting on a public Board in Washington to oversee the privately owned regional Reserve Banks.',
+  why:'That public–private compromise, a Board in Washington plus twelve regional banks, is still how the Fed is organized today.',link:'laws'},
+ {n:'Benjamin Strong',yr:1914.8,life:'1872–1928',g:'chair',role:'First governor of the Federal Reserve Bank of New York (1914–1928)',tags:['dm','str'],
+  did:'Made the New York Fed the system\'s real center of power and pioneered open market operations, buying and selling securities to steer credit.',
+  why:'Friedman and Schwartz argued his death in 1928 left the Fed leaderless just before the Great Depression, when it failed to stop the collapse of the banking system.',link:'conventional'},
+ {n:'Marriner Eccles',yr:1934.9,life:'1890–1977',g:'chair',role:'Fed chair, 1934–1948',tags:['str','dm'],
+  did:'A banker from Ogden, Utah, who kept his banks open through the Depression. As chair he drafted the Banking Act of 1935, which moved power from the regional banks to the Board in Washington and created today\'s FOMC.',
+  why:'The modern, centralized Fed is largely his design, and its headquarters is named the Marriner S. Eccles Federal Reserve Board Building.',link:'laws'},
+ {n:'William McChesney Martin Jr.',yr:1951.3,life:'1906–1998',g:'chair',role:'Fed chair, 1951–1970 (the longest-serving)',tags:['dm','str'],
+  did:'As a Treasury official he helped negotiate the 1951 Treasury–Fed Accord, which freed the Fed from pegging bond yields. Then he ran the Fed for almost 19 years.',
+  why:'He defined the independent Fed: "leaning against the wind," and his famous line that the Fed\'s job is to take away the punch bowl just as the party gets going.',link:'laws'},
+ {n:'A. W. Phillips',yr:1958,life:'1914–1975',g:'think',role:'New Zealand economist at the London School of Economics',tags:['dm'],
+  did:'His 1958 paper showed that U.K. wages rose faster when unemployment was low, nearly a century of data on one curve.',
+  why:'The Phillips curve became the central way to think about the trade-off between the Fed\'s two goals.',link:'dual-mandate'},
+ {n:'Milton Friedman and Anna Schwartz',yr:1963,life:'1912–2006 and 1915–2012',g:'think',role:'Economists',tags:['dm','lolr'],
+  did:'Their 1963 Monetary History of the United States blamed the Fed for letting the money supply collapse in 1929–33. Friedman\'s 1967 presidential address argued there is no lasting trade-off between inflation and unemployment.',
+  why:'They made money and the Fed central to macroeconomics, and they shaped how Bernanke responded in 2008. The natural rate in the Phillips curve page comes from Friedman.',link:'dual-mandate'},
+ {n:'Arthur Burns',yr:1970.1,life:'1904–1987',g:'chair',role:'Fed chair, 1970–1978',tags:['dm'],
+  did:'Kept policy loose as inflation climbed in the 1970s. White House tapes later showed President Nixon pressing him for easy money before the 1972 election.',
+  why:'His era is the standard example of the Great Inflation and of why central bank independence and credible expectations matter.',link:'dual-mandate'},
+ {n:'Hubert Humphrey and Augustus Hawkins',yr:1978,life:'1911–1978 and 1907–2007',g:'found',role:'Senator from Minnesota; congressman from California',tags:['dm'],
+  did:'Their Full Employment and Balanced Growth Act of 1978 set national goals for jobs and prices and required the Fed to report to Congress twice a year.',
+  why:'The semiannual Monetary Policy Report and the Chair\'s testimony before Congress both come from their law.',link:'laws'},
+ {n:'Paul Volcker',yr:1979.6,life:'1927–2019',g:'chair',role:'Fed chair, 1979–1987',tags:['dm','reg'],
+  did:'In October 1979 he shifted the Fed to controlling the money supply and let interest rates soar, with the funds rate near 19% in 1981. Two recessions followed, and unemployment passed 10%.',
+  why:'Inflation fell from nearly 15% in 1980 to under 4% by 1983, rebuilding the Fed\'s credibility. Decades later the Volcker Rule in Dodd–Frank carried his name.',link:'dual-mandate'},
+ {n:'Alan Greenspan',yr:1987.6,life:'born 1926',g:'chair',role:'Fed chair, 1987–2006',tags:['dm','lolr'],
+  did:'Took office weeks before the 1987 crash and promised liquidity the next day. Presided over the long, low-inflation expansion of the 1990s and warned of "irrational exuberance" in 1996.',
+  why:'Hailed as the maestro of the Great Moderation; later debated over low rates in the early 2000s and light-touch regulation before 2008.',link:'lender'},
+ {n:'John Taylor',yr:1993,life:'born 1946',g:'think',role:'Stanford economist',tags:['dm'],
+  did:'His 1993 paper showed that a simple formula, based on how far inflation and output were from their targets, closely described how the Fed actually set rates.',
+  why:'The Taylor rule became the standard yardstick for asking whether policy is too tight or too loose.',link:'dual-mandate'},
+ {n:'Ben Bernanke',yr:2006.1,life:'born 1953',g:'chair',role:'Fed chair, 2006–2014',tags:['dm','lolr'],
+  did:'A scholar of the Great Depression, he led the 2008 response: emergency lending far beyond banks, rates to zero, quantitative easing, and forward guidance. In 2012 the Fed adopted its explicit 2% target.',
+  why:'Remade the Fed\'s toolkit. He shared the 2022 Nobel Prize for research on banks and financial crises.',link:'balance-sheet'},
+ {n:'Chris Dodd and Barney Frank',yr:2010,life:'born 1944 and 1940',g:'found',role:'Senator from Connecticut; congressman from Massachusetts',tags:['reg','lolr'],
+  did:'Chaired the banking committees that wrote the Dodd–Frank Act of 2010 after the financial crisis.',
+  why:'Their law limited the Fed\'s emergency lending, created stress tests and a Vice Chair for Supervision, and made the Fed the overseer of the largest financial firms.',link:'regulator'},
+ {n:'Janet Yellen',yr:2014.1,life:'born 1946',g:'chair',role:'Fed chair, 2014–2018',tags:['dm'],
+  did:'The first woman to chair the Fed. She raised rates for the first time after the crisis in December 2015 and began shrinking the balance sheet in 2017.',
+  why:'Led the first exit from zero rates and QE. She later served as Treasury Secretary from 2021 to 2025.',link:'balance-sheet'},
+ {n:'Jerome Powell',yr:2018.1,life:'born 1953',g:'chair',role:'Fed chair, 2018–2026',tags:['dm','lolr'],
+  did:'Cut rates to zero and launched broad emergency facilities in March 2020. After calling the 2021 inflation surge transitory, he led the fastest rate hikes since the early 1980s.',
+  why:'Led the Fed through the pandemic and the 2021–23 inflation, and through sustained public criticism from President Trump over interest rates. His term as chair ended in May 2026.',link:'modern'},
+ {n:'Kevin Warsh',yr:2026.39,life:'born 1970',g:'chair',role:'Fed chair since May 2026',tags:['dm'],
+  did:'A Fed governor from 2006 to 2011, he was the Board\'s main contact with Wall Street during the 2008 crisis. He became chair on May 22, 2026.',
+  why:'He has long criticized the size of the Fed\'s balance sheet. How he balances the two goals is the story now unfolding.',link:'modern'}];
+const pc2=k=>palette()[{found:'gold',chair:'g',think:'violet'}[k]];
+let pF='all';
+function renderPeople(){$('#pFilt').innerHTML=[['all','Everyone']].concat(Object.keys(PG).map(k=>[k,PG[k][0]])).map(f=>`<button data-f="${f[0]}" class="${pF===f[0]?'on':''}">${f[0]!=='all'?`<span class="sw" style="background:${pc2(f[0])}"></span>`:''}${f[1]}</button>`).join('');
+ const lk={lender:'Lender of last resort',regulator:'Bank regulator','dual-mandate':'Phillips curve',conventional:'Conventional policy',modern:'Modern policy','balance-sheet':'Balance sheet',laws:'Laws timeline'};
+ $('#pList').innerHTML=PEOPLE.map((p,i)=>pF==='all'||p.g===pF?`<article class="person" id="per-${i}"><div class="mono" style="background:${pc2(p.g)}">${p.n.split(' and ')[0].split(' ').filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).slice(0,2).join('')}</div><div><div class="pyr">${Math.floor(p.yr)} · ${PG[p.g][0].replace(/s$/,'').replace('Builders and lawmaker','Builder or lawmaker')}</div><h3>${p.n}</h3><div class="note" style="margin-bottom:6px">${p.role} · ${p.life}</div><div class="tags">${p.tags.map(k=>`<span class="pill" style="border-left:4px solid ${pcol(k)}">${PIL[k][1]}</span>`).join('')}</div><p><b>What they did:</b> ${p.did}</p><p class="note"><b>Why it matters:</b> ${p.why}</p><a class="plink" href="#${p.link}">See it on the ${lk[p.link]} page →</a></div></article>`:'').join('')}
+$('#pFilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pF=b.dataset.f;renderPeople();drawPeopleTl()});
+function drawPeopleTl(){const s=$('#pTl');if(!s||!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,sm=W<560,ml=sm?70:150,mr=16;const F='font-family="Public Sans,sans-serif"';
+ const X=y=>ml+(y-1870)/(2030-1870)*(W-ml-mr);const now=2026.92;const lanes={found:40,chair:100,think:160};let g='';
+ Object.entries(lanes).forEach(([k,y])=>{g+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="#ffffff22"/><text x="${ml-10}" y="${y+4}" text-anchor="end" fill="${pF==='all'||pF===k?'#e4eee8':'#6f877b'}" font-size="12" font-weight="600" ${F}>${sm?{found:'Builders',chair:'Chairs',think:'Thinkers'}[k]:PG[k][0]}</text>`});
+ for(let y=1870;y<=2030;y+=sm?40:20)g+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle" fill="#9db3a8" font-size="12" ${F}>${y}</text>`;
+ const dim=k=>pF!=='all'&&pF!==k?.25:1;
+ CHAIRS.forEach((c,i)=>{const x0=X(c[1]),x1=X(c[2]??now),w=Math.max(2,x1-x0-1.5);const big=w>c[0].length*6.6+8;g+=`<rect x="${x0}" y="86" width="${w}" height="28" rx="3" fill="${i%2?'#5fc49a':'#9fe3c3'}" opacity="${dim('chair')}"><title>${c[0]}: ${Math.floor(c[1])}–${c[2]?Math.floor(c[2]):'present'}</title></rect>`;if(big)g+=`<text x="${x0+w/2}" y="104" text-anchor="middle" fill="#0a291f" font-size="11" font-weight="700" ${F} opacity="${dim('chair')}">${c[0]}</text>`});
+ const dk={found:'#e3b450',chair:'#f2f8f4',think:'#ae97ea'};
+ if(!sm)g+=`<text x="${X(1914.8)+10}" y="130" fill="#cfe5d9" font-size="11" ${F} opacity="${dim('chair')}">Strong (New York Fed)</text>`;
+ PEOPLE.forEach((p,i)=>{if(p.g==='chair'&&p.n!=='Benjamin Strong')return;const y=p.n==='Benjamin Strong'?126:lanes[p.g];g+=`<circle class="pd" data-i="${i}" cx="${X(p.yr)}" cy="${y}" r="${sm?5:7}" fill="${dk[p.g==='chair'?'chair':p.g]}" opacity="${dim(p.g)}" tabindex="0" style="cursor:pointer"><title>${p.n}, ${Math.floor(p.yr)}</title></circle>`});
+ g+=`<rect class="chairHit" x="${ml}" y="86" width="${W-ml-mr}" height="28" fill="transparent" style="cursor:pointer"/>`;
+ s.innerHTML=g;s.dataset.ml=ml;s.dataset.mr=mr}
+$('#pTl').addEventListener('click',e=>{let i=null;const c=e.target.closest('.pd');if(c)i=+c.dataset.i;else if(e.target.classList.contains('chairHit')){const s=$('#pTl'),r=s.getBoundingClientRect(),ml=+s.dataset.ml,mr=+s.dataset.mr;const yr=1870+(e.clientX-r.left-ml)/(r.width-ml-mr)*160;const ch=CHAIRS.find(c=>yr>=c[1]&&yr<(c[2]??2100));if(ch)i=PEOPLE.findIndex(p=>p.n.includes(ch[0]));if(i<0)i=null}
+ if(i==null)return;if(!document.getElementById('per-'+i)){pF='all';renderPeople();drawPeopleTl()}const el=document.getElementById('per-'+i);el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)});
+$('#pTl').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pd'))e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
+const ro7=new ResizeObserver(drawPeopleTl);ro7.observe($('#pTlFig'));renderPeople();
+// ---------- routing & theme ----------
+const PAGES=['home','dual-mandate','conventional','modern','balance-sheet','lender','regulator','laws','people'];
+const GRP={'dual-mandate':'dm',conventional:'dm',modern:'dm','balance-sheet':'dm',home:'home',lender:'lender',regulator:'regulator',laws:'laws',people:'people'};
+function route(){let h=location.hash.slice(1);if(!PAGES.includes(h))h='home';PAGES.forEach(p=>document.getElementById('p-'+p).classList.toggle('on',p===h));
+ $$('nav .wrap > a').forEach(x=>{if(x.dataset.grp===GRP[h])x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+ $('#subnav').classList.toggle('on',GRP[h]==='dm');$$('#subnav a').forEach(x=>{if(x.getAttribute('href')==='#'+h)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+ window.scrollTo(0,0);requestAnimationFrame(()=>{buildVisible();drawTB();drawRM();drawLadder();drawPC();drawLawTl();drawHomeTl();drawPeopleTl();if(h==='balance-sheet')runRace()})}
+addEventListener('hashchange',route);
+Chart.register(bandPlugin,hlinePlugin);
+Chart.defaults.font.family='Public Sans, system-ui, sans-serif';
+new MutationObserver(rebuildAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',rebuildAll);
+route();
+})();
+
+</script>
+</body>
+</html>

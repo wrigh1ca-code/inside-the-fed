@@ -1,0 +1,42 @@
+# Maintaining Inside the Fed
+
+A static teaching site about the Federal Reserve, served by GitHub Pages from the `main` branch.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | The whole site: HTML, CSS and JavaScript in one file. Nine views routed by the URL hash (`#home`, `#dual-mandate`, `#conventional`, `#modern`, `#balance-sheet`, `#lender`, `#regulator`, `#laws`, `#people`). Loads Chart.js 4.4.1 from cdnjs. |
+| `data.json` | Every data-driven number on the site. The page reads it on load. |
+| `updater/fetch_fred.py` | Pulls recent observations from the FRED API (needs `FRED_API_KEY`) and runs `update.py`. |
+| `updater/update.py` | Merges fetched rows into `data.json` with sanity checks. Prints CHANGES and REJECTED. |
+| `.github/workflows/update-data.yml` | Runs the updater every weekday and commits `data.json` when the data changed. Can also be run by hand from the Actions tab. |
+
+## Daily data refresh
+
+The workflow runs weekdays at 16:40 UTC. It needs one repository secret: `FRED_API_KEY` (Settings → Secrets and variables → Actions). If the secret is missing, the run fails with a clear message and the site keeps showing the last good data.
+
+What updates automatically:
+- Daily: SOFR, EFFR, ON RRP usage, and the policy settings (target range, IORB, ON RRP rate). The discount rate and standing repo rate are set to the top of the target range, as has been true since March 2020.
+- Weekly (H.4.1, Thursdays): total assets, Treasuries, MBS, reserves, currency, TGA, discount-window lending.
+- Monthly and quarterly: monetary base, M2, CPI, core PCE, unemployment, monthly fed funds, M2 velocity.
+
+## data.json layout
+
+- `policy`: current `lo`, `hi`, `iorb`, `rrp`, `pc` (discount rate), `srf`, `since` (date set).
+- `POL`: history of settings `[date, lo, hi, iorb, onrrp, discount]`, appended when the FOMC changes rates.
+- `Q`: quarterly arrays starting Jan 2007 (values for Jan, Apr, Jul, Oct): `WALCL`, `TRE`, `MBS`, `RES` (weekly series in $ billions, first week of the quarter), `BASE`, `M2` ($ billions), `CPI`, `UN`, `M2V`.
+- `PCE.v`: core PCE index, quarterly, starting Jan 2006.
+- `FF.v`: monthly FEDFUNDS from Jan 2007. `RRP.v`: ON RRP on the first business day of each month from Jan 2020.
+- `PC`: peak weekly primary credit by year ($ billions).
+- `daily.SOFR`, `daily.EFFR`: last 60 business days.
+- `H41`: latest weekly balance-sheet snapshot used by the T-account.
+- `M`: latest monthly readings (`UNRATE`, `PCE_YOY`).
+
+## Hand-maintained content (not automatic)
+
+- Narrative text, the laws timeline (`LAWS` in index.html) and the people list (`PEOPLE`, `CHAIRS`).
+- Phillips curve history before 2007 (`UNJ`, `PCJ` in index.html).
+- Band labels on the balance-sheet chart (QE1, QT2, RMP and so on).
+- After an FOMC rate change, reread the explanatory text on the Modern policy and Conventional policy pages. The numbers update themselves; the sentences around them may need a tweak.
+- When a new Fed chair takes office, add them to `CHAIRS` and `PEOPLE`.
