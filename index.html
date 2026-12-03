@@ -294,7 +294,7 @@ footer a{color:#9fe3c3}
   <h2>The Phillips curve in U.S. data, 1960–2026</h2>
   <div class="grid2">
    <div>
-    <p>Each dot is one year (January readings). Pick eras to compare. Connected dots show the path through time.</p>
+    <p>Each dot is one year (January readings). Pick eras to compare. Hover over a dot to see its year.</p>
     <p><b>1960s:</b> a clean downward curve, the "menu". <b>1970s:</b> the curve shifts up as expectations rise, and stagflation breaks the menu. <b>1980s:</b> Volcker's disinflation pushes unemployment to 10% to bring inflation down. <b>1995–2019:</b> expectations anchored near 2% and the curve goes almost flat, so unemployment swings barely move inflation. <b>2020–26:</b> the curve wakes up again.</p>
     <div class="btns" id="phEra"></div>
     <div class="status" id="phSlope"></div>
@@ -880,7 +880,7 @@ const eraOn=ERAS.map(()=>true);
 builders.cPhil=P=>{const cols=[P.grey,P.coral,P.gold,P.blue,P.violet,P.g];const o=baseOpts(P,{interaction:{mode:'nearest',intersect:true}});
  o.scales.x={type:'linear',min:2,max:11,title:{display:true,text:'Unemployment rate (%, January)',color:P.mut},ticks:{color:P.mut},grid:{color:P.line}};o.scales.y.title={display:true,text:'Core PCE inflation (%, y/y)',color:P.mut};
  o.plugins.tooltip.callbacks={label:c=>`${c.raw.d}: unemployment ${c.raw.x.toFixed(1)}%, inflation ${c.raw.y.toFixed(1)}%`};o.plugins.legend.onClick=null;o._hl=[{v:2,c:P.gold,t:'2% goal'}];
- return{type:'scatter',data:{datasets:ERAS.map((e,i)=>({label:e[0],data:PHD.filter(p=>p.yr>=e[1]&&p.yr<=e[2]),backgroundColor:cols[i],borderColor:cols[i]+'99',showLine:true,borderWidth:1.5,pointRadius:5,pointHoverRadius:7,hidden:!eraOn[i]}))},options:o}};
+ return{type:'scatter',data:{datasets:ERAS.map((e,i)=>({label:e[0],data:PHD.filter(p=>p.yr>=e[1]&&p.yr<=e[2]),backgroundColor:cols[i],showLine:false,pointRadius:6,pointHoverRadius:7,hidden:!eraOn[i]}))},options:o}};
 function slopeTxt(){const pts=PHD.filter(p=>ERAS.some((e,i)=>eraOn[i]&&p.yr>=e[1]&&p.yr<=e[2]));if(pts.length<3){$('#phSlope').textContent='Select at least one era.';return}
  const n=pts.length,mx=pts.reduce((a,p)=>a+p.x,0)/n,my=pts.reduce((a,p)=>a+p.y,0)/n;let sxy=0,sxx=0;pts.forEach(p=>{sxy+=(p.x-mx)*(p.y-my);sxx+=(p.x-mx)**2});const b=sxy/sxx;
  $('#phSlope').innerHTML=`Fitted slope for selected years: <b>${b>=0?'+':''}${b.toFixed(2)}</b> points of inflation per 1-point rise in unemployment (${n} years). ${b>-.05?'Essentially flat or upward: the simple trade-off is missing, because expectations shifted.':b>-.3?'A gentle downward slope.':'A clear downward trade-off.'}`}
