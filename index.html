@@ -115,7 +115,7 @@ a.pillar:hover{border-color:var(--g);transform:translateY(-2px)}
 .law.flash{background:var(--sage)}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.tags .pill{border-radius:4px}
 @media(max-width:600px){.fl:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-27px}.tli,.law{grid-template-columns:minmax(0,1fr);gap:2px}}
 .defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 18px;margin:0 0 12px;font-size:14px}.defs div{display:grid;grid-template-columns:3.8em minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}.defs b{font-size:17px;color:var(--g)}.defs span{color:var(--mut)}
-.ffbox{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--g);border-radius:14px;padding:clamp(18px,2.4vw,28px);margin:6px 0 22px}.ffnums{display:grid;gap:12px;align-content:center}.ffnums b{display:block;font-size:28px;font-weight:800;color:var(--g)}.ffnums span{font-size:14px;color:var(--mut)}@media(max-width:760px){.ffbox{grid-template-columns:minmax(0,1fr)}}
+.ffbox{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--g);border-radius:14px;padding:clamp(18px,2.4vw,28px);margin:6px 0 22px}.ffnums{display:grid;gap:12px;align-content:center}.ffnums b{display:block;font-size:28px;font-weight:800;color:var(--g)}.ffnums>div>span{font-size:14px;color:var(--mut)}@media(max-width:760px){.ffbox{grid-template-columns:minmax(0,1fr)}}
 .corGrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,44px);align-items:center}@media(max-width:980px){.corGrid{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.corCard{overflow-x:auto}.corCard svg{min-width:600px}nav{position:static}}.swipe{display:none}@media(max-width:620px){.swipe{display:block}}
 .people{display:grid;gap:0}.person{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line);scroll-margin-top:120px;transition:background .4s}.person.flash{background:var(--sage)}
 .person p{margin:0 0 .4em}.mono{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#0c1813}
@@ -198,7 +198,7 @@ footer a{color:#9fe3c3}
   <div>
    <div class="kicker" style="color:#b9d3c5">Job 1 · Overview</div>
    <h1>Two goals, one interest rate</h1>
-   <p>The Federal Reserve Reform Act of 1977 directs the Fed to promote <b>maximum employment, stable prices, and moderate long-term interest rates</b>. Since 2012 the Fed has defined price stability as <b>2% inflation</b> on the PCE price index. Maximum employment has no fixed number; the Fed reads it from many labor-market indicators.</p>
+   <p>The Federal Reserve Reform Act of 1977 directs the Fed to promote <b>maximum employment, stable prices, and moderate long-term interest rates</b>. That is three goals, but the Fed focuses on the first two (see "Why dual if there are three?" below). Since 2012 the Fed has defined price stability as <b>2% inflation</b> on the PCE price index. Maximum employment has no fixed number; the Fed reads it from many labor-market indicators.</p>
    <div class="figs" id="dmFigs"></div>
   </div>
   <div class="card">
@@ -211,7 +211,14 @@ footer a{color:#9fe3c3}
  </div></div>
 
  <div class="band"><div class="wrap">
-  <h2>How a rate decision reaches jobs and prices</h2>
+  <div class="card" style="border-left:6px solid var(--gold);border-radius:0 14px 14px 0;margin:0 0 22px">
+   <div class="kicker">Why "dual" if there are three?</div>
+   <h3 style="font-size:22px">The third goal never went away. The Fed treats it as a by-product.</h3>
+   <p>Congress wrote three goals into the law in 1977, and the FOMC still lists all three in its official Statement on Longer-Run Goals. But long-term interest rates are set in bond markets, mostly by expected inflation plus a premium for risk. If the Fed keeps inflation low and stable, long-term rates stay moderate on their own. So the Fed treats the third goal as something that follows from the first two, and officials, textbooks and markets have long spoken of a <b>dual</b> mandate: maximum employment and stable prices.</p>
+   <p style="margin:0">The third goal came back into the news in September 2025, when Stephen Miran, a new Fed governor nominated by President Trump, cited it in his Senate confirmation hearing. Some read that as a push for the Fed to aim at long-term borrowing costs directly; Chair Powell responded that the Fed still thinks of its job as the dual mandate.</p>
+   <p class="note" style="margin:10px 0 0">Classroom question: what tools could the Fed use to target long-term rates directly, and what could go wrong?</p>
+  </div>
+  <h2 style="margin-top:34px">How a rate decision reaches jobs and prices</h2>
   <div class="ffbox">
    <div><div class="kicker">The policy rate</div><h3 style="font-size:24px">The federal funds rate</h3>
    <p>The interest rate banks charge one another to borrow <b>reserves</b> (their deposits at the Fed) overnight, without collateral. Banks that end the day short of reserves borrow from those with extra; the main lenders today are Federal Home Loan Banks.</p>
