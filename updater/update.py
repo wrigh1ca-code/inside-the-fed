@@ -38,8 +38,7 @@ def clean(rows, today):
             rejects.append(f"unparseable row {r}")
             continue
         if day > today:
-            rejects.append(f"future date {r}")
-            continue
+            continue  # FRED posts some policy rates (e.g. IORB) a day ahead; ignore until that day arrives
         out.append((day, v))
     out.sort()
     return out
