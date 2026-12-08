@@ -580,12 +580,12 @@ footer a{color:#9fe3c3}
    <div class="card"><h3>The 2021–22 exception</h3><p>In 2020–21, large fiscal transfers landed directly in household bank accounts. M2 rose about 26% in one year, spending rebounded with supply chains snarled, and inflation followed. The difference: broad money, not just reserves.</p></div>
   </div>
   <div class="card" style="margin-top:26px">
-   <h3>The whole story in one chart: the balance sheet went up, both links went down</h3>
-   <p style="max-width:none;margin-bottom:10px">Each line is indexed to 100 in January 2007. While the Fed's balance sheet grew about fivefold by 2014 and nearly eightfold by today, the multiplier fell by about half and velocity by about 30%. Their product, the dashed line, is how much spending each dollar of base money supports, and it fell to roughly a quarter of its 2007 level by 2014 and about a third today. That is why base money grew more than sixfold while total spending only a little more than doubled.</p>
-   <div class="btns" id="mvScale"><button class="on" data-l="1">Log scale (equal steps = equal % changes)</button><button data-l="0">Regular scale</button></div>
-   <div class="chart" style="height:420px"><canvas id="cMV"></canvas></div>
+   <h3>The whole story in one chart: the balance sheet went up, spending per dollar of base went down</h3>
+   <p style="max-width:none;margin-bottom:10px">Green is the Fed's balance sheet in dollars (left axis). Red is how many dollars of yearly spending each dollar of base money supports: the multiplier times velocity (right axis). Every time the balance sheet jumped, the red line fell. The dashed blue line shows where the red line would be if velocity had stayed at its 2007 level, so the gap from the dotted 2007 line down to the dashed line is what the falling multiplier cost, and the gap from the dashed line down to the red line is what falling velocity cost.</p>
+   <div class="chart" style="height:430px"><canvas id="cMV"></canvas></div>
    <details data-tbl="cMV"><summary>Show the numbers</summary><div class="scroll"></div></details>
-   <div class="src">Index, Jan 2007 = 100. Fed assets: FRED <a href="https://fred.stlouisfed.org/series/WALCL">WALCL</a>. Multiplier: <a href="https://fred.stlouisfed.org/series/M2SL">M2SL</a> ÷ <a href="https://fred.stlouisfed.org/series/BOGMBASE">BOGMBASE</a>. Velocity: <a href="https://fred.stlouisfed.org/series/M2V">M2V</a>. On the log scale, a line falling to 50 is as large a move as one rising to 200.</div>
+   <div class="status" id="mvRead"></div>
+   <div class="src">Fed assets: FRED <a href="https://fred.stlouisfed.org/series/WALCL">WALCL</a>, first week of each quarter. Spending per $1 of base = multiplier (<a href="https://fred.stlouisfed.org/series/M2SL">M2SL</a> ÷ <a href="https://fred.stlouisfed.org/series/BOGMBASE">BOGMBASE</a>) × velocity (<a href="https://fred.stlouisfed.org/series/M2V">M2V</a>), which equals nominal GDP ÷ base. The split applies the multiplier's change first; splitting in percentage terms instead gives the multiplier a somewhat smaller share (about 81% in 2014, 68% today), but it remains the larger cause either way.</div>
   </div>
  </div></div>
 </section>
@@ -1172,12 +1172,17 @@ const ix=a=>a.map(v=>v==null?null:v/a[0]*100);
 builders.cIX=P=>{const o=baseOpts(P);o.scales.y.ticks.callback=v=>v;o._hl=[{v:100,c:P.mut,t:'Jan 2007 = 100'}];o._bands=[{from:'Oct 2008',to:'Oct 2014',label:'QE1–QE3'},{from:'Apr 2020',to:'Apr 2022',label:'COVID QE'}];
  return{type:'line',data:{labels:QL,datasets:[{label:'Fed assets',data:ix(WALCL),borderColor:P.g,pointRadius:0,borderWidth:3,dec:0},{label:'Monetary base',data:ix(BASE),borderColor:P.gold,pointRadius:0,borderWidth:2.5,dec:0},{label:'M2',data:ix(M2),borderColor:P.blue,pointRadius:0,borderWidth:2.5,dec:0},{label:'CPI',data:ix(CPI),borderColor:P.coral,pointRadius:0,borderWidth:3.5,spanGaps:true,dec:0}]},options:o}};
 rangeBtns('#ixRange','cIX',[['2007–2026',undefined,undefined],['2007–2014 only','Jan 2007','Oct 2014'],['2019–2023','Jan 2019','Oct 2023']]);
-let mvLog=true;
-builders.cMV=P=>{const o=baseOpts(P);const MV=MMv.map((m,i)=>m!=null&&M2V[i]!=null?m*M2V[i]:null);
- o._hl=[{v:100,c:P.mut,t:'Jan 2007 = 100'}];o._bands=[{from:'Oct 2008',to:'Oct 2014',label:'QE1–QE3'},{from:'Apr 2020',to:'Apr 2022',label:'COVID QE'}];
- if(mvLog){o.scales.y.type='logarithmic';o.scales.y.min=10;o.scales.y.max=1500;o.scales.y.afterBuildTicks=ax=>{ax.ticks=[12.5,25,50,100,200,400,800].map(v=>({value:v}))};o.scales.y.ticks.callback=v=>v}else{o.scales.y.min=0;o.scales.y.ticks.callback=v=>v}
- return{type:'line',data:{labels:QL,datasets:[{label:'Fed balance sheet',data:ix(WALCL),borderColor:P.g,pointRadius:0,borderWidth:3.5,dec:0},{label:'Money multiplier (M2 ÷ base)',data:ix(MMv),borderColor:P.blue,pointRadius:0,borderWidth:2.5,dec:0},{label:'Velocity of M2',data:ix(M2V),borderColor:P.violet,pointRadius:0,borderWidth:2.5,dec:0},{label:'Multiplier × velocity (spending per $ of base)',data:ix(MV),borderColor:P.coral,borderDash:[6,4],pointRadius:0,borderWidth:2.5,dec:0}]},options:o}};
-$('#mvScale').onclick=e=>{const b=e.target.closest('button');if(!b)return;mvLog=b.dataset.l==='1';[...$('#mvScale').children].forEach(x=>x.classList.toggle('on',x===b));build('cMV')};
+{const Wt=WALCL.map(v=>v==null?null:v/1000),MVv=MMv.map((m,i)=>m!=null&&M2V[i]!=null?m*M2V[i]:null),k0=MVv[0],v0=M2V[0],CF=MMv.map((m,i)=>m==null||M2V[i]==null?null:m*v0);
+let li=0;for(let i=0;i<QL.length;i++)if(MVv[i]!=null)li=i;const bi=QL.indexOf('Jan 2017');
+builders.cMV=P=>{const o=baseOpts(P);o._bands=[{from:'Oct 2008',to:'Oct 2014',label:'QE1–QE3'},{from:'Apr 2020',to:'Apr 2022',label:'COVID QE'}];o.scales.y.min=0;o.scales.y.title={display:true,text:'Fed assets, $ trillions',color:P.g};o.scales.y.ticks.callback=v=>'$'+v+'T';
+ o.scales.y2={position:'right',min:0,max:20,grid:{display:false},ticks:{color:P.coral,callback:v=>'$'+v},title:{display:true,text:'Spending per $1 of base money',color:P.coral}};
+ return{type:'line',data:{labels:QL,datasets:[{label:'Fed assets ($ trillions)',data:Wt,borderColor:P.g,pointRadius:0,borderWidth:3.5,dec:2},{label:'2007 level',data:QL.map(()=>k0),borderColor:P.mut,borderDash:[2,4],borderWidth:1.5,pointRadius:0,yAxisID:'y2',dec:2},{label:'If velocity had held at its 2007 level',data:CF,borderColor:P.blue,borderDash:[6,4],borderWidth:2.5,pointRadius:0,yAxisID:'y2',dec:2},{label:'Actual spending per $1 of base',data:MVv,borderColor:P.coral,borderWidth:3.5,pointRadius:0,yAxisID:'y2',dec:2}]},options:o,
+ plugins:[{id:'br',afterDatasetsDraw(ch){const c=ch.ctx,x=ch.scales.x.getPixelForValue(bi),Y=v=>ch.scales.y2.getPixelForValue(v),nar=ch.width<560;
+  const seg=(a,b,col,t)=>{c.save();c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.moveTo(x,Y(a)+2);c.lineTo(x,Y(b)-2);[Y(a)+2,Y(b)-2].forEach(y=>{c.moveTo(x-5,y);c.lineTo(x+5,y)});c.stroke();
+   c.font=(nar?'600 11px':'600 13px')+' Inter, sans-serif';const w=c.measureText(t).width,ty=(Y(a)+Y(b))/2+4;c.fillStyle=P.ink==='#e4eee8'?'#11231b':'#f5f9f6';c.globalAlpha=.85;c.fillRect(x+7,ty-12,w+6,16);c.globalAlpha=1;c.fillStyle=col;c.fillText(t,x+10,ty);c.restore()};
+  seg(k0,CF[bi],P.blue,nar?'multiplier':'lost to the multiplier');seg(CF[bi],MVv[bi],P.violet,nar?'velocity':'lost to velocity')}}]}};
+const pt=(i,l)=>{const a=k0-CF[i],b=CF[i]-MVv[i];return `<b>${l}:</b> each $1 of base money supported $${MVv[i].toFixed(1)} of yearly spending, down from $${k0.toFixed(1)} in 2007. Of that $${(a+b).toFixed(1)} drop, <b>$${a.toFixed(1)}</b> came from the multiplier and <b>$${b.toFixed(1)}</b> from velocity.`};
+$('#mvRead').innerHTML=pt(QL.indexOf('Oct 2014'),'Late 2014')+'<br>'+pt(li,QL[li]);}
 
 // ---------- PAGE 3: reserves market ----------
 const rm={S:68,D:12,I:P0.iorb,DR:P0.pc};let rmMsg='';let target=null;
