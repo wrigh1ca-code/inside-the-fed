@@ -18,14 +18,14 @@ The workflow runs three times each weekday (14:17, 18:17 and 22:17 UTC), because
 
 What updates automatically:
 - Daily: SOFR, EFFR, ON RRP usage, and the policy settings (target range, IORB, ON RRP rate). The discount rate and standing repo rate are set to the top of the target range, as has been true since March 2020.
-- Weekly (H.4.1, Thursdays): total assets, Treasuries, MBS, reserves, currency, TGA, discount-window lending.
+- Weekly: the 30-year mortgage rate (Freddie Mac, Thursdays) and the H.4.1 balance sheet: total assets, Treasuries, MBS, reserves, currency, TGA, discount-window lending.
 - Monthly and quarterly: monetary base, M2, CPI, core PCE, unemployment, monthly fed funds, M2 velocity.
 
 ## data.json layout
 
 - `policy`: current `lo`, `hi`, `iorb`, `rrp`, `pc` (discount rate), `srf`, `since` (date set).
 - `POL`: history of settings `[date, lo, hi, iorb, onrrp, discount]`, appended when the FOMC changes rates.
-- `Q`: quarterly arrays starting Jan 2007 (values for Jan, Apr, Jul, Oct): `WALCL`, `TRE`, `MBS`, `RES` (weekly series in $ billions, first week of the quarter), `BASE`, `M2` ($ billions), `CPI`, `UN`, `M2V`.
+- `Q`: quarterly arrays starting Jan 2007 (values for Jan, Apr, Jul, Oct): `WALCL`, `TRE`, `MBS`, `RES` (weekly series in $ billions, first week of the quarter), `MORT` (30-year mortgage rate, first weekly reading of the quarter), `BASE`, `M2` ($ billions), `CPI`, `UN`, `M2V`.
 - `PCE.v`: core PCE index, quarterly, starting Jan 2006.
 - `FF.v`: monthly FEDFUNDS from Jan 2007. `RRP.v`: ON RRP on the first business day of each month from Jan 2020.
 - `PC`: peak weekly primary credit by year ($ billions).

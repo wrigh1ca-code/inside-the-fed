@@ -142,13 +142,17 @@ def main():
     # ---- weekly H.4.1 ----
     Q = D["Q"]
     nq = qidx(today) + 1
-    for k in ("WALCL", "TRE", "MBS", "RES", "BASE", "M2", "CPI", "UN", "M2V"):
+    for k in ("WALCL", "TRE", "MBS", "RES", "BASE", "M2", "CPI", "UN", "M2V", "MORT"):
+        Q.setdefault(k, [])
         pad(Q[k], nq)
     pad(D["PCE"]["v"], nq + 4)
     for s, key in (("WALCL", "WALCL"), ("TREAST", "TRE"), ("WSHOMCB", "MBS"), ("WRESBAL", "RES")):
         for day, v in F.get(s, []):
             if v is not None and day.month in QUARTER_MONTHS and day.day <= 7:
                 set_slot(Q[key], qidx(day), round(v / 1000, 1), f"{key} {day}", 0.4)
+    for day, v in F.get("MORTGAGE30US", []):
+        if v is not None and day.month in QUARTER_MONTHS and day.day <= 7:
+            set_slot(Q["MORT"], qidx(day), v, f"MORT {day}", 0.3)
     wl = last("WALCL")
     if wl and wl[0].isoformat() > D["H41"]["date"]:
         H = D["H41"]

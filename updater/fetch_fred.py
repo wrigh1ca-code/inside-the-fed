@@ -28,6 +28,7 @@ SERIES = {
     # weekly H.4.1 balance sheet
     "WALCL": 120, "TREAST": 120, "WSHOMCB": 120, "WRESBAL": 120,
     "WCURCIR": 40, "WTREGEN": 40, "WLCFLPCL": 400,
+    "MORTGAGE30US": 120,
     # monthly (14+ months so year-over-year inflation can be computed)
     "BOGMBASE": 450, "M2SL": 450, "CPIAUCSL": 450, "PCEPILFE": 450,
     "UNRATE": 450, "FEDFUNDS": 450,

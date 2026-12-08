@@ -526,6 +526,22 @@ footer a{color:#9fe3c3}
    <div class="src">Reserves: FRED <a href="https://fred.stlouisfed.org/series/WRESBAL">WRESBAL</a> (first week of quarter). Rate: monthly <a href="https://fred.stlouisfed.org/series/FEDFUNDS">FEDFUNDS</a> minus IORB (IOER before July 2021) mid-month. Months with a rate change are dropped.</div></div>
   </div>
  </div></div>
+<div class="band sec"><div class="wrap">
+  <h2>Do more reserves mean cheaper mortgages?</h2>
+  <div class="grid2">
+   <div>
+    <p>The chart above showed that reserves set the <b>overnight</b> rate only when they are scarce. But families borrow for 30 years. Here the same reserves are plotted against the gap between the <b>30-year mortgage rate</b> and IORB: how much more a homebuyer pays than the Fed's overnight rate.</p>
+    <p>One goal of QE was to push long-term rates down by buying long-term Treasuries and mortgage-backed securities. The dots do drift down as reserves grow, but loosely: in early 2013 banks held about $1.5 trillion of reserves and the gap was about 3.1 points; in early 2024 they held about $3.3 trillion and it was about 1.2. Much of that drift happened because the Fed was also raising IORB over the same years.</p>
+    <p>Switch the horizontal axis to IORB and the pattern is much clearer. The gap is widest when the policy rate is near zero and narrows as it rises. A 30-year rate reflects where people expect short rates to go over decades, plus extra pay for risk and for the chance borrowers refinance early. When the Fed's rate is stuck at zero, markets expect it to rise, so long rates sit far above it.</p>
+    <p>One hint that QE itself mattered: at the same near-zero IORB, the gap was lower in 2020–21 (about 2.5 to 3.2 points), when the Fed was buying mortgage-backed securities very heavily, than in 2009–15 (about 3.1 to 5.1). Other forces were at work too, so treat this as a clue, not proof.</p>
+    <div class="btns" id="moX"><button data-x="res" class="on">Horizontal axis: reserves</button><button data-x="iorb">Horizontal axis: IORB</button></div>
+    <p class="note">Gap = 30-year mortgage rate minus IORB (IOER before July 2021), in percentage points. Positive means mortgages cost more than the overnight rate, which is nearly always true.</p>
+   </div>
+   <div class="card"><div class="chart"><canvas id="cMort"></canvas></div>
+   <details data-tbl="cMort"><summary>Show the numbers</summary><div class="scroll"></div></details>
+   <div class="src">Mortgage rate: Freddie Mac survey via FRED <a href="https://fred.stlouisfed.org/series/MORTGAGE30US">MORTGAGE30US</a>, first weekly reading of each quarter. Reserves: <a href="https://fred.stlouisfed.org/series/WRESBAL">WRESBAL</a>. IORB from FOMC implementation notes, mid-month. Months with a rate change are dropped.</div></div>
+  </div>
+ </div></div>
 </section>
 
 <!-- ============ PAGE 4: MODERN ============ -->
@@ -1117,6 +1133,15 @@ syncRM();
 const SC=[];QL.forEach((l,i)=>{if(i<8)return;const[mo,yr]=l.split(' ');const mi=MN.indexOf(mo);const d=`${yr}-${String(mi+1).padStart(2,'0')}`;const changed=POL.some(p=>p[0].startsWith(d));if(changed)return;const p=polAt(d+'-15');const fi=FFL.indexOf(l);if(!p||fi<0)return;SC.push({x:RES[i]/1000,y:Math.round((FF[fi]-p[3])*100),d:l,yr:+yr})});
 builders.cSc=P=>{const grp=[['2009–2015',2009,2015,P.blue],['2016–2019',2016,2019,P.coral],['2020–2026',2020,2026,P.g]];return{type:'scatter',data:{datasets:grp.map(g=>({label:g[0],data:SC.filter(p=>p.yr>=g[1]&&p.yr<=g[2]),backgroundColor:g[3],pointRadius:5,pointHoverRadius:7,dec:0}))},
  options:(()=>{const o=baseOpts(P,{interaction:{mode:'nearest',intersect:true}});o.scales.x={type:'linear',title:{display:true,text:'Bank reserves ($ trillions)',color:P.mut},ticks:{color:P.mut},grid:{color:P.line}};o.scales.y.title={display:true,text:'Fed funds minus IORB (bp)',color:P.mut};o.plugins.tooltip.callbacks={label:c=>`${c.raw.d}: $${c.raw.x.toFixed(2)}T reserves, ${c.raw.y>0?'+':''}${c.raw.y} bp`};o._hl=[{v:0,c:P.mut,t:'IORB'}];return o})()}};
+// mortgage spread scatter
+const MO=[];QL.forEach((l,i)=>{const mv=(D.Q.MORT||[])[i];if(i<8||mv==null||RES[i]==null)return;const[mo,yr]=l.split(' ');const d=`${yr}-${String(MN.indexOf(mo)+1).padStart(2,'0')}`;if(POL.some(p=>p[0].startsWith(d)))return;const p=polAt(d+'-15');if(!p)return;MO.push({res:RES[i]/1000,iorb:p[3],m:mv,y:+(mv-p[3]).toFixed(2),d:l,yr:+yr})});
+let moX='res';
+builders.cMort=P=>{const grp=[['2009–2015',2009,2015,P.blue],['2016–2019',2016,2019,P.coral],['2020–'+(YMAX||2026),2020,2100,P.g]];const o=baseOpts(P,{interaction:{mode:'nearest',intersect:true}});
+ o.scales.x={type:'linear',title:{display:true,text:moX==='res'?'Bank reserves ($ trillions)':'IORB (%)',color:P.mut},ticks:{color:P.mut},grid:{color:P.line}};o.scales.y.title={display:true,text:'30-year mortgage rate minus IORB (points)',color:P.mut};o.scales.y.min=0;
+ o.plugins.tooltip.callbacks={label:c=>`${c.raw.d}: mortgage ${c.raw.m.toFixed(2)}%, IORB ${c.raw.iorb.toFixed(2)}%, gap ${c.raw.y.toFixed(2)}; reserves $${c.raw.res.toFixed(2)}T`};
+ return{type:'scatter',data:{datasets:grp.map(g=>({label:g[0],data:MO.filter(p=>p.yr>=g[1]&&p.yr<=g[2]).map(p=>({...p,x:moX==='res'?p.res:p.iorb})),backgroundColor:g[3],pointRadius:6,pointHoverRadius:8}))},options:o}};
+$('#moX').onclick=e=>{const b=e.target.closest('button');if(!b)return;moX=b.dataset.x;$$('#moX button').forEach(x=>x.classList.toggle('on',x===b));build('cMort')};
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.tbl==='cMort'&&d.open){d.querySelector('.scroll').innerHTML=`<table><thead><tr><th>Quarter</th><th>Reserves ($T)</th><th>Mortgage rate (%)</th><th>IORB (%)</th><th>Gap (points)</th></tr></thead><tbody>${MO.map(p=>`<tr><td>${p.d}</td><td>${p.res.toFixed(2)}</td><td>${p.m.toFixed(2)}</td><td>${p.iorb.toFixed(2)}</td><td>${p.y.toFixed(2)}</td></tr>`).join('')}</tbody></table>`}},true);
 // custom table for scatter
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.tbl==='cSc'&&d.open){d.querySelector('.scroll').innerHTML=`<table><thead><tr><th>Quarter</th><th>Reserves ($T)</th><th>FF − IORB (bp)</th></tr></thead><tbody>${SC.map(p=>`<tr><td>${p.d}</td><td>${p.x.toFixed(2)}</td><td>${p.y}</td></tr>`).join('')}</tbody></table>`}},true);
 
