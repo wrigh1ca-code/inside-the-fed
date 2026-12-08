@@ -25,7 +25,8 @@ What updates automatically:
 
 - `policy`: current `lo`, `hi`, `iorb`, `rrp`, `pc` (discount rate), `srf`, `since` (date set).
 - `POL`: history of settings `[date, lo, hi, iorb, onrrp, discount]`, appended when the FOMC changes rates.
-- `Q`: quarterly arrays starting Jan 2007 (values for Jan, Apr, Jul, Oct): `WALCL`, `TRE`, `MBS`, `RES` (weekly series in $ billions, first week of the quarter), `MORT` (30-year mortgage rate, first weekly reading of the quarter), `BANKA` and `LOANS` (commercial bank total assets and loans, $ billions, first week), `TB3` (3-month T-bill, monthly average), `EXRES` (excess reserves, $ trillions: EXCSRESNS through Jan 2020, TOTRESNS after, since requirements are zero), `BASE`, `M2` ($ billions), `CPI`, `UN`, `M2V`.
+- `Q`: quarterly arrays starting Jan 2007 (values for Jan, Apr, Jul, Oct): `WALCL`, `TRE`, `MBS`, `RES` (weekly series in $ billions, first week of the quarter), `MORT` (30-year mortgage rate, first weekly reading of the quarter), `BANKA` and `LOANS` (commercial bank total assets and loans, $ billions, first week), `TB3` (3-month T-bill, monthly average), `EXRES` (excess reserves, $ trillions: EXCSRESNS through Jan 2020, TOTRESNS after, since requirements are zero), `DEP` (commercial bank deposits, $ billions, first week; DPSACBW027SBOG), `SLD` and `SLS` (Senior Loan Officer survey, business loans to large and middle-market firms: net % reporting stronger demand, DRSDCILM, and net % tightening standards, DRTSCILM), `BASE`, `M2` ($ billions), `CPI`, `UN`, `M2V`.
+- `HHD`: household debt as % of GDP (BIS, HDTGPDUSQ163N), fourth-quarter reading keyed by year.
 - `PCE.v`: core PCE index, quarterly, starting Jan 2006.
 - `FF.v`: monthly FEDFUNDS from Jan 2007. `RRP.v`: ON RRP on the first business day of each month from Jan 2020.
 - `PC`: peak weekly primary credit by year ($ billions).

@@ -126,6 +126,10 @@ a.pillar:hover{border-color:var(--g);transform:translateY(-2px)}
 .step{display:flex;align-items:center;gap:10px;margin:14px 0 2px}.step h3{margin:0}.rmCtrl .note{margin:2px 0 6px}.hint{font-size:13px;color:var(--mut);margin:0}
 .legend{display:grid;gap:8px;margin-top:12px;font-size:14px}.legend>div{display:flex;gap:10px;align-items:flex-start}.legend i{flex:none;width:22px;height:4px;border-radius:2px;margin-top:9px}
 .legend i.dash{height:0;border-top:3px dashed;border-radius:0}.legend i.dot{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #0a291f;margin:3px 4px 0}
+.answer{background:var(--band);color:var(--bandink);border-radius:16px;padding:clamp(18px,2.6vw,30px);margin:8px 0 30px}.answer h3{color:#9fe3c3}.answer p{color:#e4eee8;max-width:none;margin:0;font-size:17px}.answer b{color:#fff}
+.story{display:flex;gap:14px;align-items:flex-start;margin:6px 0 14px}.story .sn{width:34px;height:34px;font-size:16px;margin-top:2px}.story h3{font-size:22px}.story p{margin-bottom:.6em}
+.periods{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.periods p{margin:0;font-size:15px}
+details.explore{margin-top:30px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--bg)}details.explore>summary{font-size:18px;font-weight:700}
 footer{background:var(--band);color:var(--bandmut);font-size:14px}
 footer a{color:#9fe3c3}
 @media(max-width:600px){table{font-size:13px}.chart{height:300px}.fig{min-height:340px}.race .r{grid-template-columns:7em minmax(0,1fr)}}
@@ -377,7 +381,7 @@ footer a{color:#9fe3c3}
    <div>
     <p>The textbook story: banks keep a fraction of deposits as reserves and lend the rest, so each $1 of base money supports several dollars of deposits. With currency ratio <i>c</i>, required reserve ratio <i>rr</i>, and excess reserve ratio <i>e</i>:</p>
     <p style="font-size:20px;font-weight:700;text-align:center;max-width:none">m = (1 + c) / (rr + e + c)</p>
-    <p>After 2008 the Fed began paying interest on reserves, and banks faced weak loan demand and new liquidity rules. They simply held the reserves, so <i>e</i> exploded and the multiplier collapsed. Reserve requirements have been <b>zero</b> since March 2020.</p>
+    <p>After 2008 the Fed began paying interest on reserves, and banks faced weak loan demand and new liquidity rules. They simply held the reserves, so <i>e</i> exploded and the multiplier collapsed. <a href="#whyHold" onclick="document.getElementById('whyHold').scrollIntoView({behavior:'smooth'});return false">Why banks behaved this way is explained below.</a> Reserve requirements have been <b>zero</b> since March 2020.</p>
     <div class="card">
      <div class="ctrls">
       <div class="ctrl"><label for="mc">Currency ratio c <output id="mco"></output></label><input type="range" id="mc" min="0" max="0.5" step=".01" value="0.11"></div>
@@ -399,29 +403,68 @@ footer a{color:#9fe3c3}
 
  <div class="band sec" id="whyHold"><div class="wrap">
   <div class="kicker">Why the multiplier collapsed</div>
-  <h2>Why did banks sit on all those reserves?</h2>
-  <p>The money multiplier fell because banks ended up holding trillions of dollars of reserves instead of turning them into loans and deposits. Four forces explain it. The first is the most important and the least intuitive.</p>
-  <div class="why" style="margin:14px 0 26px">
-   <div class="card"><h3>1. The Fed decided the quantity</h3><p style="margin:0">QE paid for bonds with new reserves, and banks as a group cannot get rid of them. A loan just moves reserves to the borrower's bank. The total shrinks only if the Fed sells assets or the public withdraws cash.</p></div>
-   <div class="card"><h3>2. Reserves paid more than safe alternatives</h3><p style="margin:0">From October 2008 the Fed paid interest on reserves. For most of the years since, IORB beat the yield on 3-month Treasury bills, so a bank lost nothing by holding reserves.</p></div>
-   <div class="card"><h3>3. Lending was weak</h3><p style="margin:0">After the housing bust, households paid down debt and banks tightened standards. Loans barely grew from 2008 to 2014, so reserves were not turned into new loans and deposits.</p></div>
-   <div class="card"><h3>4. New rules required liquid assets</h3><p style="margin:0">From 2015 the largest banks had to hold enough high-quality liquid assets to survive a 30-day run. Reserves are the highest-quality liquid asset, so banks wanted more of them, even as QT began.</p></div>
+  <h2>Why didn't trillions of new reserves translate to inflation?</h2>
+  <div class="answer">
+   <h3>The short answer</h3>
+   <p>The textbook chain says that new reserves let banks make new loans, those loans become new deposits, and the money supply multiplies. After 2008 the first link broke. Banks had far more reserves than they needed, so reserves were no longer what limited lending. What limited lending was that <b>borrowers wanted less debt</b> and <b>banks were wary of lending</b> after the crisis. <b>Interest on reserves</b> meant banks lost nothing by waiting, and from 2015 <b>new liquidity rules</b> made banks want large safe buffers. Loans grew slowly while QE kept adding reserves, so the ratio of excess reserves to deposits exploded and the money multiplier collapsed.</p>
   </div>
 
-  <h3 style="font-size:22px">1. Reserves follow the Fed's balance sheet</h3>
-  <div class="grid2" style="margin-bottom:28px">
-   <div><p>The two lines move together: when the Fed buys assets, reserves rise; when it shrinks its balance sheet, reserves fall. Banks did not pile up reserves by choice; the Fed created them. The gap between the lines is mostly currency, which grew steadily, and the Treasury's account at the Fed.</p></div>
+  <div class="story"><span class="sn">1</span><div><h3>What happened: excess reserves went from almost zero to a quarter of deposits</h3>
+   <p>In the multiplier formula m = (1 + c) / (rr + <b>e</b> + c), <i>e</i> is the share of deposits banks hold as excess reserves. Before the crisis it was about 0.03%: banks kept almost no reserves beyond what the law required. By late 2014 it was about 25%. That one change is why the multiplier fell from about 8.6 to under 3.</p></div></div>
+  <div class="card" style="margin:0 0 30px"><div class="chart"><canvas id="cERD"></canvas></div><details data-tbl="cERD"><summary>Show the numbers</summary><div class="scroll"></div></details>
+   <div class="src">Excess reserves ÷ deposits at commercial banks. FRED <a href="https://fred.stlouisfed.org/series/EXCSRESNS">EXCSRESNS</a> through January 2020, then <a href="https://fred.stlouisfed.org/series/TOTRESNS">TOTRESNS</a> (requirements were cut to zero in March 2020); deposits <a href="https://fred.stlouisfed.org/series/DPSACBW027SBOG">DPSACBW027SBOG</a>. Reserves cover all depository institutions, deposits commercial banks only, so the ratio is slightly overstated.</div></div>
+
+  <div class="story"><span class="sn">2</span><div><h3>Where the reserves came from: the Fed, not the banks</h3>
+   <p>QE paid for bonds with newly created reserves. Banks as a group cannot get rid of reserves: when one bank lends, the money lands in another bank's reserve account. Only the Fed shrinking its balance sheet, or the public withdrawing cash, reduces the total. So the pile of reserves measures how much QE the Fed did. The question that matters is why banks did not build new loans and deposits on top of it.</p></div></div>
+  <div class="grid2" style="margin-bottom:30px">
+   <div><p>The two lines move together through every round of QE and QT. The gap between them is mostly currency and the Treasury's account at the Fed.</p><p class="note">A useful correction to the usual phrasing: banks do not "lend out" reserves to the public. A loan creates a new deposit; reserves only settle payments between banks. Before 2008, reserves were scarce and reserve requirements capped how many deposits banks could create. After 2008, that cap was nowhere close to binding.</p></div>
    <div class="card"><div class="chart sm"><canvas id="cRF"></canvas></div><details data-tbl="cRF"><summary>Show the numbers</summary><div class="scroll"></div></details>
    <div class="src">FRED <a href="https://fred.stlouisfed.org/series/WALCL">WALCL</a> and <a href="https://fred.stlouisfed.org/series/WRESBAL">WRESBAL</a>, first week of each quarter, $ trillions.</div></div>
   </div>
 
-  <h3 style="font-size:22px">2. Reserves usually paid more than Treasury bills</h3>
-  <div class="grid2" style="margin-bottom:18px">
-   <div><p>A bank's closest alternative to reserves is a 3-month Treasury bill, which is just as safe. When IORB is above the bill rate, holding reserves costs the bank nothing; it actually earns more. The shaded area marks those quarters. Since 2009, bills paid less than IORB in <b id="tbShare">most</b> of the quarters shown.</p>
-   <p>Why would bills yield less than the Fed's own rate? Money funds, foreign investors and others cannot earn IORB, so they bid bill prices up and yields down.</p></div>
-   <div class="card"><div class="chart sm"><canvas id="cTB"></canvas></div><details data-tbl="cTB"><summary>Show the numbers</summary><div class="scroll"></div></details>
-   <div class="src">FRED <a href="https://fred.stlouisfed.org/series/TB3MS">TB3MS</a> (monthly average). IORB (IOER before July 2021) from FOMC implementation notes, mid-month.</div></div>
+  <div class="story"><span class="sn">3</span><div><h3>The symptom: loans stopped keeping pace with deposits</h3>
+   <p>If banks had been eager to lend, loans would have grown along with deposits. Instead, the ratio of loans to deposits fell from about 96% in 2008 to about 73% by late 2014, and it never returned to pre-crisis levels. Deposits grew mostly because QE itself created them when the Fed bought bonds from investors; loans did not keep up.</p></div></div>
+  <div class="card" style="margin:0 0 30px"><div class="chart sm"><canvas id="cLD"></canvas></div><details data-tbl="cLD"><summary>Show the numbers</summary><div class="scroll"></div></details>
+   <div class="src">Loans and leases ÷ deposits, all commercial banks. FRED <a href="https://fred.stlouisfed.org/series/TOTLL">TOTLL</a> and <a href="https://fred.stlouisfed.org/series/DPSACBW027SBOG">DPSACBW027SBOG</a>, first week of each quarter. An accounting change in 2010 brought some securitized loans back onto bank balance sheets, adding a small step up that year.</div></div>
+
+  <div class="story"><span class="sn">4</span><div><h3>Why lending stalled: four forces</h3>
+   <p>Economists still debate exactly how much each force mattered, but the evidence points the same way: lending was held back by demand and caution, not by a shortage of reserves.</p></div></div>
+  <div class="grid2" style="margin-bottom:14px">
+   <div><h3>a. Borrowers wanted less debt</h3>
+    <p>After the housing bust, households set about paying down debt. Household debt fell from about 100% of GDP in 2007 to about 77% by 2019. Businesses held back too: in early 2009 a net 60% of banks told the Fed that demand for business loans was weaker, the deepest drop in the survey's history to that point. Banks themselves named weaker demand and riskier borrowers as the main reasons business lending fell in 2009.</p></div>
+   <div><h3>b. Banks were wary of lending</h3>
+    <p>Banks had just taken huge losses. In late 2008 a net 84% of banks tightened their standards for business loans. They stopped tightening in 2010 but were slow to unwind it; standards for commercial real estate loans were still near their tightest since 2005 in late 2011. Research on consumer credit finds that tighter supply, not only weaker demand, drove household deleveraging.</p></div>
   </div>
+  <div class="grid2" style="margin-bottom:30px">
+    <div class="card"><h3 style="font-size:16px">What loan officers told the Fed (business loans)</h3><div class="chart sm"><canvas id="cSL"></canvas></div><details data-tbl="cSL"><summary>Show the numbers</summary><div class="scroll"></div></details>
+     <div class="src">Senior Loan Officer Opinion Survey, loans to large and middle-market firms. FRED <a href="https://fred.stlouisfed.org/series/DRSDCILM">DRSDCILM</a> (net % reporting stronger demand) and <a href="https://fred.stlouisfed.org/series/DRTSCILM">DRTSCILM</a> (net % tightening standards).</div></div>
+    <div class="card"><h3 style="font-size:16px">Household debt as a % of GDP</h3><div class="chart sm"><canvas id="cHH"></canvas></div>
+     <div class="src">FRED <a href="https://fred.stlouisfed.org/series/HDTGPDUSQ163N">HDTGPDUSQ163N</a> (BIS), fourth quarter of each year.</div></div>
+  </div>
+  <div class="grid2" style="margin-bottom:30px">
+   <div><h3>c. Interest on reserves made waiting costless</h3>
+    <p>From October 2008 the Fed paid interest on reserves. A bank's closest safe alternative, a 3-month Treasury bill, paid less than IORB in <b id="tbShare">most</b> of the quarters since 2009, so holding reserves cost a bank nothing compared with holding bills. That explains why banks were content to sit on reserves. It does not explain much of the weak lending: at 0.25% from 2009 to 2015, IORB was far below loan rates, and a Federal Reserve study found that changes in the IOER rate had no discernible effect on bank lending, even though they did affect reserve holdings.</p>
+    <h3>d. New rules made banks want safe, liquid assets</h3>
+    <p>From 2015 the liquidity coverage ratio required large banks to hold enough high-quality liquid assets to survive 30 days of stressed outflows, and reserves count fully. One study finds the rule raised affected banks' demand for reserves substantially, though it explains only part of the post-crisis increase. Studies also find that banks covered by the rule tightened lending standards relative to other banks, and that stress tests made big banks cut credit to riskier borrowers, though not total lending. This is why reserve demand stayed high as the Fed shrank its balance sheet, and why money markets seized up in September 2019 when reserves fell to about $1.4 trillion.</p>
+   </div>
+   <div class="card"><h3 style="font-size:16px">Interest on reserves vs. the 3-month T-bill</h3><div class="chart sm"><canvas id="cTB"></canvas></div><details data-tbl="cTB"><summary>Show the numbers</summary><div class="scroll"></div></details>
+    <div class="src">FRED <a href="https://fred.stlouisfed.org/series/TB3MS">TB3MS</a> (monthly average) and IORB (IOER before July 2021) from FOMC implementation notes, mid-month. Shading marks quarters when reserves paid more.</div></div>
+  </div>
+
+  <div class="story"><span class="sn">5</span><div><h3>Putting it together, period by period</h3></div></div>
+  <div class="periods">
+   <div class="card"><div class="pyr">2008–2010</div><h3>Shock</h3><p>Banks slam the brakes and borrowers retreat. Loans fall even as QE1 floods the system with reserves. The excess-reserves ratio jumps from 0.03% to about 14%.</p></div>
+   <div class="card"><div class="pyr">2011–2014</div><h3>Slow healing</h3><p>Standards ease a little and business demand recovers, but households keep paying down debt. Loans grow only about 4% a year while QE2 and QE3 pile on reserves. The ratio peaks near 25%.</p></div>
+   <div class="card"><div class="pyr">2015–2019</div><h3>Recovery under new rules</h3><p>Lending grows about 6% a year and QT drains reserves, so the ratio falls to about 10%. Liquidity rules keep banks' appetite for reserves high, and in 2019 markets show where "enough" ended.</p></div>
+   <div class="card"><div class="pyr">2020–2021</div><h3>The contrast</h3><p>Pandemic QE doubles reserves again, but this time government relief payments put new deposits straight into household accounts, with no bank lending needed. M2 jumps about 26% in a year, and inflation follows.</p></div>
+  </div>
+
+  <div class="story" style="margin-top:26px"><span class="sn">6</span><div><h3>What it meant for inflation</h3>
+   <p>From mid-2008 to late 2014 the monetary base grew almost fivefold but M2 grew only about 1.5 times, roughly 7% a year, because the multiplier collapsed. And even that money was spent more slowly, as velocity fell (see below). The reserves sat on bank balance sheets instead of turning into spending, so prices barely moved, until 2021, when new money reached households directly.</p></div></div>
+
+  <details class="explore"><summary>Explore further: did the rate gaps move how many reserves banks held?</summary>
+   <p class="note" style="margin-top:10px">These two charts test the "relative rates" idea directly. Read them with care: the Fed sets the total quantity of reserves, so these plots mostly show how much the Fed supplied, and the rate gap shows how willing banks were to hold it.</p>
+   <h3 style="font-size:20px;margin-top:18px">Treasury bills minus IORB</h3>
   <div class="grid2" style="margin-bottom:28px">
    <div><p><b>Did banks hold more when bills paid less?</b> Each dot is a quarter: the bill rate minus IORB across the bottom, excess reserves up the side. Points to the left are quarters when reserves beat bills by more.</p>
    <p>From 2009 to 2019 the fitted line slopes down, as the theory predicts: reserves were higher when bills paid less relative to IORB. Add 2020–26 and the pattern fades, because the size of the pandemic QE, not the rate gap, drove reserves. Use the era buttons to compare.</p>
@@ -432,8 +475,7 @@ footer a{color:#9fe3c3}
    <div class="card"><div class="chart"><canvas id="cTBS"></canvas></div><details data-tbl="cTBS"><summary>Show the numbers</summary><div class="scroll"></div></details>
    <div class="src">Excess reserves: FRED <a href="https://fred.stlouisfed.org/series/EXCSRESNS">EXCSRESNS</a> through January 2020, then total reserves <a href="https://fred.stlouisfed.org/series/TOTRESNS">TOTRESNS</a>. Bank assets: <a href="https://fred.stlouisfed.org/series/TLAACBW027SBOG">TLAACBW027SBOG</a>. Months with a rate change are dropped; fitted line is ordinary least squares over the selected eras.</div></div>
   </div>
-
-  <h3 style="font-size:22px">The same idea with risky loans: mortgages minus IORB</h3>
+   <h3 style="font-size:20px;margin-top:10px">Mortgages minus IORB</h3>
   <div class="grid2">
    <div>
     <p>Treasury bills are the safe alternative to reserves; loans are the risky one. A 30-year mortgage is a good stand-in for what lending pays, so the gap between the mortgage rate and IORB is the <b>opportunity cost</b> of holding reserves: what the bank gives up by parking the dollar at the Fed.</p>
@@ -448,17 +490,14 @@ footer a{color:#9fe3c3}
    <details data-tbl="cMort"><summary>Show the numbers</summary><div class="scroll"></div></details>
    <div class="src">Mortgage rate: Freddie Mac survey via FRED <a href="https://fred.stlouisfed.org/series/MORTGAGE30US">MORTGAGE30US</a>, first weekly reading of each quarter. Reserves: <a href="https://fred.stlouisfed.org/series/WRESBAL">WRESBAL</a>, same week. Gap = mortgage rate minus IORB (IOER before July 2021), mid-month. Months with a rate change are dropped. The fitted line is an ordinary least squares fit, a teaching statistic only.</div></div>
   </div>
-  <div style="height:28px"></div>
-
-  <h3 style="font-size:22px">3. Lending barely grew while reserves exploded</h3>
-  <div class="grid2" style="margin-bottom:28px">
-   <div><p>If banks had lent out the new reserves, loans would have surged and created new deposits, raising money and eventually prices. Instead, from the fall of 2008 to the end of QE3 in late 2014, bank loans grew by about <b id="lrL">$0.5 trillion</b> while reserves grew by about <b id="lrR">$2.5 trillion</b>. Weak demand from borrowers and tighter standards at banks both played a part.</p></div>
+   <div style="height:22px"></div>
+  <div style="margin-bottom:10px">
+   <div><p><b>Loans versus reserves, period by period.</b> From the fall of 2008 to late 2014, bank loans grew by about <b id="lrL">$0.5 trillion</b> while reserves grew by about <b id="lrR">$2.5 trillion</b>. After 2014 the pattern flipped: lending grew strongly while QT drained reserves.</p></div>
    <div class="card"><div class="chart sm"><canvas id="cLR"></canvas></div><details data-tbl="cLR"><summary>Show the numbers</summary><div class="scroll"></div></details>
    <div class="src">Change over each period, $ trillions. FRED <a href="https://fred.stlouisfed.org/series/TOTLL">TOTLL</a> (loans and leases, all commercial banks) and <a href="https://fred.stlouisfed.org/series/WRESBAL">WRESBAL</a>, first week of the quarter.</div></div>
   </div>
-
-  <h3 style="font-size:22px">4. The rules made reserves valuable</h3>
-  <p>The liquidity coverage ratio, phased in from 2015, requires large banks to hold enough high-quality liquid assets to cover 30 days of stressed outflows. Reserves count fully. Stress tests and resolution plans pushed the same way. That is why demand for reserves stayed high even as the Fed shrank its balance sheet, and why money markets seized up in September 2019 once reserves fell to about $1.4 trillion (see the <a href="#conventional">conventional policy</a> page).</p>
+  </details>
+  <div class="src" style="margin-top:18px"><b>Research cited in this section:</b> Keister and McAndrews, <a href="https://www.newyorkfed.org/research/current_issues/ci15-8.html">Why Are Banks Holding So Many Excess Reserves?</a> (New York Fed, 2009); Federal Reserve <a href="https://www.federalreserve.gov/data/sloos.htm">Senior Loan Officer Opinion Surveys</a>, 2009–2011; Mian and Sufi, <a href="https://www.nber.org/papers/w24322">household debt and demand</a>; Gropp, Krainer and Laderman, <a href="https://www.frbsf.org/wp-content/uploads/wp2014-08.pdf">Did Consumers Want Less Debt?</a>; Rezende, Temesvary and Zarutskie, <a href="https://www.federalreserve.gov/econres/notes/feds-notes/interest-on-excess-reserves-and-us-commercial-bank-lending-20191018.htm">Interest on Excess Reserves and U.S. Commercial Bank Lending</a> (Fed, 2019); Nicolae, <a href="https://dash.harvard.edu/entities/publication/f5669fb0-7e6f-4148-b1fb-a2ef96a443af">liquidity regulation and reserve demand</a> (2020); Roberts, Sarkar and Shachar, <a href="https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr852">Liquidity Regulations, Bank Lending, and Fire-Sale Risk</a> (New York Fed); Acharya, Berger and Roman, <a href="https://econpapers.repec.org/RePEc:eee:jfinin:v:34:y:2018:i:c:p:58-90">stress tests and lending</a> (2018); Cortés et al., <a href="https://www.nber.org/papers/w24365">Stress Tests and Small Business Lending</a> (2018).</div>
  </div></div>
 <div class="band sec"><div class="wrap">
   <h2>Velocity: how fast money changes hands</h2>
@@ -1208,6 +1247,20 @@ const chg=(a,l0,l1)=>{const i0=QI(l0),i1=QI(l1);return a[i0]!=null&&a[i1]!=null?
 {const r=chg(RES,'Oct 2008','Oct 2014'),l=chg(LO,'Oct 2008','Oct 2014');if(r!=null)$('#lrR').textContent='$'+r.toFixed(1)+' trillion';if(l!=null)$('#lrL').textContent='$'+l.toFixed(1)+' trillion'}
 builders.cLR=P=>{const o=baseOpts(P);o.scales.y.ticks.callback=v=>'$'+v+'T';o.scales.x.ticks.maxRotation=0;o.scales.x.ticks.autoSkip=false;o.scales.x.ticks.callback=function(v){const t=this.getLabelForValue(v),m=t.match(/^(.*) \((.*)\)$/);return m?(innerWidth<600?m[2]:[m[1],m[2]]):t};
  return{type:'bar',data:{labels:LRP.map(p=>p[0]),datasets:[{label:'Change in bank reserves',data:LRP.map(p=>chg(RES,p[1],p[2])),backgroundColor:P.blue,borderRadius:4,dec:2},{label:'Change in bank loans',data:LRP.map(p=>chg(LO,p[1],p[2])),backgroundColor:P.gold,borderRadius:4,dec:2}]},options:o}};
+// ---------- rebuilt why-banks section ----------
+const DEPQ=D.Q.DEP||[],EXQ=D.Q.EXRES||[],SLD=D.Q.SLD||[],SLS=D.Q.SLS||[];
+const ERD=QL.map((_,i)=>EXQ[i]!=null&&DEPQ[i]?EXQ[i]*1000/DEPQ[i]*100:null);
+const LDR=QL.map((_,i)=>LO[i]!=null&&DEPQ[i]?LO[i]/DEPQ[i]*100:null);
+builders.cERD=P=>{const o=baseOpts(P);o.plugins.legend.display=false;o.scales.y.ticks.callback=v=>v+'%';o.scales.y.title={display:true,text:'Excess reserves as % of deposits',color:P.mut};o._bands=BSB;
+ return{type:'line',data:{labels:QL,datasets:[{label:'Excess reserves ÷ deposits (%)',data:ERD,borderColor:P.coral,backgroundColor:P.coral+'33',fill:'origin',pointRadius:0,borderWidth:3,dec:2}]},options:o}};
+builders.cLD=P=>{const o=baseOpts(P);o.plugins.legend.display=false;o.scales.y.ticks.callback=v=>v+'%';o.scales.y.min=50;o.scales.y.max=100;o._bands=BSB;
+ return{type:'line',data:{labels:QL,datasets:[{label:'Loans ÷ deposits (%)',data:LDR,borderColor:P.gold,pointRadius:0,borderWidth:3,dec:1}]},options:o}};
+builders.cSL=P=>{const o=baseOpts(P);o.scales.y.ticks.callback=v=>v+'%';o._hl=[{v:0,c:P.mut,t:''}];
+ return{type:'line',data:{labels:QL,datasets:[{label:'Net % of banks tightening standards',data:SLS,borderColor:P.coral,pointRadius:0,borderWidth:2.5,dec:1},{label:'Net % reporting stronger demand',data:SLD,borderColor:P.blue,pointRadius:0,borderWidth:2.5,dec:1}]},options:o}};
+const HHY=Object.keys(D.HHD||{}).sort();
+builders.cHH=P=>{const o=baseOpts(P);o.plugins.legend.display=false;o.scales.y.ticks.callback=v=>v+'%';o.scales.y.min=60;
+ return{type:'bar',data:{labels:HHY,datasets:[{label:'Household debt (% of GDP)',data:HHY.map(y=>D.HHD[y]),backgroundColor:HHY.map(y=>+y<=2019?P.blue:P.grey),borderRadius:3,dec:1}]},options:o}};
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('explore')&&d.open)requestAnimationFrame(buildVisible)},true);
 // mortgage spread scatter
 const MO=[];QL.forEach((l,i)=>{const mv=(D.Q.MORT||[])[i];if(i<8||mv==null||RES[i]==null)return;const[mo,yr]=l.split(' ');const d=`${yr}-${String(MN.indexOf(mo)+1).padStart(2,'0')}`;if(POL.some(p=>p[0].startsWith(d)))return;const p=polAt(d+'-15');if(!p)return;const ba=(D.Q.BANKA||[])[i];MO.push({res:RES[i]/1000,sh:ba?RES[i]/ba*100:null,iorb:p[3],m:mv,y:+(mv-p[3]).toFixed(2),d:l,yr:+yr})});
 let moY='res';function moFitCalc(){const P=MO.filter(p=>moY==='res'||p.sh!=null),k=moY==='res'?'res':'sh',n=P.length,mx=P.reduce((a,p)=>a+p.y,0)/n,my=P.reduce((a,p)=>a+p[k],0)/n;let sxy=0,sxx=0,syy=0;P.forEach(p=>{sxy+=(p.y-mx)*(p[k]-my);sxx+=(p.y-mx)**2;syy+=(p[k]-my)**2});const b=sxy/sxx;return{b,a:my-b*mx,r2:sxy*sxy/(sxx*syy),n}}

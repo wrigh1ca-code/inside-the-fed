@@ -142,7 +142,7 @@ def main():
     # ---- weekly H.4.1 ----
     Q = D["Q"]
     nq = qidx(today) + 1
-    for k in ("WALCL", "TRE", "MBS", "RES", "BASE", "M2", "CPI", "UN", "M2V", "MORT", "BANKA", "LOANS", "TB3", "EXRES"):
+    for k in ("WALCL", "TRE", "MBS", "RES", "BASE", "M2", "CPI", "UN", "M2V", "MORT", "BANKA", "LOANS", "TB3", "EXRES", "DEP", "SLD", "SLS"):
         Q.setdefault(k, [])
         pad(Q[k], nq)
     pad(D["PCE"]["v"], nq + 4)
@@ -153,7 +153,7 @@ def main():
     for day, v in F.get("MORTGAGE30US", []):
         if v is not None and day.month in QUARTER_MONTHS and day.day <= 7:
             set_slot(Q["MORT"], qidx(day), v, f"MORT {day}", 0.3)
-    for s, key in (("TLAACBW027SBOG", "BANKA"), ("TOTLL", "LOANS")):
+    for s, key in (("TLAACBW027SBOG", "BANKA"), ("TOTLL", "LOANS"), ("DPSACBW027SBOG", "DEP")):
         for day, v in F.get(s, []):
             if v is not None and day.month in QUARTER_MONTHS and day.day <= 7:
                 set_slot(Q[key], qidx(day), round(v, 1), f"{key} {day}", 0.2)
@@ -164,6 +164,15 @@ def main():
         # reserve requirements are zero since March 2020, so total reserves = excess reserves
         if v is not None and day.month in QUARTER_MONTHS and day >= dt.date(2020, 4, 1):
             set_slot(Q["EXRES"], qidx(day), round(v / 1000, 3), f"EXRES {day}", 0.4)
+    # Senior Loan Officer survey (quarterly, dated the first day of the quarter)
+    for s, key in (("DRSDCILM", "SLD"), ("DRTSCILM", "SLS")):
+        for day, v in F.get(s, []):
+            if v is not None and day.month in QUARTER_MONTHS and -100 <= v <= 100:
+                set_slot(Q[key], qidx(day), round(v, 1), f"{key} {day}", None)
+    # household debt % of GDP (BIS): keep the fourth-quarter reading of each year
+    for day, v in F.get("HDTGPDUSQ163N", []):
+        if v is not None and day.month == 10 and 30 < v < 150:
+            D.setdefault("HHD", {})[str(day.year)] = round(v, 1)
     wl = last("WALCL")
     if wl and wl[0].isoformat() > D["H41"]["date"]:
         H = D["H41"]
