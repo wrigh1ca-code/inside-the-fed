@@ -121,6 +121,11 @@ a.pillar:hover{border-color:var(--g);transform:translateY(-2px)}
 .person p{margin:0 0 .4em}.mono{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#0c1813}
 .pyr{font-size:13px;font-weight:700;color:var(--g)}.person h3{font-size:21px;margin:2px 0 2px}.plink{font-size:14px;font-weight:700}
 @media(max-width:600px){.person{grid-template-columns:44px minmax(0,1fr);gap:12px}.mono{width:42px;height:42px;font-size:15px}}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:6px 0 20px}.howto>div{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.howto b,.sn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--g);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.step{display:flex;align-items:center;gap:10px;margin:14px 0 2px}.step h3{margin:0}.rmCtrl .note{margin:2px 0 6px}.hint{font-size:13px;color:var(--mut);margin:0}
+.legend{display:grid;gap:8px;margin-top:12px;font-size:14px}.legend>div{display:flex;gap:10px;align-items:flex-start}.legend i{flex:none;width:22px;height:4px;border-radius:2px;margin-top:9px}
+.legend i.dash{height:0;border-top:3px dashed;border-radius:0}.legend i.dot{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #0a291f;margin:3px 4px 0}
 footer{background:var(--band);color:var(--bandmut);font-size:14px}
 footer a{color:#9fe3c3}
 @media(max-width:600px){table{font-size:13px}.chart{height:300px}.fig{min-height:340px}.race .r{grid-template-columns:7em minmax(0,1fr)}}
@@ -468,25 +473,46 @@ footer a{color:#9fe3c3}
  </div></div>
  <div class="band sec"><div class="wrap">
   <h2>The same market with real numbers</h2>
-  <p>Now the axes carry actual interest rates, and the presets use the Fed's actual settings. Notice how narrow today's corridor is: the floor (IORB <span data-b="iorb">3.90%</span>) and ceiling (<span data-b="pc">4.00%</span>) are only <span data-b="gap">10</span> basis points apart, so the graph looks squeezed. That is real: the modern Fed keeps the walls close together and supplies so many reserves that the curves meet on the flat part.</p>
+  <p>This is the same supply-and-demand picture as the textbook graph above, but now the vertical axis shows actual interest rates, and you control every piece. Notice how narrow today's corridor is: the floor (IORB <span data-b="iorb">3.90%</span>) and ceiling (<span data-b="pc">4.00%</span>) are only <span data-b="gap">10</span> basis points apart, so the graph looks squeezed. That is real: the modern Fed keeps the walls close together and supplies so many reserves that the curves meet on the flat part.</p>
+  <div class="howto">
+   <div><b>1</b><span><strong>Pick a moment in history.</strong> Each button loads that era's real floor and ceiling.</span></div>
+   <div><b>2</b><span><strong>Read the graph.</strong> The white dot is the fed funds rate. Is it on the steep part, the flat floor, or the ceiling?</span></div>
+   <div><b>3</b><span><strong>Change one thing.</strong> Move a slider or press an experiment, and read the box below to see what happened and why.</span></div>
+   <div><b>4</b><span><strong>Test yourself.</strong> Take the challenge: hit a target rate using only open market operations.</span></div>
+  </div>
   <div class="grid2">
-   <div class="card" style="background:#0a291f;border-color:#ffffff22;color:#e4eee8">
-    <div class="fig" id="rmFig"><svg id="rmSvg" role="img" aria-label="Supply and demand for reserves with real rates"></svg></div>
-    <div class="figs" id="rmFigs"></div>
-   </div>
-   <div class="card">
-    <div class="kicker">Presets</div>
-    <div class="btns" id="rmPre"></div>
-    <div class="ctrls">
-     <div class="ctrl"><label for="rS">Reserve supply (open market operations) <output id="rSo"></output></label><input type="range" id="rS" min="4" max="96" step=".5" value="68"></div>
-     <div class="ctrl"><label for="rD">Bank demand for reserves (shift) <output id="rDo"></output></label><input type="range" id="rD" min="-10" max="45" step=".5" value="12"></div>
-     <div class="ctrl"><label for="rI">IORB: interest on reserve balances (floor) <output id="rIo"></output></label><input type="range" id="rI" min="0" max="6" step=".05" value="3.9"></div>
-     <div class="ctrl"><label for="rDR">Discount rate (ceiling) <output id="rDRo"></output></label><input type="range" id="rDR" min="0" max="7" step=".05" value="4"></div>
+   <div>
+    <div class="card" style="background:#0a291f;border-color:#ffffff22;color:#e4eee8">
+     <div class="fig" id="rmFig"><svg id="rmSvg" role="img" aria-label="Supply and demand for reserves with real rates"></svg></div>
+     <div class="figs" id="rmFigs"></div>
     </div>
-    <div class="kicker">Policy experiments</div>
+    <div class="legend">
+     <div><i style="background:#5fc49a"></i><span><b>Green curve: bank demand.</b> How many reserves banks want at each interest rate. Steep when reserves are scarce, flat at the floor when they are plentiful.</span></div>
+     <div><i style="background:#ff7a5c"></i><span><b>Red line: Fed supply.</b> The vertical part is how many reserves the Fed has supplied. The flat part on top is the discount window, where banks can borrow more.</span></div>
+     <div><i class="dash" style="border-color:#79b0ee"></i><span><b>Blue dashed line: the floor (IORB).</b> What the Fed pays on reserves. No bank lends below it.</span></div>
+     <div><i class="dot"></i><span><b>White dot: the fed funds rate.</b> Where supply meets demand: the market price of overnight reserves.</span></div>
+    </div>
+    <p class="note" style="margin-top:8px">The horizontal axis has no units on purpose: it shows "fewer" to "more" reserves, not a dollar amount.</p>
+   </div>
+   <div class="card rmCtrl">
+    <div class="step"><span class="sn">1</span><h3>Pick a moment in history</h3></div>
+    <p class="note">Loads the floor and ceiling the Fed actually set at that time, with a typical amount of reserves.</p>
+    <div class="btns" id="rmPre"></div>
+    <div class="step"><span class="sn">2</span><h3>Adjust the market yourself</h3></div>
+    <div class="ctrls">
+     <div class="ctrl"><label for="rS">Reserve supply <output id="rSo"></output></label><input type="range" id="rS" min="4" max="96" step=".5" value="68"><p class="hint">How many reserves the Fed provides. Slide right to buy securities (adds reserves), left to sell them.</p></div>
+     <div class="ctrl"><label for="rD">Banks' demand for reserves <output id="rDo"></output></label><input type="range" id="rD" min="-10" max="45" step=".5" value="12"><p class="hint">How many reserves banks want to hold. Slide right for a panic, a payments rush or higher reserve requirements.</p></div>
+     <div class="ctrl"><label for="rI">Floor: interest on reserves (IORB) <output id="rIo"></output></label><input type="range" id="rI" min="0" max="6" step=".05" value="3.9"><p class="hint">The rate the Fed pays banks on reserves. No bank lends to another for less.</p></div>
+     <div class="ctrl"><label for="rDR">Ceiling: discount rate <output id="rDRo"></output></label><input type="range" id="rDR" min="0" max="7" step=".05" value="4"><p class="hint">The rate the Fed charges banks to borrow. No bank pays another more than this.</p></div>
+    </div>
+    <div class="step"><span class="sn">3</span><h3>Or run a policy experiment</h3></div>
+    <p class="note">Each button makes one change from where the graph is now.</p>
     <div class="btns" id="rmExp"></div>
-    <div class="status" id="rmS"></div>
-    <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:12px"><h3>Challenge</h3><p class="note">Load the pre-2008 preset, then press Start. Hit the FOMC's target using only open market operations (the supply slider).</p><div class="btns"><button id="chal" class="pri">Start a challenge</button></div><div class="status" id="chalS">No challenge running.</div></div>
+    <div class="kicker" style="margin-top:6px">What the graph is telling you</div>
+    <div class="status" id="rmS" aria-live="polite"></div>
+    <div class="step" style="margin-top:18px"><span class="sn">4</span><h3>Challenge: hit the target</h3></div>
+    <p class="note">This works best in the pre-2008 world. Press Start, then use only the reserve supply slider (or the buy and sell buttons) to move the fed funds rate within 0.05 points of the target. The yellow dotted line on the graph marks the target.</p>
+    <div class="btns"><button id="chal" class="pri">Start a challenge</button></div><div class="status" id="chalS" aria-live="polite">No challenge running.</div>
    </div>
   </div>
  </div></div>
@@ -999,7 +1025,7 @@ builders.cIX=P=>{const o=baseOpts(P);o.scales.y.ticks.callback=v=>v;o._hl=[{v:10
 rangeBtns('#ixRange','cIX',[['2007–2026',undefined,undefined],['2007–2014 only','Jan 2007','Oct 2014'],['2019–2023','Jan 2019','Oct 2023']]);
 
 // ---------- PAGE 3: reserves market ----------
-const rm={S:68,D:12,I:P0.iorb,DR:P0.pc};let target=null;
+const rm={S:68,D:12,I:P0.iorb,DR:P0.pc};let rmMsg='';let target=null;
 const rD=(Q)=>rm.I+6*Math.exp(-(Q-rm.D)/12);
 function rmEq(){const r=rD(rm.S);if(r>=rm.DR){const qd=rm.D-12*Math.log(Math.max(rm.DR-rm.I,1e-6)/6);return{r:rm.DR,bor:Math.max(0,qd-rm.S),reg:'ceil'}}
  const slope=(r-rm.I);return{r,bor:0,reg:slope<.08?'floor':'scarce'}}
@@ -1027,9 +1053,9 @@ function drawRM(){const s=$('#rmSvg');if(!s||!s.clientWidth)return;const W=s.cli
  const left=rm.S>45;const lw=134;const tx=left?ex-lw-12:ex+12;const ty=Math.max(mt,Math.min(ey-58,mt+ph-30));
  g+=`<rect x="${tx}" y="${ty}" width="${lw}" height="26" rx="6" fill="#fff"/><text x="${tx+lw/2}" y="${ty+18}" text-anchor="middle" fill="#0a291f" font-size="14" font-weight="800" font-family="Public Sans,sans-serif">Fed funds ${e.r.toFixed(2)}%</text>`;
  s.innerHTML=g;
- $('#rmFigs').innerHTML=[[e.r.toFixed(2)+'%','Equilibrium fed funds rate'],[{floor:'On the floor',scarce:'Scarce',ceil:'At the ceiling'}[e.reg],'Regime'],[e.bor>0?fmt(e.bor,1):'0','Discount-window borrowing (units)']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+ $('#rmFigs').innerHTML=[[e.r.toFixed(2)+'%','Fed funds rate (white dot)'],[{floor:'Ample: on the floor',scarce:'Scarce: steep part',ceil:'At the ceiling'}[e.reg],'Which part of demand the dot sits on'],[e.bor>0?'Yes':'No','Banks borrowing at the discount window?']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
  const st=$('#rmS');st.className='status'+(e.reg==='ceil'?' bad':'');
- st.textContent=e.reg==='floor'?'Supply crosses demand on its flat part. Adding or removing reserves barely moves the rate; IORB sets it. To move the rate, move IORB and the discount rate.':e.reg==='scarce'?'Supply crosses demand on its steep part. Small open market operations move the rate: this is the pre-2008 world.':'Demand at the current supply exceeds what banks will pay: they borrow at the discount window (shaded), and the ceiling caps the rate.';
+ st.textContent=(rmMsg?rmMsg+' ':'')+(e.reg==='floor'?'Supply crosses demand on its flat part. Adding or removing reserves barely moves the rate; IORB sets it. To move the rate, move IORB and the discount rate.':e.reg==='scarce'?'Supply crosses demand on its steep part. Small open market operations move the rate: this is the pre-2008 world.':'Demand at the current supply exceeds what banks will pay: they borrow at the discount window (shaded), and the ceiling caps the rate.');
  if(target!=null){const ok=Math.abs(e.r-target)<=.05;$('#chalS').textContent=ok?`Hit! Fed funds ${e.r.toFixed(2)}% is within 5 bp of the ${target.toFixed(2)}% target.`:`Fed funds is ${e.r.toFixed(2)}%. ${e.r>target?'Too high: add reserves (buy securities).':'Too low: drain reserves (sell securities).'}`;$('#chalS').className='status'+(ok?' ok':'')}}
 const TB0={S:30,D:12,I:1,DR:5};let tb={...TB0},tbG=null;
 const tbR=(st,Q)=>st.I+6*Math.exp(-(Q-st.D)/12);
@@ -1077,15 +1103,15 @@ $('#tbExp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const st
  st.textContent=m;drawTB()};
 const ro1=new ResizeObserver(drawRM);ro1.observe($('#rmFig'));
 function syncRM(){[['rS','S'],['rD','D'],['rI','I'],['rDR','DR']].forEach(([id,k])=>{$('#'+id).value=rm[k]});outRM();drawRM()}
-function outRM(){$('#rSo').textContent=(+rm.S).toFixed(1);$('#rDo').textContent=(rm.D>=0?'+':'')+(+rm.D).toFixed(1);$('#rIo').textContent=rm.I.toFixed(2)+'%';$('#rDRo').textContent=rm.DR.toFixed(2)+'%'}
-[['rS','S'],['rD','D'],['rI','I'],['rDR','DR']].forEach(([id,k])=>$('#'+id).addEventListener('input',()=>{rm[k]=+$('#'+id).value;if(k==='I'&&rm.DR<rm.I){rm.DR=rm.I;$('#rDR').value=rm.DR}if(k==='DR'&&rm.DR<rm.I){rm.I=rm.DR;$('#rI').value=rm.I}outRM();drawRM()}));
-const RMP=[['Pre-2008 (scarce)',{S:14,D:12,I:0,DR:6.25}],['2009–2015 (zero lower bound)',{S:85,D:12,I:.25,DR:.75}],['2019 (getting tight)',{S:38,D:12,I:2.35,DR:3}],['Today (ample)',{S:68,D:12,I:P0.iorb,DR:P0.pc}]];
+function outRM(){const gap=rm.S-rm.D;$('#rSo').textContent=gap<14?'Scarce':gap<36?'Getting tight':gap<60?'Ample':'Abundant';$('#rDo').textContent=rm.D<6?'Low':rm.D<20?'Normal':rm.D<32?'High':'Panic';$('#rIo').textContent=rm.I.toFixed(2)+'%';$('#rDRo').textContent=rm.DR.toFixed(2)+'%'}
+[['rS','S'],['rD','D'],['rI','I'],['rDR','DR']].forEach(([id,k])=>$('#'+id).addEventListener('input',()=>{rm[k]=+$('#'+id).value;if(k==='I'&&rm.DR<rm.I){rm.DR=rm.I;$('#rDR').value=rm.DR}if(k==='DR'&&rm.DR<rm.I){rm.I=rm.DR;$('#rI').value=rm.I}rmMsg='';outRM();drawRM()}));
+const RMP=[['Before 2008',{S:14,D:12,I:0,DR:6.25},'Before 2008: reserves were scarce, the Fed paid no interest on them (floor at 0%), and the discount rate sat 1 point above the target.'],['2009–2015',{S:85,D:12,I:.25,DR:.75},'2009–2015: after QE flooded the system with reserves, rates sat near zero with IORB at 0.25%.'],['2019',{S:38,D:12,I:2.35,DR:3},'2019: QT had drained reserves to about $1.4 trillion, and the dot crept off the flat floor; in September repo rates spiked.'],['Today',{S:68,D:12,I:P0.iorb,DR:P0.pc},'Today: ample reserves and a narrow corridor between IORB and the discount rate.']];
 $('#rmPre').innerHTML=RMP.map((p,i)=>`<button data-p="${i}">${p[0]}</button>`).join('');
-$('#rmPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;Object.assign(rm,RMP[+b.dataset.p][1]);syncRM()};
-const RME=[['Buy securities (+8)',()=>rm.S=Math.min(96,rm.S+8)],['Sell securities (−8)',()=>rm.S=Math.max(4,rm.S-8)],['Raise IORB & discount +0.25',()=>{rm.I=Math.min(6,rm.I+.25);rm.DR=Math.min(7,rm.DR+.25)}],['Liquidity shock (demand +15)',()=>rm.D=Math.min(45,rm.D+15)],['Narrow the corridor',()=>{rm.DR=Math.max(rm.I,rm.DR-.5)}]];
-$('#rmExp').innerHTML=RME.map((p,i)=>`<button data-x="${i}">${p[0]}</button>`).join('');
-$('#rmExp').onclick=e=>{const b=e.target.closest('button');if(!b)return;RME[+b.dataset.x][1]();syncRM()};
-$('#chal').onclick=()=>{const lo=rm.I+.4,hi=rm.DR-.3;if(hi<=lo){$('#chalS').textContent='Widen the gap between floor and ceiling first (try the pre-2008 preset).';return}target=Math.round((lo+Math.random()*(hi-lo))*4)/4;$('#chal').textContent='New target';drawRM()};
+$('#rmPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=RMP[+b.dataset.p];Object.assign(rm,p[1]);rmMsg=p[2];syncRM()};
+const RME=[['Buy securities',()=>rm.S=Math.min(96,rm.S+8),'You had the Fed buy securities: it paid with new reserves, so supply shifted right.'],['Sell securities',()=>rm.S=Math.max(4,rm.S-8),'You had the Fed sell securities: buyers paid with reserves, so supply shifted left.'],['Raise both walls 0.25',()=>{rm.I=Math.min(6,rm.I+.25);rm.DR=Math.min(7,rm.DR+.25)},'You raised IORB and the discount rate by 0.25 points: the floor and ceiling both moved up.'],['Liquidity shock',()=>rm.D=Math.min(45,rm.D+15),'You hit banks with a liquidity shock (a panic or payments rush): they want more reserves, so demand shifted right.'],['Narrow the corridor',()=>{rm.DR=Math.max(rm.I,rm.DR-.5)},'You lowered the discount rate by 0.5 points: the ceiling moved closer to the floor.']];
+$('#rmExp').innerHTML=RME.map((p,i)=>`<button data-x="${i}" title="${p[2]}">${p[0]}</button>`).join('');
+$('#rmExp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=RME[+b.dataset.x],r0=rmEq().r;x[1]();const r1=rmEq().r,d=r1-r0;rmMsg=x[2]+' Result: the fed funds rate '+(Math.abs(d)<.01?'did not move':(d>0?'rose':'fell')+' by '+Math.abs(d).toFixed(2)+' points')+'.';syncRM()};
+$('#chal').onclick=()=>{const lo=rm.I+.4,hi=rm.DR-.3;if(hi<=lo){$('#chalS').textContent='Widen the gap between floor and ceiling first (try the Before 2008 button).';return}target=Math.round((lo+Math.random()*(hi-lo))*4)/4;$('#chal').textContent='New target';drawRM()};
 syncRM();
 // scatter
 const SC=[];QL.forEach((l,i)=>{if(i<8)return;const[mo,yr]=l.split(' ');const mi=MN.indexOf(mo);const d=`${yr}-${String(mi+1).padStart(2,'0')}`;const changed=POL.some(p=>p[0].startsWith(d));if(changed)return;const p=polAt(d+'-15');const fi=FFL.indexOf(l);if(!p||fi<0)return;SC.push({x:RES[i]/1000,y:Math.round((FF[fi]-p[3])*100),d:l,yr:+yr})});

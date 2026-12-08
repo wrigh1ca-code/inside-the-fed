@@ -2,9 +2,10 @@ name: Update Fed data
 
 on:
   schedule:
-    # 16:40 UTC on weekdays = 9:40 AM Mountain Standard Time (10:40 in summer),
-    # after FRED posts the previous business day's SOFR and EFFR.
-    - cron: "40 16 * * 1-5"
+    # GitHub often starts scheduled runs hours late, so check three times each weekday.
+    # Each run commits only when FRED has something new.
+    # 14:17, 18:17 and 22:17 UTC = 7:17 AM, 11:17 AM and 3:17 PM Mountain Standard Time.
+    - cron: "17 14,18,22 * * 1-5"
   workflow_dispatch: {}
 
 permissions:

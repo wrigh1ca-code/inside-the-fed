@@ -14,7 +14,7 @@ A static teaching site about the Federal Reserve, served by GitHub Pages from th
 
 ## Daily data refresh
 
-The workflow runs weekdays at 16:40 UTC. It needs one repository secret: `FRED_API_KEY` (Settings → Secrets and variables → Actions). If the secret is missing, the run fails with a clear message and the site keeps showing the last good data.
+The workflow runs three times each weekday (14:17, 18:17 and 22:17 UTC), because GitHub often starts scheduled runs late; it commits only when the data changed. It needs one repository secret: `FRED_API_KEY` (Settings → Secrets and variables → Actions). If the secret is missing, the run fails with a clear message and the site keeps showing the last good data.
 
 What updates automatically:
 - Daily: SOFR, EFFR, ON RRP usage, and the policy settings (target range, IORB, ON RRP rate). The discount rate and standing repo rate are set to the top of the target range, as has been true since March 2020.
