@@ -130,6 +130,15 @@ a.pillar:hover{border-color:var(--g);transform:translateY(-2px)}
 .story{display:flex;gap:14px;align-items:flex-start;margin:6px 0 14px}.story .sn{width:34px;height:34px;font-size:16px;margin-top:2px}.story h3{font-size:22px}.story p{margin-bottom:.6em}
 .periods{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.periods p{margin:0;font-size:15px}
 details.explore{margin-top:30px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--bg)}details.explore>summary{font-size:18px;font-weight:700}
+.chainflow{display:grid;grid-template-columns:1fr 92px 1fr 92px 1fr 60px 1fr;align-items:center;gap:6px}
+.fnode{text-align:center}.fnode .fnl{font-weight:700;font-size:15px;min-height:38px;display:flex;align-items:flex-end;justify-content:center}
+.fnode .pipe{height:150px;display:flex;align-items:center;justify-content:center;margin:8px 0}
+.fnode .pipe i{display:block;width:100%;border-radius:8px;transition:height .5s}
+.fnode .fx{font-size:30px;font-weight:800;line-height:1}.fnode .fv{font-size:13px;color:var(--mut);margin-top:4px}
+.valve{text-align:center;font-size:12.5px;color:var(--mut)}.valve .vc{width:72px;height:72px;margin:0 auto 6px;border-radius:50%;border:3px solid var(--coral);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);color:var(--coral);font-weight:800;font-size:17px;line-height:1.05}.valve .vc small{font-size:10px;font-weight:600;color:var(--mut)}
+.valve.split .vc{border-color:var(--line);color:var(--mut);width:46px;height:46px;font-size:20px}
+.flowsum{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--sage);font-size:15.5px}
+@media (max-width:760px){.chainflow{grid-template-columns:1fr}.fnode .pipe{height:auto;margin:6px 0}.fnode .pipe i{height:14px!important}.valve{display:flex;align-items:center;gap:10px;justify-content:center}.valve .vc{margin:0}}
 footer{background:var(--band);color:var(--bandmut);font-size:14px}
 footer a{color:#9fe3c3}
 @media(max-width:600px){table{font-size:13px}.chart{height:300px}.fig{min-height:340px}.race .r{grid-template-columns:7em minmax(0,1fr)}}
@@ -375,7 +384,21 @@ footer a{color:#9fe3c3}
   </div>
  </div></div>
 
- <div class="band sec"><div class="wrap">
+<div class="band sec" id="chain"><div class="wrap">
+  <div class="kicker">The big question</div>
+  <h2>Why didn't trillions of new reserves translate to inflation?</h2>
+  <p style="max-width:820px">New reserves only cause inflation if they make it through two links. First, banks have to build loans and deposits on top of them; the <b>money multiplier</b> (M2 ÷ base) measures how much M2 each dollar of reserves and currency supports. Second, people and businesses have to spend that money; <b>velocity</b> (nominal GDP ÷ M2) measures how many times a year each dollar of M2 is spent. Multiply them together and you get how much spending each dollar of base money supports. If both links had held, the Fed's balance sheet expansion would have meant runaway spending and inflation. Neither held.</p>
+  <div class="flowcard card">
+   <div class="seg" id="flEra" role="group" aria-label="Pick a period" style="margin-bottom:16px"></div>
+   <div class="chainflow" id="chainFlow"></div>
+   <div class="flowsum" id="flSum"></div>
+   <div class="src">FRED <a href="https://fred.stlouisfed.org/series/BOGMBASE">BOGMBASE</a>, <a href="https://fred.stlouisfed.org/series/M2SL">M2SL</a>, <a href="https://fred.stlouisfed.org/series/M2V">M2V</a> and <a href="https://fred.stlouisfed.org/series/CPIAUCSL">CPIAUCSL</a>. Spending is nominal GDP, computed as M2 × velocity. Real output is spending ÷ prices.</div>
+  </div>
+  <p class="note" style="margin-top:14px">Bar heights show each stage's percentage growth, scaled to the largest growth in that period. Identity: spending ÷ base = multiplier × velocity. So if the base grows fivefold, spending grows fivefold only if neither link weakens. After 2008, both weakened. The rest of this page takes each link in turn: <a href="#mmLink" onclick="document.getElementById('mmLink').scrollIntoView({behavior:'smooth'});return false">the money multiplier</a>, then <a href="#velLink" onclick="document.getElementById('velLink').scrollIntoView({behavior:'smooth'});return false">velocity</a>.</p>
+ </div></div>
+
+ <div class="band sec" id="mmLink"><div class="wrap">
+  <div class="kicker">Link 1: the money multiplier</div>
   <h2>The money multiplier: why new reserves did not become new money</h2>
   <div class="grid2">
    <div>
@@ -402,15 +425,15 @@ footer a{color:#9fe3c3}
  </div></div>
 
  <div class="band sec" id="whyHold"><div class="wrap">
-  <div class="kicker">Why the multiplier collapsed</div>
-  <h2>Why didn't trillions of new reserves translate to inflation?</h2>
+  <div class="kicker">Link 1, continued</div>
+  <h2>Why didn't banks turn new reserves into new loans?</h2>
   <div class="answer">
    <h3>The short answer</h3>
    <p>The textbook chain says that new reserves let banks make new loans, those loans become new deposits, and the money supply multiplies. After 2008 the first link broke. Banks had far more reserves than they needed, so reserves were no longer what limited lending. What limited lending was that <b>borrowers wanted less debt</b> and <b>banks were wary of lending</b> after the crisis. <b>Interest on reserves</b> meant banks lost nothing by waiting, and from 2015 <b>new liquidity rules</b> made banks want large safe buffers. Loans grew slowly while QE kept adding reserves, so the ratio of excess reserves to deposits exploded and the money multiplier collapsed.</p>
   </div>
 
   <div class="story"><span class="sn">1</span><div><h3>What happened: excess reserves went from almost zero to a quarter of deposits</h3>
-   <p>In the multiplier formula m = (1 + c) / (rr + <b>e</b> + c), <i>e</i> is the share of deposits banks hold as excess reserves. Before the crisis it was about 0.03%: banks kept almost no reserves beyond what the law required. By late 2014 it was about 25%. That one change is why the multiplier fell from about 8.6 to under 3.</p></div></div>
+   <p>In the multiplier formula m = (1 + c) / (rr + <b>e</b> + c), <i>e</i> is the share of deposits banks hold as excess reserves. Before the crisis it was about 0.03%: banks kept almost no reserves beyond what the law required. By late 2014 it was about 25%. That one change is why the multiplier fell from about 9 to under 3.</p></div></div>
   <div class="card" style="margin:0 0 30px"><div class="chart"><canvas id="cERD"></canvas></div><details data-tbl="cERD"><summary>Show the numbers</summary><div class="scroll"></div></details>
    <div class="src">Excess reserves ÷ deposits at commercial banks. FRED <a href="https://fred.stlouisfed.org/series/EXCSRESNS">EXCSRESNS</a> through January 2020, then <a href="https://fred.stlouisfed.org/series/TOTRESNS">TOTRESNS</a> (requirements were cut to zero in March 2020); deposits <a href="https://fred.stlouisfed.org/series/DPSACBW027SBOG">DPSACBW027SBOG</a>. Reserves cover all depository institutions, deposits commercial banks only, so the ratio is slightly overstated.</div></div>
 
@@ -459,9 +482,6 @@ footer a{color:#9fe3c3}
    <div class="card"><div class="pyr">2020–2021</div><h3>The contrast</h3><p>Pandemic QE doubles reserves again, but this time government relief payments put new deposits straight into household accounts, with no bank lending needed. M2 jumps about 26% in a year, and inflation follows.</p></div>
   </div>
 
-  <div class="story" style="margin-top:26px"><span class="sn">6</span><div><h3>What it meant for inflation</h3>
-   <p>From mid-2008 to late 2014 the monetary base grew almost fivefold but M2 grew only about 1.5 times, roughly 7% a year, because the multiplier collapsed. And even that money was spent more slowly, as velocity fell (see below). The reserves sat on bank balance sheets instead of turning into spending, so prices barely moved, until 2021, when new money reached households directly.</p></div></div>
-
   <details class="explore"><summary>Explore further: did the rate gaps move how many reserves banks held?</summary>
    <p class="note" style="margin-top:10px">These two charts test the "relative rates" idea directly. Read them with care: the Fed sets the total quantity of reserves, so these plots mostly show how much the Fed supplied, and the rate gap shows how willing banks were to hold it.</p>
    <h3 style="font-size:20px;margin-top:18px">Treasury bills minus IORB</h3>
@@ -499,10 +519,12 @@ footer a{color:#9fe3c3}
   </details>
   <div class="src" style="margin-top:18px"><b>Research cited in this section:</b> Keister and McAndrews, <a href="https://www.newyorkfed.org/research/current_issues/ci15-8.html">Why Are Banks Holding So Many Excess Reserves?</a> (New York Fed, 2009); Federal Reserve <a href="https://www.federalreserve.gov/data/sloos.htm">Senior Loan Officer Opinion Surveys</a>, 2009–2011; Mian and Sufi, <a href="https://www.nber.org/papers/w24322">household debt and demand</a>; Gropp, Krainer and Laderman, <a href="https://www.frbsf.org/wp-content/uploads/wp2014-08.pdf">Did Consumers Want Less Debt?</a>; Rezende, Temesvary and Zarutskie, <a href="https://www.federalreserve.gov/econres/notes/feds-notes/interest-on-excess-reserves-and-us-commercial-bank-lending-20191018.htm">Interest on Excess Reserves and U.S. Commercial Bank Lending</a> (Fed, 2019); Nicolae, <a href="https://dash.harvard.edu/entities/publication/f5669fb0-7e6f-4148-b1fb-a2ef96a443af">liquidity regulation and reserve demand</a> (2020); Roberts, Sarkar and Shachar, <a href="https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr852">Liquidity Regulations, Bank Lending, and Fire-Sale Risk</a> (New York Fed); Acharya, Berger and Roman, <a href="https://econpapers.repec.org/RePEc:eee:jfinin:v:34:y:2018:i:c:p:58-90">stress tests and lending</a> (2018); Cortés et al., <a href="https://www.nber.org/papers/w24365">Stress Tests and Small Business Lending</a> (2018).</div>
  </div></div>
-<div class="band sec"><div class="wrap">
+<div class="band sec" id="velLink"><div class="wrap">
+  <div class="kicker">Link 2: velocity</div>
   <h2>Velocity: how fast money changes hands</h2>
   <div class="grid2">
    <div>
+    <p><b>Velocity</b> is the average number of times a dollar of M2 is spent on final goods and services in a year: nominal GDP ÷ M2. It is not about reserves being redeposited; that process is the multiplier. Velocity starts where the multiplier leaves off: once deposits exist, how often do they get spent?</p>
     <p>The equation of exchange says <b>M × V = P × Y</b>: money times velocity equals nominal GDP. In growth rates, <b>inflation ≈ money growth + velocity growth − real growth</b>.</p>
     <p>If velocity is stable, faster money growth means inflation. But velocity fell steadily from 2008 to 2020, then collapsed in 2020 as households hoarded cash. Falling velocity absorbed much of the new money.</p>
     <div class="card">
@@ -523,10 +545,27 @@ footer a{color:#9fe3c3}
     <div class="src">FRED <a href="https://fred.stlouisfed.org/series/M2V">M2V</a> (nominal GDP ÷ M2), quarterly.</div>
    </div>
   </div>
+  <h3 style="font-size:24px;margin-top:34px">Why velocity fell</h3>
+  <div class="grid2">
+   <div>
+    <p>Velocity is really about how much money people choose to hold relative to what they spend. Four things pushed those holdings up after 2008.</p>
+    <p><b>1. Holding money got cheap.</b> When short-term rates are high, cash sitting in a checking account costs you the interest you could have earned, so people keep balances lean and money moves fast. With rates near zero from 2009 to 2015 and again in 2020–21, idle balances cost almost nothing. The chart shows velocity tends to fall when rates fall and to rise when they rise, as in 2022–24.</p>
+    <p><b>2. Caution.</b> After a frightening crisis, households and firms keep bigger cash cushions, and households were paying down debt rather than spending.</p>
+    <p><b>3. QE deposits landed with investors.</b> When the Fed bought bonds, the sellers (pension funds, insurers, asset managers) got deposits. Those balances count in M2, but investors buy assets with them, not the goods and services that make up GDP.</p>
+    <p><b>4. 2020: nowhere to spend.</b> Lockdowns shut restaurants and travel while relief checks arrived, so deposits piled up and velocity hit a record low. As the economy reopened, the money began to be spent, and higher rates in 2022 made holding it costly again.</p>
+   </div>
+   <div class="card">
+    <h3>Velocity and short-term interest rates</h3>
+    <div class="chart"><canvas id="cVR"></canvas></div>
+    <details data-tbl="cVR"><summary>Show the numbers</summary><div class="scroll"></div></details>
+    <div class="src">FRED <a href="https://fred.stlouisfed.org/series/M2V">M2V</a> (left axis) and <a href="https://fred.stlouisfed.org/series/TB3MS">TB3MS</a>, the 3-month Treasury bill rate (right axis), quarterly.</div>
+   </div>
+  </div>
  </div></div>
 
  <div class="band sec"><div class="wrap">
   <h2>Putting it together: trillions in reserves, no inflation wave (until 2021)</h2>
+  <p style="max-width:820px">From mid-2008 to late 2014 the monetary base grew almost fivefold, but M2 grew only about 1.5 times because the multiplier collapsed, and that money was spent more slowly because velocity fell. Spending grew only about 20%, so prices barely moved. In 2020–21 the story changed: relief payments put new money directly into households' accounts, bypassing the broken multiplier, and once the economy reopened that money was spent.</p>
   <div class="card">
    <div class="btns" id="ixRange"></div>
    <div class="chart" style="height:400px"><canvas id="cIX"></canvas></div>
@@ -535,7 +574,7 @@ footer a{color:#9fe3c3}
   </div>
   <div class="why" style="margin-top:22px">
    <div class="card"><h3>1. Reserves stayed at the Fed</h3><p>QE money landed as bank reserves earning interest (IOER, now IORB). Banks do not "lend out" reserves to the public, so the base grew but deposits did not grow in step.</p></div>
-   <div class="card"><h3>2. The multiplier collapsed</h3><p>M2 per dollar of base fell from about 8.6 to under 3 by 2014. The chain from base money to broad money broke.</p></div>
+   <div class="card"><h3>2. The multiplier collapsed</h3><p>M2 per dollar of base fell from about 9 in mid-2008 to under 3 by 2014. The chain from base money to broad money broke.</p></div>
    <div class="card"><h3>3. Velocity kept falling</h3><p>The money that did reach the public was spent more slowly. Low interest rates made holding money cheap.</p></div>
    <div class="card"><h3>4. Weak demand, anchored expectations</h3><p>After 2008, households and banks were repairing balance sheets, and people expected about 2% inflation, so firms did not raise prices fast.</p></div>
    <div class="card"><h3>The 2021–22 exception</h3><p>In 2020–21, large fiscal transfers landed directly in household bank accounts. M2 rose about 26% in one year, spending rebounded with supply chains snarled, and inflation followed. The difference: broad money, not just reserves.</p></div>
@@ -1247,6 +1286,36 @@ const chg=(a,l0,l1)=>{const i0=QI(l0),i1=QI(l1);return a[i0]!=null&&a[i1]!=null?
 {const r=chg(RES,'Oct 2008','Oct 2014'),l=chg(LO,'Oct 2008','Oct 2014');if(r!=null)$('#lrR').textContent='$'+r.toFixed(1)+' trillion';if(l!=null)$('#lrL').textContent='$'+l.toFixed(1)+' trillion'}
 builders.cLR=P=>{const o=baseOpts(P);o.scales.y.ticks.callback=v=>'$'+v+'T';o.scales.x.ticks.maxRotation=0;o.scales.x.ticks.autoSkip=false;o.scales.x.ticks.callback=function(v){const t=this.getLabelForValue(v),m=t.match(/^(.*) \((.*)\)$/);return m?(innerWidth<600?m[2]:[m[1],m[2]]):t};
  return{type:'bar',data:{labels:LRP.map(p=>p[0]),datasets:[{label:'Change in bank reserves',data:LRP.map(p=>chg(RES,p[1],p[2])),backgroundColor:P.blue,borderRadius:4,dec:2},{label:'Change in bank loans',data:LRP.map(p=>chg(LO,p[1],p[2])),backgroundColor:P.gold,borderRadius:4,dec:2}]},options:o}};
+// ---------- reserves-to-prices chain ----------
+(()=>{const B=D.Q.BASE,M=D.Q.M2,V=D.Q.M2V,C=D.Q.CPI;let li=0;for(let i=0;i<QL.length;i++)if(B[i]&&M[i]&&V[i]&&C[i])li=i;
+ const ERAS=[['QE era','Jul 2008','Oct 2014'],['Pandemic','Jan 2020','Jul 2022'],['Whole period',  'Jul 2008',QL[li]]];let cur=0;
+ const f=x=>'×'+(x<10?x.toFixed(2).replace(/0$/,''):x.toFixed(1));const tr=v=>'$'+(v/1000).toFixed(1)+'T';
+ const seg=document.getElementById('flEra');
+ ERAS.forEach((e,j)=>{const b=document.createElement('button');b.textContent=e[0]+' ('+e[1]+' to '+e[2]+')';b.onclick=()=>{cur=j;draw()};seg.appendChild(b)});
+ function draw(){const [nm,a0,a1]=ERAS[cur],i0=QL.indexOf(a0),i1=QL.indexOf(a1);
+  [...seg.children].forEach((b,j)=>b.classList.toggle('on',j===cur));
+  const gB=B[i1]/B[i0],gM=M[i1]/M[i0],m0=M[i0]/B[i0],m1=M[i1]/B[i1],v0=V[i0],v1=V[i1],S0=M[i0]*v0,S1=M[i1]*v1,gS=S1/S0,gP=C[i1]/C[i0],gY=gS/gP;
+  const mx=Math.max(gB,gM,gS,gP)-1,H=g=>Math.max(8,Math.round(140*Math.max(0,g-1)/mx));
+  const node=(lab,g,txt,col)=>`<div class="fnode"><div class="fnl">${lab}</div><div class="pipe"><i style="height:${H(g)}px;background:${col}"></i></div><div class="fx" style="color:${col}">${f(g)}</div><div class="fv">${txt}</div></div>`;
+  const valve=(nm,r,txt)=>`<div class="valve"><div class="vc">${f(r)}<small>${nm}</small></div><div>${txt}</div></div>`;
+  document.getElementById('chainFlow').innerHTML=
+   node('Base money<br>(reserves + currency)',gB,tr(B[i0])+' → '+tr(B[i1]),'var(--blue)')+
+   valve('multiplier',m1/m0,m0.toFixed(1)+' → '+m1.toFixed(1))+
+   node('Money supply<br>(M2)',gM,tr(M[i0])+' → '+tr(M[i1]),'var(--g)')+
+   valve('velocity',v1/v0,v0.toFixed(2)+' → '+v1.toFixed(2))+
+   node('Spending<br>(nominal GDP)',gS,tr(S0)+' → '+tr(S1),'var(--gold)')+
+   `<div class="valve split"><div class="vc">=</div><div>prices × real output</div></div>`+
+   node('Prices<br>(CPI)',gP,'Real output '+f(gY),'var(--coral)');
+  const yrs=(i1-i0)/4,ann=g=>((Math.pow(g,1/yrs)-1)*100).toFixed(1)+'%';
+  const cf=S0*gB;
+  document.getElementById('flSum').innerHTML= cur==1?
+   `<b>${nm}:</b> the base grew ${f(gB)}, and this time the multiplier barely fell (${m0.toFixed(1)} → ${m1.toFixed(1)}), because government relief payments put new deposits straight into households' accounts. M2 grew ${f(gM)} in ${yrs.toFixed(1)} years. Velocity fell (${v0.toFixed(2)} → ${v1.toFixed(2)}), but far less than M2 rose, so spending grew ${f(gS)} while the economy was still recovering. Prices rose ${ann(gP)} a year, the fastest in four decades.`:
+   `<b>${nm}:</b> the base grew ${f(gB)}. If the multiplier and velocity had held steady, spending would have grown ${f(gB)} too, to about ${tr(cf)}. Instead the multiplier fell from ${m0.toFixed(1)} to ${m1.toFixed(1)} and velocity from ${v0.toFixed(2)} to ${v1.toFixed(2)}, so spending grew only ${f(gS)} and prices rose about ${ann(gP)} a year.`;
+ }
+ draw();
+})();
+builders.cVR=P=>{const o=baseOpts(P);o.scales.y.title={display:true,text:'M2 velocity',color:P.mut};o.scales.y2={position:'right',grid:{display:false},ticks:{color:P.mut,callback:v=>v+'%'},title:{display:true,text:'3-month T-bill rate',color:P.mut}};
+ return{type:'line',data:{labels:QL,datasets:[{label:'M2 velocity',data:D.Q.M2V,borderColor:P.violet,pointRadius:0,borderWidth:3,dec:3},{label:'3-month T-bill rate (%)',data:D.Q.TB3,borderColor:P.gold,pointRadius:0,borderWidth:2,borderDash:[5,4],yAxisID:'y2',dec:2}]},options:o}};
 // ---------- rebuilt why-banks section ----------
 const DEPQ=D.Q.DEP||[],EXQ=D.Q.EXRES||[],SLD=D.Q.SLD||[],SLS=D.Q.SLS||[];
 const ERD=QL.map((_,i)=>EXQ[i]!=null&&DEPQ[i]?EXQ[i]*1000/DEPQ[i]*100:null);
