@@ -142,7 +142,7 @@ def main():
     # ---- weekly H.4.1 ----
     Q = D["Q"]
     nq = qidx(today) + 1
-    for k in ("WALCL", "TRE", "MBS", "RES", "BASE", "M2", "CPI", "UN", "M2V", "MORT"):
+    for k in ("WALCL", "TRE", "MBS", "RES", "BASE", "M2", "CPI", "UN", "M2V", "MORT", "BANKA", "LOANS", "TB3", "EXRES"):
         Q.setdefault(k, [])
         pad(Q[k], nq)
     pad(D["PCE"]["v"], nq + 4)
@@ -153,6 +153,17 @@ def main():
     for day, v in F.get("MORTGAGE30US", []):
         if v is not None and day.month in QUARTER_MONTHS and day.day <= 7:
             set_slot(Q["MORT"], qidx(day), v, f"MORT {day}", 0.3)
+    for s, key in (("TLAACBW027SBOG", "BANKA"), ("TOTLL", "LOANS")):
+        for day, v in F.get(s, []):
+            if v is not None and day.month in QUARTER_MONTHS and day.day <= 7:
+                set_slot(Q[key], qidx(day), round(v, 1), f"{key} {day}", 0.2)
+    for day, v in F.get("TB3MS", []):
+        if v is not None and day.month in QUARTER_MONTHS and abs(v - mid) < 3:
+            set_slot(Q["TB3"], qidx(day), v, f"TB3 {day}", None)
+    for day, v in F.get("TOTRESNS", []):
+        # reserve requirements are zero since March 2020, so total reserves = excess reserves
+        if v is not None and day.month in QUARTER_MONTHS and day >= dt.date(2020, 4, 1):
+            set_slot(Q["EXRES"], qidx(day), round(v / 1000, 3), f"EXRES {day}", 0.4)
     wl = last("WALCL")
     if wl and wl[0].isoformat() > D["H41"]["date"]:
         H = D["H41"]

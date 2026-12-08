@@ -397,7 +397,70 @@ footer a{color:#9fe3c3}
   </div>
  </div></div>
 
- <div class="band sec"><div class="wrap">
+ <div class="band sec" id="whyHold"><div class="wrap">
+  <div class="kicker">Why the multiplier collapsed</div>
+  <h2>Why did banks sit on all those reserves?</h2>
+  <p>The money multiplier fell because banks ended up holding trillions of dollars of reserves instead of turning them into loans and deposits. Four forces explain it. The first is the most important and the least intuitive.</p>
+  <div class="why" style="margin:14px 0 26px">
+   <div class="card"><h3>1. The Fed decided the quantity</h3><p style="margin:0">QE paid for bonds with new reserves, and banks as a group cannot get rid of them. A loan just moves reserves to the borrower's bank. The total shrinks only if the Fed sells assets or the public withdraws cash.</p></div>
+   <div class="card"><h3>2. Reserves paid more than safe alternatives</h3><p style="margin:0">From October 2008 the Fed paid interest on reserves. For most of the years since, IORB beat the yield on 3-month Treasury bills, so a bank lost nothing by holding reserves.</p></div>
+   <div class="card"><h3>3. Lending was weak</h3><p style="margin:0">After the housing bust, households paid down debt and banks tightened standards. Loans barely grew from 2008 to 2014, so reserves were not turned into new loans and deposits.</p></div>
+   <div class="card"><h3>4. New rules required liquid assets</h3><p style="margin:0">From 2015 the largest banks had to hold enough high-quality liquid assets to survive a 30-day run. Reserves are the highest-quality liquid asset, so banks wanted more of them, even as QT began.</p></div>
+  </div>
+
+  <h3 style="font-size:22px">1. Reserves follow the Fed's balance sheet</h3>
+  <div class="grid2" style="margin-bottom:28px">
+   <div><p>The two lines move together: when the Fed buys assets, reserves rise; when it shrinks its balance sheet, reserves fall. Banks did not pile up reserves by choice; the Fed created them. The gap between the lines is mostly currency, which grew steadily, and the Treasury's account at the Fed.</p></div>
+   <div class="card"><div class="chart sm"><canvas id="cRF"></canvas></div><details data-tbl="cRF"><summary>Show the numbers</summary><div class="scroll"></div></details>
+   <div class="src">FRED <a href="https://fred.stlouisfed.org/series/WALCL">WALCL</a> and <a href="https://fred.stlouisfed.org/series/WRESBAL">WRESBAL</a>, first week of each quarter, $ trillions.</div></div>
+  </div>
+
+  <h3 style="font-size:22px">2. Reserves usually paid more than Treasury bills</h3>
+  <div class="grid2" style="margin-bottom:18px">
+   <div><p>A bank's closest alternative to reserves is a 3-month Treasury bill, which is just as safe. When IORB is above the bill rate, holding reserves costs the bank nothing; it actually earns more. The shaded area marks those quarters. Since 2009, bills paid less than IORB in <b id="tbShare">most</b> of the quarters shown.</p>
+   <p>Why would bills yield less than the Fed's own rate? Money funds, foreign investors and others cannot earn IORB, so they bid bill prices up and yields down.</p></div>
+   <div class="card"><div class="chart sm"><canvas id="cTB"></canvas></div><details data-tbl="cTB"><summary>Show the numbers</summary><div class="scroll"></div></details>
+   <div class="src">FRED <a href="https://fred.stlouisfed.org/series/TB3MS">TB3MS</a> (monthly average). IORB (IOER before July 2021) from FOMC implementation notes, mid-month.</div></div>
+  </div>
+  <div class="grid2" style="margin-bottom:28px">
+   <div><p><b>Did banks hold more when bills paid less?</b> Each dot is a quarter: the bill rate minus IORB across the bottom, excess reserves up the side. Points to the left are quarters when reserves beat bills by more.</p>
+   <p>From 2009 to 2019 the fitted line slopes down, as the theory predicts: reserves were higher when bills paid less relative to IORB. Add 2020–26 and the pattern fades, because the size of the pandemic QE, not the rate gap, drove reserves. Use the era buttons to compare.</p>
+   <div class="btns" id="tbEra"></div>
+   <div class="btns" id="tbY"><button data-y="d" class="on">Excess reserves in dollars</button><button data-y="s">As a share of bank assets</button></div>
+   <div class="status" id="tbFit"></div>
+   <p class="note">Excess reserves are reserves above what the law required. Requirements were cut to zero in March 2020, so from then on all reserves count as excess.</p></div>
+   <div class="card"><div class="chart"><canvas id="cTBS"></canvas></div><details data-tbl="cTBS"><summary>Show the numbers</summary><div class="scroll"></div></details>
+   <div class="src">Excess reserves: FRED <a href="https://fred.stlouisfed.org/series/EXCSRESNS">EXCSRESNS</a> through January 2020, then total reserves <a href="https://fred.stlouisfed.org/series/TOTRESNS">TOTRESNS</a>. Bank assets: <a href="https://fred.stlouisfed.org/series/TLAACBW027SBOG">TLAACBW027SBOG</a>. Months with a rate change are dropped; fitted line is ordinary least squares over the selected eras.</div></div>
+  </div>
+
+  <h3 style="font-size:22px">The same idea with risky loans: mortgages minus IORB</h3>
+  <div class="grid2">
+   <div>
+    <p>Treasury bills are the safe alternative to reserves; loans are the risky one. A 30-year mortgage is a good stand-in for what lending pays, so the gap between the mortgage rate and IORB is the <b>opportunity cost</b> of holding reserves: what the bank gives up by parking the dollar at the Fed.</p>
+    <p><b>When the gap is large</b>, lending pays much more than the Fed does, and idle reserves are expensive to hold. <b>When the gap is small</b>, the Fed pays nearly as much as a loan, without the risk, so banks are happy to hold more reserves.</p>
+    <p>The data line up with that story. In 2009–15, with IORB at 0.25% and mortgages around 3.5–5%, the gap was 3 to 5 points and banks held $0.7–2.7 trillion. In 2023–24, with IORB above 4%, the gap shrank to about 1.2–2.5 points and reserves sat near $3 trillion. The fitted line slopes down: a smaller gap goes with larger reserve holdings.</p>
+    <p>The red 2018–19 dots sit below the line: the gap was small, yet reserves were only about $1.5 trillion, because quantitative tightening was shrinking the supply. Banks would have held more, and the <a href="#conventional">conventional policy</a> page shows what happened instead: the fed funds rate rose above IORB, and repo rates spiked in September 2019.</p>
+    <p class="note"><b>A caution for class:</b> banks as a group cannot make reserves disappear; the total is set by the Fed's balance sheet. What the gap measures is how willing banks are to hold the reserves the Fed supplies. Paying a higher IORB is one way the Fed keeps banks content with a large balance sheet, and it is why IORB became a key tool after 2008. Mortgages also carry risk and capital costs, so the gap overstates the pure reward to lending.</p>
+    <div class="btns" id="moY"><button data-y="res" class="on">Reserves in dollars</button><button data-y="sh">Reserves as a share of bank assets</button></div>
+    <div class="status" id="moFit"></div>
+   </div>
+   <div class="card"><div class="chart"><canvas id="cMort"></canvas></div>
+   <details data-tbl="cMort"><summary>Show the numbers</summary><div class="scroll"></div></details>
+   <div class="src">Mortgage rate: Freddie Mac survey via FRED <a href="https://fred.stlouisfed.org/series/MORTGAGE30US">MORTGAGE30US</a>, first weekly reading of each quarter. Reserves: <a href="https://fred.stlouisfed.org/series/WRESBAL">WRESBAL</a>, same week. Gap = mortgage rate minus IORB (IOER before July 2021), mid-month. Months with a rate change are dropped. The fitted line is an ordinary least squares fit, a teaching statistic only.</div></div>
+  </div>
+  <div style="height:28px"></div>
+
+  <h3 style="font-size:22px">3. Lending barely grew while reserves exploded</h3>
+  <div class="grid2" style="margin-bottom:28px">
+   <div><p>If banks had lent out the new reserves, loans would have surged and created new deposits, raising money and eventually prices. Instead, from the fall of 2008 to the end of QE3 in late 2014, bank loans grew by about <b id="lrL">$0.5 trillion</b> while reserves grew by about <b id="lrR">$2.5 trillion</b>. Weak demand from borrowers and tighter standards at banks both played a part.</p></div>
+   <div class="card"><div class="chart sm"><canvas id="cLR"></canvas></div><details data-tbl="cLR"><summary>Show the numbers</summary><div class="scroll"></div></details>
+   <div class="src">Change over each period, $ trillions. FRED <a href="https://fred.stlouisfed.org/series/TOTLL">TOTLL</a> (loans and leases, all commercial banks) and <a href="https://fred.stlouisfed.org/series/WRESBAL">WRESBAL</a>, first week of the quarter.</div></div>
+  </div>
+
+  <h3 style="font-size:22px">4. The rules made reserves valuable</h3>
+  <p>The liquidity coverage ratio, phased in from 2015, requires large banks to hold enough high-quality liquid assets to cover 30 days of stressed outflows. Reserves count fully. Stress tests and resolution plans pushed the same way. That is why demand for reserves stayed high even as the Fed shrank its balance sheet, and why money markets seized up in September 2019 once reserves fell to about $1.4 trillion (see the <a href="#conventional">conventional policy</a> page).</p>
+ </div></div>
+<div class="band sec"><div class="wrap">
   <h2>Velocity: how fast money changes hands</h2>
   <div class="grid2">
    <div>
@@ -524,22 +587,6 @@ footer a{color:#9fe3c3}
    <div class="card"><div class="chart"><canvas id="cSc"></canvas></div>
    <details data-tbl="cSc"><summary>Show the numbers</summary><div class="scroll"></div></details>
    <div class="src">Reserves: FRED <a href="https://fred.stlouisfed.org/series/WRESBAL">WRESBAL</a> (first week of quarter). Rate: monthly <a href="https://fred.stlouisfed.org/series/FEDFUNDS">FEDFUNDS</a> minus IORB (IOER before July 2021) mid-month. Months with a rate change are dropped.</div></div>
-  </div>
- </div></div>
-<div class="band sec"><div class="wrap">
-  <h2>Why do banks hold reserves? The opportunity cost of parking cash at the Fed</h2>
-  <div class="grid2">
-   <div>
-    <p>Every dollar a bank keeps as reserves earns IORB, risk-free, from the Fed. The alternative is to lend it out. A 30-year mortgage is a good stand-in for what lending pays, so the gap between the mortgage rate and IORB is the <b>opportunity cost</b> of holding reserves: what the bank gives up by parking the dollar at the Fed.</p>
-    <p><b>When the gap is large</b>, lending pays much more than the Fed does, and idle reserves are expensive to hold. <b>When the gap is small</b>, the Fed pays nearly as much as a loan, without the risk, so banks are happy to hold more reserves.</p>
-    <p>The data line up with that story. In 2009–15, with IORB at 0.25% and mortgages around 3.5–5%, the gap was 3 to 5 points and banks held $0.7–2.7 trillion. In 2023–24, with IORB above 4%, the gap shrank to about 1.2–2.5 points and reserves sat near $3 trillion. The fitted line slopes down: a smaller gap goes with larger reserve holdings.</p>
-    <p>The red 2018–19 dots sit below the line: the gap was small, yet reserves were only about $1.5 trillion, because quantitative tightening was shrinking the supply. Banks would have held more, and the chart above shows what happened instead: the fed funds rate rose above IORB, and repo rates spiked in September 2019.</p>
-    <p class="note"><b>A caution for class:</b> banks as a group cannot make reserves disappear; the total is set by the Fed's balance sheet. What the gap measures is how willing banks are to hold the reserves the Fed supplies. Paying a higher IORB is one way the Fed keeps banks content with a large balance sheet, and it is why IORB became a key tool after 2008. Mortgages also carry risk and capital costs, so the gap overstates the pure reward to lending.</p>
-    <div class="status" id="moFit"></div>
-   </div>
-   <div class="card"><div class="chart"><canvas id="cMort"></canvas></div>
-   <details data-tbl="cMort"><summary>Show the numbers</summary><div class="scroll"></div></details>
-   <div class="src">Mortgage rate: Freddie Mac survey via FRED <a href="https://fred.stlouisfed.org/series/MORTGAGE30US">MORTGAGE30US</a>, first weekly reading of each quarter. Reserves: <a href="https://fred.stlouisfed.org/series/WRESBAL">WRESBAL</a>, same week. Gap = mortgage rate minus IORB (IOER before July 2021), mid-month. Months with a rate change are dropped. The fitted line is an ordinary least squares fit, a teaching statistic only.</div></div>
   </div>
  </div></div>
 </section>
@@ -1133,17 +1180,47 @@ syncRM();
 const SC=[];QL.forEach((l,i)=>{if(i<8)return;const[mo,yr]=l.split(' ');const mi=MN.indexOf(mo);const d=`${yr}-${String(mi+1).padStart(2,'0')}`;const changed=POL.some(p=>p[0].startsWith(d));if(changed)return;const p=polAt(d+'-15');const fi=FFL.indexOf(l);if(!p||fi<0)return;SC.push({x:RES[i]/1000,y:Math.round((FF[fi]-p[3])*100),d:l,yr:+yr})});
 builders.cSc=P=>{const grp=[['2009–2015',2009,2015,P.blue],['2016–2019',2016,2019,P.coral],['2020–2026',2020,2026,P.g]];return{type:'scatter',data:{datasets:grp.map(g=>({label:g[0],data:SC.filter(p=>p.yr>=g[1]&&p.yr<=g[2]),backgroundColor:g[3],pointRadius:5,pointHoverRadius:7,dec:0}))},
  options:(()=>{const o=baseOpts(P,{interaction:{mode:'nearest',intersect:true}});o.scales.x={type:'linear',title:{display:true,text:'Bank reserves ($ trillions)',color:P.mut},ticks:{color:P.mut},grid:{color:P.line}};o.scales.y.title={display:true,text:'Fed funds minus IORB (bp)',color:P.mut};o.plugins.tooltip.callbacks={label:c=>`${c.raw.d}: $${c.raw.x.toFixed(2)}T reserves, ${c.raw.y>0?'+':''}${c.raw.y} bp`};o._hl=[{v:0,c:P.mut,t:'IORB'}];return o})()}};
+// ---------- why banks held reserves ----------
+const QI=l=>QL.indexOf(l);
+builders.cRF=P=>{const o=baseOpts(P);o.scales.y.ticks.callback=v=>'$'+v+'T';o._bands=BSB;return{type:'line',data:{labels:QL,datasets:[{label:'Fed total assets',data:WALCL.map(v=>v==null?null:v/1000),borderColor:P.g,pointRadius:0,borderWidth:3,dec:2},{label:'Bank reserves',data:RES.map(v=>v==null?null:v/1000),borderColor:P.blue,pointRadius:0,borderWidth:3,dec:2}]},options:o}};
+const TBP=[];QL.forEach((l,i)=>{const t=(D.Q.TB3||[])[i],ex=(D.Q.EXRES||[])[i];if(i<8||t==null)return;const[mo,yr]=l.split(' ');const d=`${yr}-${String(MN.indexOf(mo)+1).padStart(2,'0')}`;const p=polAt(d+'-15');if(!p)return;const ba=(D.Q.BANKA||[])[i];TBP.push({l,i,t,iorb:p[3],g:+(t-p[3]).toFixed(2),ex,sh:ex!=null&&ba?ex*1000/ba*100:null,yr:+yr,chg:POL.some(q=>q[0].startsWith(d))})});
+{const k=TBP.filter(p=>!p.chg),n=k.filter(p=>p.g<0).length;$('#tbShare').textContent=`${n} of ${k.length}`}
+builders.cTB=P=>{const o=baseOpts(P);o.scales.y.ticks.callback=v=>v+'%';const L=TBP.map(p=>p.l);
+ return{type:'line',data:{labels:L,datasets:[{label:'IORB (interest on reserves)',data:TBP.map(p=>p.iorb),borderColor:P.g,backgroundColor:P.g+'33',stepped:true,pointRadius:0,borderWidth:3,fill:{target:1,above:P.g+'33',below:'transparent'},dec:2},{label:'3-month Treasury bill',data:TBP.map(p=>p.t),borderColor:P.coral,pointRadius:0,borderWidth:2.5,dec:2}]},options:o}};
+const TE=[['2009–2015',2009,2015],['2016–2019',2016,2019],['2020–'+YMAX,2020,2100]],teOn=[true,true,false];let tbY='d';
+function tbPts(){return TBP.filter(p=>!p.chg&&p.ex!=null&&(tbY==='d'||p.sh!=null))}
+function tbFitCalc(){const k=tbY==='d'?'ex':'sh',P=tbPts().filter(p=>TE.some((e,i)=>teOn[i]&&p.yr>=e[1]&&p.yr<=e[2]));if(P.length<3)return null;const n=P.length,mx=P.reduce((a,p)=>a+p.g,0)/n,my=P.reduce((a,p)=>a+p[k],0)/n;let sxy=0,sxx=0,syy=0;P.forEach(p=>{sxy+=(p.g-mx)*(p[k]-my);sxx+=(p.g-mx)**2;syy+=(p[k]-my)**2});const b=sxy/sxx;return{b,a:my-b*mx,r2:sxy*sxy/(sxx*syy),n,x0:Math.min(...P.map(p=>p.g)),x1:Math.max(...P.map(p=>p.g))}}
+function tbFitTxt(){const f=tbFitCalc();if(!f){$('#tbFit').textContent='Select at least one era.';return}const u=tbY==='d'?`$${Math.abs(f.b/10).toFixed(2)} trillion`:`${Math.abs(f.b/10).toFixed(1)} points of bank assets`;
+ $('#tbFit').innerHTML=`For the selected years, when bills paid 0.1 point <b>less</b> relative to IORB, excess reserves were about <b>${u} ${f.b>0?'lower':'higher'}</b>. The gap explains about <b>${Math.round(f.r2*100)}%</b> of the variation (${f.n} quarters).`}
+builders.cTBS=P=>{const cols=[P.blue,P.coral,P.g];const o=baseOpts(P,{interaction:{mode:'nearest',intersect:true}});const k=tbY==='d'?'ex':'sh',f=tbFitCalc();
+ o.scales.x={type:'linear',title:{display:true,text:'3-month T-bill rate minus IORB (points): negative = reserves pay more',color:P.mut},ticks:{color:P.mut},grid:{color:P.line}};o.scales.y.title={display:true,text:tbY==='d'?'Excess reserves ($ trillions)':'Excess reserves as % of bank assets',color:P.mut};o.scales.y.min=0;
+ o.plugins.tooltip.callbacks={label:c=>c.raw.l?`${c.raw.l}: bill ${c.raw.t.toFixed(2)}% − IORB ${c.raw.iorb.toFixed(2)}% = ${c.raw.g.toFixed(2)}; excess reserves $${c.raw.ex.toFixed(2)}T`:'Fitted line'};o._hl=null;
+ const ds=TE.map((e,i)=>({label:e[0],hidden:!teOn[i],data:tbPts().filter(p=>p.yr>=e[1]&&p.yr<=e[2]).map(p=>({...p,x:p.g,y:p[k]})),backgroundColor:cols[i],pointRadius:6,pointHoverRadius:8}));
+ if(f)ds.push({label:'Fitted line',type:'line',data:[{x:f.x0,y:f.a+f.b*f.x0},{x:f.x1,y:f.a+f.b*f.x1}],borderColor:P.ink,borderDash:[6,5],borderWidth:2,pointRadius:0,fill:false});
+ o.plugins.legend.onClick=null;return{type:'scatter',data:{datasets:ds},options:o}};
+$('#tbEra').innerHTML=TE.map((e,i)=>`<button data-e="${i}" class="${teOn[i]?'on':''}">${e[0]}</button>`).join('');
+$('#tbEra').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.e;teOn[i]=!teOn[i];b.classList.toggle('on',teOn[i]);tbFitTxt();build('cTBS')};
+$('#tbY').onclick=e=>{const b=e.target.closest('button');if(!b)return;tbY=b.dataset.y;$$('#tbY button').forEach(x=>x.classList.toggle('on',x===b));tbFitTxt();build('cTBS')};
+tbFitTxt();
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.tbl==='cTBS'&&d.open){d.querySelector('.scroll').innerHTML=`<table><thead><tr><th>Quarter</th><th>T-bill (%)</th><th>IORB (%)</th><th>Gap</th><th>Excess reserves ($T)</th><th>% of bank assets</th></tr></thead><tbody>${tbPts().map(p=>`<tr><td>${p.l}</td><td>${p.t.toFixed(2)}</td><td>${p.iorb.toFixed(2)}</td><td>${p.g.toFixed(2)}</td><td>${p.ex.toFixed(2)}</td><td>${p.sh==null?'–':p.sh.toFixed(1)}</td></tr>`).join('')}</tbody></table>`}},true);
+const LO=D.Q.LOANS||[];const LRP=[['Fall 2008 to late 2014 (QE1–QE3)','Oct 2008','Oct 2014'],['Late 2014 to late 2019 (QT1)','Oct 2014','Oct 2019'],['2020–21 (pandemic QE)','Jan 2020','Jan 2022'],['2022 to latest (QT2 and after)','Jan 2022',QL[lastIdx(LO)<lastIdx(RES)?lastIdx(LO):lastIdx(RES)]]];
+const chg=(a,l0,l1)=>{const i0=QI(l0),i1=QI(l1);return a[i0]!=null&&a[i1]!=null?(a[i1]-a[i0])/1000:null};
+{const r=chg(RES,'Oct 2008','Oct 2014'),l=chg(LO,'Oct 2008','Oct 2014');if(r!=null)$('#lrR').textContent='$'+r.toFixed(1)+' trillion';if(l!=null)$('#lrL').textContent='$'+l.toFixed(1)+' trillion'}
+builders.cLR=P=>{const o=baseOpts(P);o.scales.y.ticks.callback=v=>'$'+v+'T';o.scales.x.ticks.maxRotation=0;o.scales.x.ticks.autoSkip=false;o.scales.x.ticks.callback=function(v){const t=this.getLabelForValue(v),m=t.match(/^(.*) \((.*)\)$/);return m?(innerWidth<600?m[2]:[m[1],m[2]]):t};
+ return{type:'bar',data:{labels:LRP.map(p=>p[0]),datasets:[{label:'Change in bank reserves',data:LRP.map(p=>chg(RES,p[1],p[2])),backgroundColor:P.blue,borderRadius:4,dec:2},{label:'Change in bank loans',data:LRP.map(p=>chg(LO,p[1],p[2])),backgroundColor:P.gold,borderRadius:4,dec:2}]},options:o}};
 // mortgage spread scatter
-const MO=[];QL.forEach((l,i)=>{const mv=(D.Q.MORT||[])[i];if(i<8||mv==null||RES[i]==null)return;const[mo,yr]=l.split(' ');const d=`${yr}-${String(MN.indexOf(mo)+1).padStart(2,'0')}`;if(POL.some(p=>p[0].startsWith(d)))return;const p=polAt(d+'-15');if(!p)return;MO.push({res:RES[i]/1000,iorb:p[3],m:mv,y:+(mv-p[3]).toFixed(2),d:l,yr:+yr})});
-const moN=MO.length,mx=MO.reduce((a,p)=>a+p.y,0)/moN,my=MO.reduce((a,p)=>a+p.res,0)/moN;let sxy=0,sxx=0;MO.forEach(p=>{sxy+=(p.y-mx)*(p.res-my);sxx+=(p.y-mx)**2});const moB=sxy/sxx,moA=my-moB*mx;
-{const g=MO.map(p=>p.y);$('#moFit').innerHTML=`Fitted line: each 1-point <b>wider</b> gap goes with about <b>$${Math.abs(moB).toFixed(2)} trillion ${moB<0?'fewer':'more'}</b> reserves (${moN} quarters).`}
-builders.cMort=P=>{const grp=[['2009–2015',2009,2015,P.blue],['2016–2019',2016,2019,P.coral],['2020–'+(YMAX||2026),2020,2100,P.g]];const o=baseOpts(P,{interaction:{mode:'nearest',intersect:true}});
- const xs=MO.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs);
- o.scales.x={type:'linear',title:{display:true,text:'30-year mortgage rate minus IORB (points): the opportunity cost of holding reserves',color:P.mut},ticks:{color:P.mut},grid:{color:P.line}};o.scales.y.title={display:true,text:'Bank reserves ($ trillions)',color:P.mut};o.scales.y.min=0;
- o.plugins.tooltip.callbacks={label:c=>c.raw.d?`${c.raw.d}: gap ${c.raw.x.toFixed(2)} (mortgage ${c.raw.m.toFixed(2)}% − IORB ${c.raw.iorb.toFixed(2)}%); reserves $${c.raw.res.toFixed(2)}T`:'Fitted line'};
- const ds=grp.map(g=>({label:g[0],data:MO.filter(p=>p.yr>=g[1]&&p.yr<=g[2]).map(p=>({...p,x:p.y,y:p.res})),backgroundColor:g[3],pointRadius:6,pointHoverRadius:8}));
- ds.push({label:'Fitted line',type:'line',data:[{x:x0,y:moA+moB*x0},{x:x1,y:moA+moB*x1}],borderColor:P.ink,borderDash:[6,5],borderWidth:2,pointRadius:0,fill:false});
+const MO=[];QL.forEach((l,i)=>{const mv=(D.Q.MORT||[])[i];if(i<8||mv==null||RES[i]==null)return;const[mo,yr]=l.split(' ');const d=`${yr}-${String(MN.indexOf(mo)+1).padStart(2,'0')}`;if(POL.some(p=>p[0].startsWith(d)))return;const p=polAt(d+'-15');if(!p)return;const ba=(D.Q.BANKA||[])[i];MO.push({res:RES[i]/1000,sh:ba?RES[i]/ba*100:null,iorb:p[3],m:mv,y:+(mv-p[3]).toFixed(2),d:l,yr:+yr})});
+let moY='res';function moFitCalc(){const P=MO.filter(p=>moY==='res'||p.sh!=null),k=moY==='res'?'res':'sh',n=P.length,mx=P.reduce((a,p)=>a+p.y,0)/n,my=P.reduce((a,p)=>a+p[k],0)/n;let sxy=0,sxx=0,syy=0;P.forEach(p=>{sxy+=(p.y-mx)*(p[k]-my);sxx+=(p.y-mx)**2;syy+=(p[k]-my)**2});const b=sxy/sxx;return{b,a:my-b*mx,r2:sxy*sxy/(sxx*syy),n}}
+function moFitTxt(){const f=moFitCalc();$('#moFit').innerHTML=moY==='res'?`Fitted line: each 1-point <b>wider</b> gap goes with about <b>$${Math.abs(f.b).toFixed(2)} trillion ${f.b<0?'fewer':'more'}</b> reserves. The gap explains about <b>${Math.round(f.r2*100)}%</b> of the ups and downs in reserves (${f.n} quarters).`:`Fitted line: each 1-point <b>wider</b> gap goes with reserves about <b>${Math.abs(f.b).toFixed(1)} points ${f.b<0?'lower':'higher'}</b> as a share of bank assets. The gap explains only about <b>${Math.round(f.r2*100)}%</b> of the ups and downs (${f.n} quarters).`}
+moFitTxt();
+builders.cMort=P=>{const grp=[['2009–2015',2009,2015,P.blue],['2016–2019',2016,2019,P.coral],['2020–'+(YMAX||2026),2020,2100,P.g]];const o=baseOpts(P,{interaction:{mode:'nearest',intersect:true}});const k=moY==='res'?'res':'sh',f=moFitCalc();
+ const pts=MO.filter(p=>p[k]!=null),xs=pts.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs);
+ o.scales.x={type:'linear',title:{display:true,text:'30-year mortgage rate minus IORB (points): the opportunity cost of holding reserves',color:P.mut},ticks:{color:P.mut},grid:{color:P.line}};o.scales.y.title={display:true,text:moY==='res'?'Bank reserves ($ trillions)':'Reserves as % of commercial bank assets',color:P.mut};o.scales.y.min=0;
+ o.plugins.tooltip.callbacks={label:c=>c.raw.d?`${c.raw.d}: gap ${c.raw.x.toFixed(2)}; reserves $${c.raw.res.toFixed(2)}T`+(c.raw.sh!=null?` (${c.raw.sh.toFixed(1)}% of bank assets)`:''):'Fitted line'};
+ const ds=grp.map(g=>({label:g[0],data:pts.filter(p=>p.yr>=g[1]&&p.yr<=g[2]).map(p=>({...p,x:p.y,y:p[k]})),backgroundColor:g[3],pointRadius:6,pointHoverRadius:8}));
+ ds.push({label:'Fitted line',type:'line',data:[{x:x0,y:f.a+f.b*x0},{x:x1,y:f.a+f.b*x1}],borderColor:P.ink,borderDash:[6,5],borderWidth:2,pointRadius:0,fill:false});
  return{type:'scatter',data:{datasets:ds},options:o}};
+$('#moY').onclick=e=>{const b=e.target.closest('button');if(!b)return;moY=b.dataset.y;$$('#moY button').forEach(x=>x.classList.toggle('on',x===b));moFitTxt();build('cMort')};
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.tbl==='cMort'&&d.open){d.querySelector('.scroll').innerHTML=`<table><thead><tr><th>Quarter</th><th>Reserves ($T)</th><th>Mortgage rate (%)</th><th>IORB (%)</th><th>Gap (points)</th></tr></thead><tbody>${MO.map(p=>`<tr><td>${p.d}</td><td>${p.res.toFixed(2)}</td><td>${p.m.toFixed(2)}</td><td>${p.iorb.toFixed(2)}</td><td>${p.y.toFixed(2)}</td></tr>`).join('')}</tbody></table>`}},true);
 // custom table for scatter
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.tbl==='cSc'&&d.open){d.querySelector('.scroll').innerHTML=`<table><thead><tr><th>Quarter</th><th>Reserves ($T)</th><th>FF − IORB (bp)</th></tr></thead><tbody>${SC.map(p=>`<tr><td>${p.d}</td><td>${p.x.toFixed(2)}</td><td>${p.y}</td></tr>`).join('')}</tbody></table>`}},true);
