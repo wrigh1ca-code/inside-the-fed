@@ -394,7 +394,7 @@ footer a{color:#9fe3c3}
    <div class="flowsum" id="flSum"></div>
    <div class="src">FRED <a href="https://fred.stlouisfed.org/series/BOGMBASE">BOGMBASE</a>, <a href="https://fred.stlouisfed.org/series/M2SL">M2SL</a>, <a href="https://fred.stlouisfed.org/series/M2V">M2V</a> and <a href="https://fred.stlouisfed.org/series/CPIAUCSL">CPIAUCSL</a>. Spending is nominal GDP, computed as M2 × velocity. Real output is spending ÷ prices.</div>
   </div>
-  <p class="note" style="margin-top:14px">Bar heights show each stage's percentage growth, scaled to the largest growth in that period. Identity: spending ÷ base = multiplier × velocity. So if the base grows fivefold, spending grows fivefold only if neither link weakens. After 2008, both weakened. The rest of this page takes each link in turn: <a href="#mmLink" onclick="document.getElementById('mmLink').scrollIntoView({behavior:'smooth'});return false">the money multiplier</a>, then <a href="#velLink" onclick="document.getElementById('velLink').scrollIntoView({behavior:'smooth'});return false">velocity</a>.</p>
+  <p class="note" style="margin-top:14px">Bar heights show each stage's percentage change, scaled to the largest change in that period; a faded bar means that stage shrank. Identity: spending ÷ base = multiplier × velocity. So if the base grows fivefold, spending grows fivefold only if neither link weakens. After 2008, both weakened. The rest of this page takes each link in turn: <a href="#mmLink" onclick="document.getElementById('mmLink').scrollIntoView({behavior:'smooth'});return false">the money multiplier</a>, then <a href="#velLink" onclick="document.getElementById('velLink').scrollIntoView({behavior:'smooth'});return false">velocity</a>.</p>
  </div></div>
 
  <div class="band sec" id="mmLink"><div class="wrap">
@@ -1308,15 +1308,15 @@ builders.cLR=P=>{const o=baseOpts(P);o.scales.y.ticks.callback=v=>'$'+v+'T';o.sc
 // ---------- reserves-to-prices chain ----------
 (()=>{const B=D.Q.BASE,M=D.Q.M2,V=D.Q.M2V,C=D.Q.CPI;let li=0;for(let i=0;i<QL.length;i++)if(B[i]&&M[i]&&V[i]&&C[i])li=i;
  const PRE=D.PRE||{},gv=(arr,k,l)=>PRE[l]?PRE[l][k]:arr[QL.indexOf(l)],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ym=l=>+l.slice(4)+MO.indexOf(l.slice(0,3))/12;
- const ERAS=[['Normal times','Jan 2003','Jul 2008'],['QE era','Jul 2008','Oct 2014'],['Pandemic','Jan 2020','Jul 2022'],['Whole period',  'Jul 2008',QL[li]]];let cur=1;
+ const ERAS=[['Normal times','Jan 2003','Jul 2008'],['QE era','Jul 2008','Oct 2014'],['Pandemic','Jan 2020','Jul 2022'],['Whole period',  'Jul 2008',QL[li]],['Latest year',QL[li-4],QL[li]]];let cur=1;
  const f=x=>'×'+(x<10?x.toFixed(2):x.toFixed(1));const tr=v=>'$'+(v/1000).toFixed(1)+'T';
  const seg=document.getElementById('flEra');
- ERAS.forEach((e,j)=>{const b=document.createElement('button');b.textContent=e[0]+' ('+e[1]+' to '+e[2]+')';b.onclick=()=>{cur=j;draw()};seg.appendChild(b)});
+ ERAS.forEach((e,j)=>{const b=document.createElement('button');b.textContent=e[0]+' ('+e[1].slice(-4)+'–'+(e[0]=='Whole period'?'today':e[2].slice(-4))+')';b.title=e[1]+' to '+e[2];b.onclick=()=>{cur=j;draw()};seg.appendChild(b)});
  function draw(){const [nm,a0,a1]=ERAS[cur];const Bs={0:gv(B,'BASE',a0),1:gv(B,'BASE',a1)},Ms={0:gv(M,'M2',a0),1:gv(M,'M2',a1)},Vs={0:gv(V,'M2V',a0),1:gv(V,'M2V',a1)},Cs={0:gv(C,'CPI',a0),1:gv(C,'CPI',a1)};
   [...seg.children].forEach((b,j)=>b.classList.toggle('on',j===cur));
   const gB=Bs[1]/Bs[0],gM=Ms[1]/Ms[0],m0=Ms[0]/Bs[0],m1=Ms[1]/Bs[1],v0=Vs[0],v1=Vs[1],S0=Ms[0]*v0,S1=Ms[1]*v1,gS=S1/S0,gP=Cs[1]/Cs[0],gY=gS/gP;
-  const mx=Math.max(gB,gM,gS,gP)-1,H=g=>Math.max(8,Math.round(140*Math.max(0,g-1)/mx));
-  const node=(lab,g,txt,col)=>`<div class="fnode"><div class="fnl">${lab}</div><div class="pipe"><i style="height:${H(g)}px;background:${col}"></i></div><div class="fx" style="color:${col}">${f(g)}</div><div class="fv">${txt}</div></div>`;
+  const mx=Math.max(...[gB,gM,gS,gP].map(g=>Math.abs(g-1))),H=g=>Math.max(8,Math.round(140*Math.abs(g-1)/mx));
+  const node=(lab,g,txt,col)=>`<div class="fnode"><div class="fnl">${lab}</div><div class="pipe"><i style="height:${H(g)}px;background:${col}${g<1?';opacity:.35;outline:2px dashed '+col+';outline-offset:-2px':''}"></i></div><div class="fx" style="color:${col}">${f(g)}</div><div class="fv">${txt}</div></div>`;
   const valve=(nm,r,txt)=>`<div class="valve${r>=0.98?' ok':''}"><div class="vc">${f(r)}<small>${nm}</small></div><div>${txt}</div></div>`;
   document.getElementById('chainFlow').innerHTML=
    node('Base money<br>(reserves + currency)',gB,tr(Bs[0])+' → '+tr(Bs[1]),'var(--blue)')+
@@ -1328,7 +1328,10 @@ builders.cLR=P=>{const o=baseOpts(P);o.scales.y.ticks.callback=v=>'$'+v+'T';o.sc
    node('Prices<br>(CPI)',gP,'Real output '+f(gY),'var(--coral)');
   const yrs=ym(a1)-ym(a0),ann=g=>((Math.pow(g,1/yrs)-1)*100).toFixed(1)+'%';
   const cf=S0*gB;
-  document.getElementById('flSum').innerHTML= nm=='Normal times'?
+  const pc=g=>Math.abs((g-1)*100).toFixed(1)+'%';
+  document.getElementById('flSum').innerHTML= nm=='Latest year'?
+   `<b>The latest year (${a0} to ${a1}):</b> base money ${gB<1?'fell':'grew'} ${pc(gB)}. The multiplier ${m1>m0?'rose':'fell'} (${m0.toFixed(1)} → ${m1.toFixed(1)}), so M2 ${gM<1?'fell':'grew'} ${pc(gM)}, and velocity ${Math.abs(v1/v0-1)<0.02?'held about steady':(v1>v0?'rose':'fell')} (${v0.toFixed(2)} → ${v1.toFixed(2)}). Spending grew ${pc(gS)} and prices rose ${pc(gP)}. Both links are working roughly as they did before 2008, but at a lower level: each dollar of base money now supports far less spending than in 2007.`:
+   nm=='Normal times'?
    `<b>${nm}:</b> this is how the chain works when nothing is broken. The base grew ${f(gB)} in ${yrs.toFixed(1)} years. Neither link weakened: the multiplier even rose a little (${m0.toFixed(1)} → ${m1.toFixed(1)}) and velocity held steady (${v0.toFixed(2)} → ${v1.toFixed(2)}), so spending grew ${f(gS)}, a bit faster than the base itself. Prices rose about ${ann(gP)} a year, pushed up at the end by the 2007–08 surge in oil prices. Compare the QE era: the base grew far more, but both links weakened.`:
    nm=='Pandemic'?
    `<b>${nm}:</b> the base grew ${f(gB)}, and this time the multiplier barely fell (${m0.toFixed(1)} → ${m1.toFixed(1)}), because government relief payments put new deposits straight into households' accounts. M2 grew ${f(gM)} in ${yrs.toFixed(1)} years. Velocity fell (${v0.toFixed(2)} → ${v1.toFixed(2)}), but far less than M2 rose, so spending grew ${f(gS)} while the economy was still recovering. Prices rose ${ann(gP)} a year, the fastest in four decades.`:
