@@ -6,7 +6,7 @@ A static teaching site about the Federal Reserve, served by GitHub Pages from th
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole site: HTML, CSS and JavaScript in one file. Nine views routed by the URL hash (`#home`, `#dual-mandate`, `#conventional`, `#modern`, `#balance-sheet`, `#lender`, `#regulator`, `#laws`, `#people`). Loads Chart.js 4.4.1 from cdnjs. |
+| `index.html` | The whole site: HTML, CSS and JavaScript in one file. Ten views routed by the URL hash (`#home`, `#dual-mandate`, `#conventional`, `#modern`, `#balance-sheet`, `#lender`, `#regulator`, `#structure`, `#laws`, `#people`). Loads Chart.js 4.4.1 from cdnjs. |
 | `data.json` | Every data-driven number on the site. The page reads it on load. |
 | `updater/fetch_fred.py` | Pulls recent observations from the FRED API (needs `FRED_API_KEY`) and runs `update.py`. |
 | `updater/update.py` | Merges fetched rows into `data.json` with sanity checks. Prints CHANGES and REJECTED. |
@@ -42,3 +42,4 @@ What updates automatically:
 - Band labels on the balance-sheet chart (QE1, QT2, RMP and so on).
 - After an FOMC rate change, reread the explanatory text on the Modern policy and Conventional policy pages. The numbers update themselves; the sentences around them may need a tweak.
 - When a new Fed chair takes office, add them to `CHAIRS` and `PEOPLE`.
+- The Structure page (`#structure`) is all hand-written. Each January, check that the FOMC voter rotation (`voters()` in the structure-page script) still matches the Fed's published list, and reread the independence section when court cases or laws change.

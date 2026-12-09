@@ -143,11 +143,45 @@ footer{background:var(--band);color:var(--bandmut);font-size:14px}
 footer a{color:#9fe3c3}
 @media(max-width:600px){table{font-size:13px}.chart{height:300px}.fig{min-height:340px}.race .r{grid-template-columns:7em minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- Structure page ---- */
+.stTop{display:flex;justify-content:center;margin-bottom:10px}
+.stChip{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:center;padding:10px 16px;border-radius:12px;border:1px dashed #ffffff55;color:var(--bandink);font-weight:600;font-size:15px;text-align:center}
+.stChip span{color:var(--bandmut);font-weight:500;font-size:14px}
+.stRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.stBox{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:16px 18px;transition:border-color .25s,box-shadow .25s,opacity .25s}
+.stBox h3{font-size:20px;margin-bottom:4px}.stBox .kicker{margin-bottom:4px}.stBox p{font-size:15px;color:var(--mut);margin:0 0 .5em}
+.stBox ul{margin:6px 0 0;padding-left:18px;font-size:15px}.stBox li{margin:2px 0}
+.stBox.hi{border-color:var(--gold);box-shadow:0 0 0 3px light-dark(#a8741233,#e3b45033)}
+.stBox.dim{opacity:.45}
+.stSeats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:10px 0 6px;max-width:320px}
+.stSeats i{aspect-ratio:1;border-radius:50%;display:block;border:2px solid transparent}
+.stSeats i.gov{background:var(--g)}.stSeats i.ny{background:var(--blue)}.stSeats i.rot{background:var(--gold)}.stSeats i.non{background:transparent;border-color:var(--grey)}
+.stKey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut)}.stKey b{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.stBot{display:flex;justify-content:center;margin-top:10px}
+.stArrow{display:block;text-align:center;color:var(--bandmut);font-size:13px;font-weight:600;margin:6px 0}
+.stQ{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.stQ button{background:transparent;color:var(--bandink);border-color:#ffffff44}
+.stQ button:hover{border-color:#9fe3c3}.stQ button.on{background:#ffffff1f;border-color:#9fe3c3;color:#fff}
+.stAns{min-height:4.5em;padding:14px 16px;border-radius:12px;background:#ffffff14;color:var(--bandink);font-size:16px;max-width:none}
+.stAns b{color:#fff}
+.stDist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.stDist div{padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:15px}
+.stDist div small{display:block;color:var(--mut);font-size:12.5px}
+.stDist div.v{border-color:var(--gold);background:light-dark(#fbf3e2,#2a2210)}
+.stDist div.ny{border-color:var(--blue);background:light-dark(#e6effa,#132235)}
+.stYr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stYr output{font-size:28px;font-weight:800;color:var(--g);font-variant-numeric:tabular-nums;min-width:3ch}
+.stTbl td,.stTbl th{white-space:normal;text-align:left;vertical-align:top}
+.stTbl td:first-child{font-weight:600;width:34%}
+.stWho{display:inline-block;padding:1px 8px;border-radius:99px;font-size:13px;font-weight:700;margin:1px 2px 1px 0;white-space:nowrap}
+.stWho.b{background:light-dark(#dcefe5,#173628);color:var(--g)}.stWho.f{background:light-dark(#fbf0d9,#33280f);color:var(--gold)}.stWho.r{background:light-dark(#e3edf9,#14263b);color:var(--blue)}.stWho.o{background:var(--sage);color:var(--mut)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.stRow,.grid3{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><b>Inside the Fed</b>
-<a href="#home" data-grp="home">Home</a><a href="#dual-mandate" data-grp="dm">1 · Dual mandate</a><a href="#lender" data-grp="lender">2 · Lender of last resort</a><a href="#regulator" data-grp="regulator">3 · Bank regulator</a><a href="#laws" data-grp="laws">Laws</a><a href="#people" data-grp="people">People</a></div>
+<a href="#home" data-grp="home">Home</a><a href="#dual-mandate" data-grp="dm">1 · Dual mandate</a><a href="#lender" data-grp="lender">2 · Lender of last resort</a><a href="#regulator" data-grp="regulator">3 · Bank regulator</a><a href="#structure" data-grp="structure">Structure</a><a href="#laws" data-grp="laws">Laws</a><a href="#people" data-grp="people">People</a></div>
 <div class="subnav" id="subnav"><div class="wrap"><span>Dual mandate:</span><a href="#dual-mandate">Goals and the Phillips curve</a><a href="#conventional">Conventional policy</a><a href="#modern">Modern policy</a><a href="#balance-sheet">Balance sheet and money</a></div></div></nav>
 <main>
 
@@ -204,7 +238,7 @@ footer a{color:#9fe3c3}
  </div></div>
  <div class="band sec"><div class="wrap">
   <div class="lawsStrip">
-   <div><h2>The laws and people that shaped the Fed</h2><p>Every one of these jobs was handed to the Fed by Congress, one law at a time, usually after a crisis. From the Federal Reserve Act of 1913 to Dodd-Frank in 2010.</p><div class="btns"><a class="btnlink" href="#laws">See the laws →</a><a class="btnlink" href="#people" style="background:var(--band)">Meet the people →</a></div></div>
+   <div><h2>The laws and people that shaped the Fed</h2><p>Every one of these jobs was handed to the Fed by Congress, one law at a time, usually after a crisis. From the Federal Reserve Act of 1913 to Dodd-Frank in 2010.</p><div class="btns"><a class="btnlink" href="#structure" style="background:var(--gold)">How the Fed is built →</a><a class="btnlink" href="#laws">See the laws →</a><a class="btnlink" href="#people" style="background:var(--band)">Meet the people →</a></div></div>
    <div class="fig" style="min-height:150px" id="homeTlFig"><svg id="homeTl" role="img" aria-label="Timeline of major Fed laws"></svg></div>
   </div>
  </div></div>
@@ -878,7 +912,7 @@ footer a{color:#9fe3c3}
 <section class="page" id="p-laws">
  <div class="band hero"><div class="wrap">
   <h1>The laws that shaped the Fed</h1>
-  <p>The Fed can do only what Congress allows. Most of its powers arrived after a crisis showed something was missing. Click a dot to jump to the law, or filter by job.</p>
+  <p>The Fed can do only what Congress allows. Most of its powers arrived after a crisis showed something was missing. Click a dot to jump to the law, or filter by job. To see how the Board, the Reserve Banks and the FOMC fit together, start with <a href="#structure">how the Fed is built</a>.</p>
   <div class="fig" style="min-height:190px;margin-top:10px" id="lawTlFig"><svg id="lawTl" role="img" aria-label="Timeline of Fed laws by job"></svg></div>
  </div></div>
  <div class="band"><div class="wrap">
@@ -892,6 +926,107 @@ footer a{color:#9fe3c3}
   </div>
  </div></div>
 </section>
+
+<!-- ============ STRUCTURE ============ -->
+<section class="page" id="p-structure">
+ <div class="band hero"><div class="wrap">
+  <h1>How the Fed is built</h1>
+  <p>The Federal Reserve is not one bank. Congress built it in three parts: a <b style="color:#fff">Board of Governors</b> in Washington, <b style="color:#fff">twelve regional Reserve Banks</b>, and the <b style="color:#fff">Federal Open Market Committee</b> that joins them to set interest rates. Pick a question below to see how the parts connect.</p>
+  <div class="stTop"><div class="stChip" id="stTop">Congress, the President and the Senate <span>write the law, pick the governors, hold hearings</span></div></div>
+  <span class="stArrow" aria-hidden="true">▼</span>
+  <div class="stRow">
+   <div class="stBox" id="stB">
+    <div class="kicker">In Washington · public agency</div>
+    <h3>Board of Governors</h3>
+    <p>A federal agency in Washington, D.C.</p>
+    <ul>
+     <li>7 governors, each nominated by the President and confirmed by the Senate</li>
+     <li>14-year terms, staggered so one starts every two years</li>
+     <li>Chair, Vice Chair and Vice Chair for Supervision serve 4-year terms in those roles</li>
+     <li>Sets reserve requirements and IORB, approves discount rates, writes bank rules</li>
+    </ul>
+   </div>
+   <div class="stBox" id="stF">
+    <div class="kicker">Where the two meet</div>
+    <h3>Federal Open Market Committee</h3>
+    <p>Meets eight times a year to set the federal funds target range and the size of the balance sheet.</p>
+    <div class="stSeats" id="stSeats" role="img" aria-label="19 FOMC participants: 7 governors, the New York Fed president and 4 rotating presidents vote; 7 other presidents take part without voting"></div>
+    <div class="stKey"><span><b style="background:var(--g)"></b>7 governors</span><span><b style="background:var(--blue)"></b>New York president</span><span><b style="background:var(--gold)"></b>4 rotating presidents</span><span><b style="border:2px solid var(--grey)"></b>7 non-voting presidents</span></div>
+    <p style="margin-top:8px">12 votes, 19 people at the table. Governors always hold the majority.</p>
+   </div>
+   <div class="stBox" id="stR">
+    <div class="kicker">Around the country · regional banks</div>
+    <h3>12 Federal Reserve Banks</h3>
+    <p>Corporations owned on paper by the member banks in each district.</p>
+    <ul>
+     <li>Each has 9 directors and a president</li>
+     <li>Run payments, distribute cash, lend through the discount window</li>
+     <li>Examine banks for the Board and do research</li>
+     <li>New York runs the trading desk that carries out FOMC decisions</li>
+    </ul>
+   </div>
+  </div>
+  <span class="stArrow" aria-hidden="true">▲</span>
+  <div class="stBot"><div class="stChip" id="stBot">Member banks <span>hold Reserve Bank stock, elect 6 of each bank's 9 directors</span></div></div>
+  <div class="stQ" id="stQ" role="group" aria-label="Questions about how the parts connect"></div>
+  <div class="stAns" id="stAns" aria-live="polite"></div>
+ </div></div>
+
+ <div class="band"><div class="wrap">
+  <h2>Who votes on interest rates this year?</h2>
+  <p>The New York Fed president always votes, because the New York desk carries out the Committee's orders. The other eleven presidents share four seats, taking one-year turns within fixed groups. Every president attends and speaks at every meeting, voting or not. Slide through the years to see the rotation.</p>
+  <div class="card">
+   <div class="stYr"><label for="stYear" style="font-weight:600">Year</label><input type="range" id="stYear" min="2020" max="2032" step="1" value="2026" style="flex:1;min-width:160px"><output id="stYearO">2026</output></div>
+   <div class="stDist" id="stDist"></div>
+   <p class="note" style="margin:10px 0 0">Gold = voting member that year. Blue = always votes. The groups: Boston, Philadelphia, Richmond · Cleveland, Chicago · Atlanta, St. Louis, Dallas · Minneapolis, Kansas City, San Francisco. Membership changes at the first meeting of each year.</p>
+  </div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap">
+  <h2>Who controls which tool</h2>
+  <p>The law spreads each lever across the branches. That is why "the Fed decided" usually means a vote by one specific body.</p>
+  <div class="card" style="overflow-x:auto">
+   <table class="stTbl"><thead><tr><th>Tool or job</th><th>Who decides</th><th>How it works</th></tr></thead><tbody>
+    <tr><td>Federal funds target range</td><td><span class="stWho f">FOMC</span></td><td>Voted at each meeting; announced in the post-meeting statement.</td></tr>
+    <tr><td>Open market operations, QE and QT</td><td><span class="stWho f">FOMC</span> <span class="stWho r">New York Fed</span></td><td>The FOMC issues a directive; the New York desk buys and sells securities for the System Open Market Account.</td></tr>
+    <tr><td>Interest on reserve balances (IORB)</td><td><span class="stWho b">Board</span></td><td>Set by the Board, in line with the FOMC's decision, to keep the funds rate inside the range.</td></tr>
+    <tr><td>ON RRP offering rate</td><td><span class="stWho f">FOMC</span></td><td>Part of the FOMC's directive to the desk; it sets the floor under money-market rates.</td></tr>
+    <tr><td>Discount rate</td><td><span class="stWho r">Reserve Bank boards</span> <span class="stWho b">Board</span></td><td>Each Reserve Bank's directors propose a rate every 14 days; the Board approves it.</td></tr>
+    <tr><td>Reserve requirements</td><td><span class="stWho b">Board</span></td><td>Set to zero since March 2020.</td></tr>
+    <tr><td>Bank rules and stress tests</td><td><span class="stWho b">Board</span> <span class="stWho r">Reserve Banks</span></td><td>The Board writes the rules; Reserve Bank examiners do most of the on-site supervision.</td></tr>
+    <tr><td>Emergency lending (Section 13(3))</td><td><span class="stWho b">Board</span> <span class="stWho o">Treasury</span></td><td>The Board authorizes, the Treasury Secretary must approve, and Reserve Banks run the programs.</td></tr>
+    <tr><td>Payments and currency</td><td><span class="stWho r">Reserve Banks</span></td><td>Fedwire, ACH and FedNow transfers; putting cash into and out of circulation.</td></tr>
+   </tbody></table>
+  </div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap">
+  <h2>Public, private, or both?</h2>
+  <div class="grid3">
+   <div class="card"><h3>The "owners" do not control it</h3><p style="margin:0">Every national bank must join its district Reserve Bank and buy stock equal to 6% of its own capital and surplus (half paid in, half on call). State banks may opt in. The stock cannot be sold or pledged, carries no control, and pays a capped dividend: 6%, or for banks over $10 billion in assets, the lower of 6% and the 10-year Treasury yield.</p></div>
+   <div class="card"><h3>Nine directors, three classes</h3><p style="margin:0"><b>Class A</b> (3) are bankers elected by member banks. <b>Class B</b> (3) are elected by member banks but must represent the public. <b>Class C</b> (3) are appointed by the Board, and one of them chairs the board. Since Dodd-Frank, only Class B and C directors choose the president, and the Board must approve the choice. Presidents serve five-year terms that all renew together.</p></div>
+   <div class="card"><h3>Profits go to the Treasury</h3><p style="margin:0">The Reserve Banks earn interest on the securities they hold. After expenses and dividends, the rest goes to the Treasury. When interest paid on reserves exceeds that income, as it did from late 2022, payments stop and a "deferred asset" builds up until earnings catch up. The Board is funded by charges on the Reserve Banks, not by Congress.</p></div>
+  </div>
+ </div></div>
+
+ <div class="band sec"><div class="wrap grid2">
+  <div>
+   <h2>Independent, but answerable</h2>
+   <p>The design aims to keep rate decisions away from the election calendar without putting the Fed beyond democratic control.</p>
+   <p><b>What protects independence:</b> 14-year terms that outlast any president; staggered appointments, so no president can fill the Board quickly; its own funding; and governors who can be removed only "for cause." In June 2026 the Supreme Court, by 5 to 4, let Governor Lisa Cook stay in office while her challenge to her removal goes on. It was not a final ruling, but the majority treated the Fed as an exception to the President's wider power to fire agency heads.</p>
+   <p><b>What keeps it answerable:</b> The Chair testifies to Congress twice a year on the Monetary Policy Report. The Government Accountability Office audits the Fed, though not its monetary policy deliberations. And Congress can rewrite the Federal Reserve Act at any time; see the <a href="#laws">laws timeline</a>.</p>
+  </div>
+  <div class="card">
+   <h3>Why three parts? A compromise from 1913</h3>
+   <p>Bankers wanted a single central bank run from New York. Farmers and populists feared Wall Street control. Woodrow Wilson and Carter Glass split the difference: twelve regional banks, with a public board in Washington to oversee them.</p>
+   <p>The split failed in the Depression, when the regional banks pulled in different directions. The <b>Banking Act of 1935</b>, pushed by Marriner Eccles, moved power to Washington: it created the Board of Governors under that name, removed the Treasury Secretary from it, and gave the governors a permanent majority on the FOMC. See <a href="#people">Eccles and the other builders</a>.</p>
+   <h3 style="margin-top:16px">Discussion questions</h3>
+   <p>1. Reserve Bank presidents are not chosen by the President or confirmed by the Senate, yet five of them vote on interest rates. Is that a strength or a problem?</p>
+   <p style="margin:0">2. Why might Congress give governors 14-year terms instead of terms that match a president's?</p>
+  </div>
+ </div></div>
+</section>
+
 </main>
 
 <footer class="band"><div class="wrap"><p>Built for teaching. Data from FRED (Federal Reserve Bank of St. Louis), the Federal Reserve's H.4.1 release and FOMC statements, current through <span data-b="asOf">Dec 2, 2026</span>. The data refresh automatically each weekday. Simulators are simplified models, not forecasts. Each chart links to its FRED series so students can pull the full history.</p></div></footer>
@@ -1524,9 +1659,36 @@ $('#pTl').addEventListener('click',e=>{let i=null;const c=e.target.closest('.pd'
  if(i==null)return;if(!document.getElementById('per-'+i)){pF='all';renderPeople();drawPeopleTl()}const el=document.getElementById('per-'+i);el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)});
 $('#pTl').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pd'))e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
 const ro7=new ResizeObserver(drawPeopleTl);ro7.observe($('#pTlFig'));renderPeople();
+// ---------- structure page ----------
+(function(){
+ const seats=$('#stSeats');if(!seats)return;
+ seats.innerHTML=[...Array(7).fill('gov'),'ny',...Array(4).fill('rot'),...Array(7).fill('non')].map(c=>`<i class="${c}"></i>`).join('');
+ const Q=[
+  ['Who picks the governors?',['top','B'],'The <b>President nominates</b> each governor and the <b>Senate confirms</b>. The President also names the Chair, Vice Chair and Vice Chair for Supervision from among the governors, again with Senate approval. No two governors may come from the same Federal Reserve district.'],
+  ['Who picks a Reserve Bank president?',['R','B','bot'],'Each Reserve Bank\'s <b>Class B and C directors</b> choose the president, and the <b>Board of Governors must approve</b>. The Board also appoints the three Class C directors at every Reserve Bank, so Washington has a hand in each regional bank\'s leadership.'],
+  ['Who sets interest rates?',['F','B','R'],'The <b>FOMC</b> votes on the target range. The <b>Board</b> then sets IORB to hold the funds rate inside it, and approves the discount rate that <b>Reserve Bank</b> directors propose. All three branches touch the same decision.'],
+  ['Who carries out policy?',['F','R'],'The <b>FOMC</b> sends a directive after each meeting. The <b>New York Fed\'s trading desk</b> carries it out, buying and selling Treasuries and running the repo and reverse repo operations that keep rates in the range.'],
+  ['Who pays for the Fed?',['R','B'],'The <b>Reserve Banks</b> fund themselves from interest on the securities they hold, and charge the <b>Board</b> for its budget. Nothing comes from Congress. Leftover earnings go to the Treasury.'],
+  ['Who supervises banks?',['B','R','bot'],'The <b>Board</b> writes the rules and runs the stress tests. <b>Reserve Bank</b> examiners do most of the on-site work, under authority delegated by the Board, at holding companies and state member banks.'],
+  ['Who holds the Fed accountable?',['top','B','F'],'<b>Congress</b> wrote the Fed\'s mandate and can change it. The Chair reports to Congress twice a year, the FOMC publishes statements, minutes and transcripts, and the GAO audits everything except monetary policy deliberations.']];
+ const box={top:$('#stTop'),bot:$('#stBot'),B:$('#stB'),F:$('#stF'),R:$('#stR')};
+ const q=$('#stQ'),a=$('#stAns');
+ q.innerHTML=Q.map((x,i)=>`<button type="button" data-i="${i}">${x[0]}</button>`).join('');
+ function pick(i){$$('#stQ button').forEach((b,j)=>b.classList.toggle('on',j===i));a.innerHTML=Q[i][2];
+  ['B','F','R'].forEach(k=>{box[k].classList.toggle('hi',Q[i][1].includes(k));box[k].classList.toggle('dim',!Q[i][1].includes(k))});
+  ['top','bot'].forEach(k=>box[k].style.borderColor=Q[i][1].includes(k)?'#e3b450':'');}
+ q.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+ pick(2);
+ const D=[['Boston',1],['New York',2],['Philadelphia',3],['Cleveland',4],['Richmond',5],['Atlanta',6],['Chicago',7],['St. Louis',8],['Minneapolis',9],['Kansas City',10],['Dallas',11],['San Francisco',12]];
+ function voters(y){const t=((y-2024)%3+3)%3;return[['Richmond','Boston','Philadelphia'][t],y%2?'Chicago':'Cleveland',['Atlanta','St. Louis','Dallas'][t],['San Francisco','Kansas City','Minneapolis'][t]]}
+ const yr=$('#stYear'),yo=$('#stYearO'),dist=$('#stDist');
+ function drawY(){const y=+yr.value,v=voters(y);yo.textContent=y;
+  dist.innerHTML=D.map(([n,k])=>{const c=n==='New York'?'ny':v.includes(n)?'v':'';return`<div class="${c}">${n}<small>District ${k} · ${c==='ny'?'always votes':c?'votes in '+y:'attends, no vote'}</small></div>`}).join('')}
+ yr.addEventListener('input',drawY);drawY();
+})();
 // ---------- routing & theme ----------
-const PAGES=['home','dual-mandate','conventional','modern','balance-sheet','lender','regulator','laws','people'];
-const GRP={'dual-mandate':'dm',conventional:'dm',modern:'dm','balance-sheet':'dm',home:'home',lender:'lender',regulator:'regulator',laws:'laws',people:'people'};
+const PAGES=['home','dual-mandate','conventional','modern','balance-sheet','lender','regulator','structure','laws','people'];
+const GRP={'dual-mandate':'dm',conventional:'dm',modern:'dm','balance-sheet':'dm',home:'home',lender:'lender',regulator:'regulator',structure:'structure',laws:'laws',people:'people'};
 function route(){let h=location.hash.slice(1);if(!PAGES.includes(h))h='home';PAGES.forEach(p=>document.getElementById('p-'+p).classList.toggle('on',p===h));
  $$('nav .wrap > a').forEach(x=>{if(x.dataset.grp===GRP[h])x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
  $('#subnav').classList.toggle('on',GRP[h]==='dm');$$('#subnav a').forEach(x=>{if(x.getAttribute('href')==='#'+h)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
