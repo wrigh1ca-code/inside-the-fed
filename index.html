@@ -36,7 +36,13 @@ a{color:var(--g)}
 .hero .card{color:var(--ink)}.hero .status{color:var(--ink)}.hero .card p{color:var(--mut)}.hero .card a{color:var(--g)}
 nav{position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid #ffffff22}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:8px max(5vw,16px)}
-nav b{color:#fff;margin-right:14px;font-size:17px;white-space:nowrap}
+nav .navMain{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 22px;padding:6px max(5vw,16px)}
+nav a.brand{color:#fff;font-size:18px;font-weight:800;white-space:nowrap;padding:8px 12px 8px 0;margin-left:0}
+nav a.brand[aria-current=page]{background:none;box-shadow:inset 0 -3px 0 #9fe3c3;border-radius:0}
+nav .navRows{display:grid;gap:0}nav .navRow{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}
+nav .navRow>span{flex:none;width:10.5em;color:#9db3a8;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+nav .navRow a{min-height:40px;padding:6px 12px}
+@media(max-width:760px){nav .navMain{grid-template-columns:minmax(0,1fr)}nav .navRow>span{width:100%;margin-top:4px}}
 nav a{color:#cfe5d9;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 nav a[aria-current=page]{background:#ffffff1f;color:#fff}
 nav a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -110,14 +116,14 @@ a.pillar:hover{border-color:var(--g);transform:translateY(-2px)}
 .fl{position:relative;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--g);border-radius:12px;padding:14px 14px 16px;counter-increment:f}
 .fl::before{content:counter(f);display:block;font-size:13px;font-weight:800;color:var(--g)}.fl b{display:block;margin-bottom:4px}.fl span{font-size:14px;color:var(--mut)}
 .fl:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:42%;font-size:20px;font-weight:800;color:var(--g)}
-.tlx,.laws{display:grid;gap:0}.tli,.law{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:120px;transition:background .4s}
+.tlx,.laws{display:grid;gap:0}.tli,.law{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:150px;transition:background .4s}
 .tli .yr,.law .yr{font-size:22px;font-weight:800;color:var(--g);font-variant-numeric:tabular-nums}.tli p,.law p{margin:0 0 .4em}
 .law.flash{background:var(--sage)}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.tags .pill{border-radius:4px}
 @media(max-width:600px){.fl:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-27px}.tli,.law{grid-template-columns:minmax(0,1fr);gap:2px}}
 .defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 18px;margin:0 0 12px;font-size:14px}.defs div{display:grid;grid-template-columns:3.8em minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}.defs b{font-size:17px;color:var(--g)}.defs span{color:var(--mut)}
 .ffbox{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--g);border-radius:14px;padding:clamp(18px,2.4vw,28px);margin:6px 0 22px}.ffnums{display:grid;gap:12px;align-content:center}.ffnums b{display:block;font-size:28px;font-weight:800;color:var(--g)}.ffnums>div>span{font-size:14px;color:var(--mut)}@media(max-width:760px){.ffbox{grid-template-columns:minmax(0,1fr)}}
 .corGrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,44px);align-items:center}@media(max-width:980px){.corGrid{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.corCard{overflow-x:auto}.corCard svg{min-width:600px}nav{position:static}}.swipe{display:none}@media(max-width:620px){.swipe{display:block}}
-.people{display:grid;gap:0}.person{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line);scroll-margin-top:120px;transition:background .4s}.person.flash{background:var(--sage)}
+.people{display:grid;gap:0}.person{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line);scroll-margin-top:150px;transition:background .4s}.person.flash{background:var(--sage)}
 .person p{margin:0 0 .4em}.mono{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#0c1813}
 .pyr{font-size:13px;font-weight:700;color:var(--g)}.person h3{font-size:21px;margin:2px 0 2px}.plink{font-size:14px;font-weight:700}
 @media(max-width:600px){.person{grid-template-columns:44px minmax(0,1fr);gap:12px}.mono{width:42px;height:42px;font-size:15px}}
@@ -180,8 +186,7 @@ footer a{color:#9fe3c3}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Inside the Fed</b>
-<a href="#home" data-grp="home">Home</a><a href="#dual-mandate" data-grp="dm">1 · Dual mandate</a><a href="#lender" data-grp="lender">2 · Lender of last resort</a><a href="#regulator" data-grp="regulator">3 · Bank regulator</a><a href="#structure" data-grp="structure">Structure</a><a href="#laws" data-grp="laws">Laws</a><a href="#people" data-grp="people">People</a></div>
+<nav><div class="wrap navMain"><a class="brand" href="#home" data-grp="home" title="Home">Inside the Fed</a><div class="navRows"><div class="navRow"><span>Responsibilities</span><a href="#dual-mandate" data-grp="dm">Dual mandate</a><a href="#lender" data-grp="lender">Lender of last resort</a><a href="#regulator" data-grp="regulator">Bank regulator</a></div><div class="navRow"><span>The institution</span><a href="#structure" data-grp="structure">Structure</a><a href="#laws" data-grp="laws">Laws</a><a href="#people" data-grp="people">People</a></div></div></div>
 <div class="subnav" id="subnav"><div class="wrap"><span>Dual mandate:</span><a href="#dual-mandate">Goals and the Phillips curve</a><a href="#conventional">Conventional policy</a><a href="#modern">Modern policy</a><a href="#balance-sheet">Balance sheet and money</a></div></div></nav>
 <main>
 
@@ -1690,7 +1695,7 @@ const ro7=new ResizeObserver(drawPeopleTl);ro7.observe($('#pTlFig'));renderPeopl
 const PAGES=['home','dual-mandate','conventional','modern','balance-sheet','lender','regulator','structure','laws','people'];
 const GRP={'dual-mandate':'dm',conventional:'dm',modern:'dm','balance-sheet':'dm',home:'home',lender:'lender',regulator:'regulator',structure:'structure',laws:'laws',people:'people'};
 function route(){let h=location.hash.slice(1);if(!PAGES.includes(h))h='home';PAGES.forEach(p=>document.getElementById('p-'+p).classList.toggle('on',p===h));
- $$('nav .wrap > a').forEach(x=>{if(x.dataset.grp===GRP[h])x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+ $$('nav a[data-grp]').forEach(x=>{if(x.dataset.grp===GRP[h])x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
  $('#subnav').classList.toggle('on',GRP[h]==='dm');$$('#subnav a').forEach(x=>{if(x.getAttribute('href')==='#'+h)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
  window.scrollTo(0,0);requestAnimationFrame(()=>{buildVisible();drawPCS();drawTB();drawRM();drawLadder();drawPC();drawPCS();drawLawTl();drawHomeTl();drawPeopleTl();if(h==='balance-sheet')runRace()})}
 addEventListener('hashchange',route);
